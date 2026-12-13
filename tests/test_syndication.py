@@ -148,3 +148,26 @@ def test_lists_and_figures_render_cleanly():
     for n in nodes:
         if isinstance(n, dict) and n["tag"] in ("ol", "ul"):
             assert all(isinstance(c, dict) and c["tag"] == "li" for c in n["children"])
+
+
+def test_daily_tool_promo(settings, monkeypatch):
+    from src import daily_promo as dp
+
+    monkeypatch.setenv("MASTODON_API_KEY", "t")
+    sent = []
+
+    def fake_publish(self, post):
+        sent.append(post["text"])
+        return sy.PublishResult(True, "published", url="https://mastodon.social/@denwix/1", post_id="1")
+    monkeypatch.setattr(sy.Mastodon, "publish", fake_publish)
+
+    class W:
+        def _call(self, prompt):
+            return '{"hook": "Turn pictures into small files in seconds.", "points": ["Works in your browser", "No account", "Free"], "hashtags": ["WebP", "Images", "WebDev"]}'
+    tools_db = {"tools": {u: {"name": n, "url": u, "summary": "s" * 300, "features": ["f"]}
+                          for n, u in [("Alpha", "https://denwix.com/a/"), ("Beta", "https://denwix.com/b/")]}}
+    history = {"articles": [], "daily_promos": [{"date": "2026-01-01", "url": "https://denwix.com/a/", "status": "published"}]}
+    dp.post_daily_promo(settings, tools_db, history, lambda: W())
+    dp.post_daily_promo(settings, tools_db, history, lambda: W())  # once a day
+    assert len(sent) == 1 and "Beta" in sent[0] and "👉 Try it now: https://denwix.com/b/" in sent[0]
+    assert "⚡ Works in your browser" in sent[0] and "#WebP" in sent[0] and len(sent[0]) <= 490

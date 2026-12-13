@@ -29,6 +29,7 @@ from .common import (ARTICLES_DIR, HISTORY_PATH, LOGS_DIR, TOOLS_PATH, load_sett
 from .duplicate_detector import DuplicateDetector, minhash
 from .gemini_writer import GeminiError, GeminiWriter
 from .cover_image import COVER_NAME, make_cover
+from .daily_promo import post_daily_promo
 from .devto_publisher import DevtoPublisher, devto_tags, prepare_body
 from .prepublish_checker import check_article, url_ok
 from .medium_publisher import PublishResult
@@ -99,6 +100,7 @@ def run(argv=None) -> int:
     if publishers:
         retry_unpublished(settings, history, publishers, links)
         cross_post_recent(settings, history, tools_db, links, detector, lambda: lazy_writer(settings))
+        post_daily_promo(settings, tools_db, history, lambda: lazy_writer(settings))
         write_json(HISTORY_PATH, history)
 
     target, jobs = plan(settings, tools_db, history, detector, args.count, random.Random())
@@ -150,6 +152,7 @@ def run(argv=None) -> int:
 
     if publishers:
         cross_post_recent(settings, history, tools_db, links, detector, lambda: writer)
+        post_daily_promo(settings, tools_db, history, lambda: writer)
         write_json(HISTORY_PATH, history)
     reasons = {e.get("publish_reason") for e in history["articles"][-len(jobs):] if e.get("publish_reason")}
     if reasons:

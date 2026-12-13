@@ -275,7 +275,7 @@ class WriteAs(Platform):
 
 
 # ---------------------------------------------------------------- Mastodon (link post)
-POST_STYLE = 2  # bump to re-edit earlier social posts into a new layout
+POST_STYLE = 3  # bump to re-edit earlier social posts into a new layout
 
 
 def plain(text: str) -> str:
@@ -299,7 +299,19 @@ def clip(text: str, n: int) -> str:
     return cut + "…"
 
 
-def social_text(post: dict, limit: int, hashtags: bool = True) -> str:
+def first_sentence(text: str, n: int = 130) -> str:
+    m = re.match(r"(.+?[.!?])(\s|$)", text.strip())
+    return clip(m.group(1) if m and len(m.group(1)) >= 40 else text, n)
+
+
+def post_length(text: str, url_len: int | None) -> int:
+    """Mastodon counts every link as 23 characters, whatever its real length."""
+    if url_len is None:
+        return len(text)
+    return len(re.sub(r"https?://\S+", "x" * url_len, text))
+
+
+def social_text(post: dict, limit: int, hashtags: bool = True, url_len: int | None = None) -> str:
     """A designed social post: title, short hook, the article's key takeaways, links, a few hashtags.
     Shrinks takeaways (then drops them one by one) until it fits `limit` characters."""
     tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", t.title()) for t in post["tags"][:3]) if hashtags else ""
@@ -308,13 +320,13 @@ def social_text(post: dict, limit: int, hashtags: bool = True) -> str:
     tail = f"📖 Full guide: {post['link']}"
     if post.get("tool_url") and post["tool_url"] != post["link"]:
         tail += f"\n🛠️ Free tool: {post['tool_url']}"
-    for width in (110, 90, 70):
+    for width in (120, 100, 80, 65):
         for count in range(len(points), -1, -1):
-            hook = clip(post["description"], width + 30)
+            hook = first_sentence(post["description"], width + 20)
             body = "\n".join(f"✅ {clip(x, width)}" for x in points[:count])
             parts = [head, hook, body, tail, tags]
             text = "\n\n".join(x for x in parts if x)
-            if len(text) <= limit:
+            if post_length(text, url_len) <= limit:
                 return text
     return clip("\n\n".join(x for x in (head, tail) if x), limit)
 
@@ -363,7 +375,7 @@ class Mastodon(Platform):
         if not who.ok:
             return PublishResult(False, "failed", f"mastodon: key not accepted by {self.instance()} "
                                  f"(HTTP {who.status_code}); set MASTODON_INSTANCE or use the app's access token")
-        data = {"status": social_text(post, 490), "visibility": "public", "language": "en"}
+        data = {"status": post.get("text") or social_text(post, 490, url_len=23), "visibility": "public", "language": "en"}
         media = self._media(post)
         if media:
             data["media_ids[]"] = media
@@ -375,7 +387,7 @@ class Mastodon(Platform):
         return fail(resp, "mastodon")
 
     def update(self, post_id: str, post: dict) -> PublishResult:
-        data = {"status": social_text(post, 490), "language": "en"}
+        data = {"status": post.get("text") or social_text(post, 490, url_len=23), "language": "en"}
         media = self._media(post)
         if media:
             data["media_ids[]"] = media
