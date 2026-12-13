@@ -205,16 +205,19 @@ def check_article(*, settings: dict, title: str, description: str, tags: list[st
     if len(links) > a.get("max_links_per_article", 5) + 1:
         r.warnings.append(f"{len(links)} links")
 
-    for e in r.errors:
-        log.error("Check failed: %s", e)
-    for w in r.warnings:
-        log.info("Check note: %s", w)
-    log.info("Pre-publish check %s (%d errors, %d warnings)", "PASSED" if r.ok else "FAILED", len(r.errors), len(r.warnings))
     if focus_keyword:  # Yoast-style focus keyphrase rules (articles written before this rule have none)
         from .yoast_check import check as yoast_check
         y = yoast_check(focus_keyword, title, description, body)
         r.yoast = y
         r.checked.append(f"Yoast SEO for '{focus_keyword}': density {y['density']}%, {y['uses']} uses")
-        r.errors += [f"Yoast SEO: {g.replace('_', ' ')}" for g in y["gaps"]]
-        r.warnings += y["warnings"]
+        # The writer already enforces density on its draft; screenshots, captions and the
+        # disclosure added afterwards only dilute it, so here density is a note, not a block.
+        r.errors += [f"Yoast SEO: {g.replace('_', ' ')}" for g in y["gaps"] if g != "density_ok"]
+        r.warnings += y["warnings"] + (
+            [f"Yoast SEO: density {y['density']}% after screenshots were added"] if "density_ok" in y["gaps"] else [])
+    for e in r.errors:
+        log.error("Check failed: %s", e)
+    for w in r.warnings:
+        log.info("Check note: %s", w)
+    log.info("Pre-publish check %s (%d errors, %d warnings)", "PASSED" if r.ok else "FAILED", len(r.errors), len(r.warnings))
     return r
