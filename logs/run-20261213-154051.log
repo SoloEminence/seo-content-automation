@@ -1,0 +1,29 @@
+2026-12-13T15:40:51Z INFO    [main] Run started (dry_run=False) log=run-20261213-154051.log
+2026-12-13T15:41:07Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T15:41:07Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-13T15:41:08Z INFO    [main] === Own wordpress article for Audio to Base64 Converter | angle: frequently misunderstood points, clarified
+2026-12-13T15:41:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T15:41:20Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T15:41:42Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T15:43:54Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-13T15:43:56Z INFO    [backlinks] Removed link https://denwix.com/audio-to-base64-converter/ (repeated link)
+2026-12-13T15:43:56Z INFO    [cover] Cover image saved (62 KB)
+2026-12-13T15:44:04Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T15:44:20Z INFO    [main] Own article on wordpress: https://mediawizards8.wordpress.com/2026/12/13/audio-to-base64-converter-common-misconceptions-clarified/
+2026-12-13T15:44:40Z INFO    [main] === Own wordpress article for Free Backlink Generator | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-13T15:46:18Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T15:46:18Z INFO    [backlinks] Removed link url (not a Denwix URL)
+2026-12-13T15:46:18Z INFO    [backlinks] Removed link http://` (bare non-Denwix URL)
+2026-12-13T15:46:18Z INFO    [backlinks] Removed link https://` (bare non-Denwix URL)
+2026-12-13T15:46:18Z INFO    [cover] Cover image saved (61 KB)
+2026-12-13T15:46:26Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T15:46:34Z INFO    [main] Own article on wordpress: https://mediawizards8.wordpress.com/2026/12/13/a-bloggers-guide-to-clean-backlink-code-across-formats/
+2026-12-13T15:46:54Z INFO    [main] === Own wordpress article for WebP to JPG Converter | angle: frequently misunderstood points, clarified
+2026-12-13T15:46:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T15:47:06Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T15:48:44Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-13T15:48:50Z INFO    [cover] Cover image saved (78 KB)
+2026-12-13T15:48:58Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T15:49:05Z INFO    [main] Own article on wordpress: https://mediawizards8.wordpress.com/2026/12/13/why-webp-wont-open-everywhere-common-conversion-myths-clarified/
+2026-12-13T15:49:25Z INFO    [scheduler] Articles to create this run: 0
+2026-12-13T15:49:25Z INFO    [main] Nothing to do this run
