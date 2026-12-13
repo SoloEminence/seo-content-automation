@@ -1,0 +1,25 @@
+2026-12-13T13:24:02Z INFO    [main] Run started (dry_run=False) log=run-20261213-132402.log
+2026-12-13T13:24:19Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T13:24:19Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-13T13:24:20Z INFO    [syndication] Cross-posted to mastodon: https://mastodon.social/@denwix/117779190899794901
+2026-12-13T13:24:21Z INFO    [syndication] Cross-posted to mastodon: https://mastodon.social/@denwix/117779191039761474
+2026-12-13T13:24:22Z INFO    [syndication] Cross-posted to mastodon: https://mastodon.social/@denwix/117779191113067216
+2026-12-13T13:24:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-13T13:24:48Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-13T13:25:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-13T13:26:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 4/5 in 82s
+2026-12-13T13:27:40Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ServerError 503
+2026-12-13T13:28:18Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-13T13:28:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 2/5 in 23s
+2026-12-13T13:29:01Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-13T13:29:44Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 4/5 in 81s
+2026-12-13T13:31:07Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ServerError 503
+2026-12-13T13:31:08Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-13T13:31:41Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-13T13:32:05Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-13T13:32:46Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 4/5 in 83s
+2026-12-13T13:34:10Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ServerError 503
+2026-12-13T13:34:10Z WARNING [promo] Promo copy from Gemini failed (GeminiError); using the scanned facts
+2026-12-13T13:34:12Z INFO    [promo] Daily tool post on Mastodon: .htaccess Redirect Generator -> https://mastodon.social/@denwix/117779257843160608
+2026-12-13T13:34:12Z INFO    [scheduler] Articles to create this run: 0
+2026-12-13T13:34:12Z INFO    [main] Nothing to do this run

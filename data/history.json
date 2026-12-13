@@ -239,8 +239,8 @@
           "id": "117779190899794901",
           "reason": null,
           "tries": 1,
-          "at": "2026-12-13T13:21:35.645738+00:00",
-          "style": 2
+          "at": "2026-12-13T13:24:20.508885+00:00",
+          "style": 3
         }
       },
       "syndication_old": {
@@ -710,8 +710,8 @@
           "id": "117779191039761474",
           "reason": null,
           "tries": 1,
-          "at": "2026-12-13T13:21:36.959733+00:00",
-          "style": 2
+          "at": "2026-12-13T13:24:21.399596+00:00",
+          "style": 3
         }
       },
       "syndication_old": {
@@ -836,8 +836,8 @@
           "id": "117779191113067216",
           "reason": null,
           "tries": 1,
-          "at": "2026-12-13T13:21:38.843893+00:00",
-          "style": 2
+          "at": "2026-12-13T13:24:22.668941+00:00",
+          "style": 3
         }
       }
     },
@@ -939,6 +939,17 @@
       "urls": {
         "telegraph": "https://telegra.ph/Troubleshooting-WebP-to-JPG-Conversions-Common-Errors-and-Fixes-12-13"
       }
+    }
+  ],
+  "daily_promos": [
+    {
+      "date": "2026-12-13",
+      "url": "https://denwix.com/htaccess-redirect-generator/",
+      "name": ".htaccess Redirect Generator",
+      "status": "published",
+      "post_url": "https://mastodon.social/@denwix/117779257843160608",
+      "reason": null,
+      "at": "2026-12-13T13:34:12+00:00"
     }
   ]
 }
