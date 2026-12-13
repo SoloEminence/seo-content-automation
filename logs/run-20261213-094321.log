@@ -1,0 +1,5 @@
+2026-12-13T09:43:21Z INFO    [main] Run started (dry_run=True) log=run-20261213-094321.log
+2026-12-13T09:43:37Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T09:45:39Z INFO    [scanner] Scan done: 60 pages fetched, 58 tools, 2 site articles
+2026-12-13T09:45:39Z INFO    [scheduler] Articles to create this run: 1
+2026-12-13T09:45:39Z ERROR   [main] GEMINI_API_KEY is not set (add it as a GitHub Actions secret)
