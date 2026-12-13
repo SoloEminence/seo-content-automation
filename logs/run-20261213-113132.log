@@ -1,0 +1,13 @@
+2026-12-13T11:31:32Z INFO    [main] Run started (dry_run=False) log=run-20261213-113132.log
+2026-12-13T11:31:49Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T11:31:49Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-13T11:31:49Z INFO    [scheduler] Articles to create this run: 1
+2026-12-13T11:31:50Z INFO    [main] === Audio to Base64 Converter | angle: troubleshooting guide for typical problems
+2026-12-13T11:32:47Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T11:32:55Z INFO    [screenshots] Saved tool-interface.png (96 KB)
+2026-12-13T11:32:55Z INFO    [screenshots] Saved tool-panel.png (3 KB)
+2026-12-13T11:32:56Z INFO    [screenshots] Saved full-page.png (1096 KB)
+2026-12-13T11:32:57Z INFO    [devto] dev.to confirmed article 5254292 (public)
+2026-12-13T11:32:57Z WARNING [medium] Medium publishing unavailable: MEDIUM_INTEGRATION_TOKEN secret is not configured. Medium's official API no longer issues new integration tokens, and browser-based publishing is not an authorized method, so the article was saved as Medium-ready markdown in the repository instead.
+2026-12-13T11:32:57Z WARNING [main] Not published to medium: MEDIUM_INTEGRATION_TOKEN secret is not configured. Medium's official API no longer issues new integration tokens, and browser-based publishing is not an authorized method, so the article was saved as Medium-ready markdown in the repository instead.
+2026-12-13T11:32:57Z INFO    [main] Run finished: 1/1 articles created

@@ -1,0 +1,49 @@
+{
+  "title": "Audio Base64 Encoding Issues: Common Errors and How to Fix Them",
+  "subtitle": "Troubleshoot failed audio playback, syntax issues in JSON, line break bugs, and base64 string mismatches.",
+  "description": "Fix common audio to base64 encoding errors. Learn how to resolve playback bugs, handle data URIs versus raw text, and manage line wrapping.",
+  "tags": [
+    "Audio Encoding",
+    "Base64",
+    "Web Development",
+    "Troubleshooting"
+  ],
+  "tool": "Audio to Base64 Converter",
+  "tool_url": "https://denwix.com/audio-to-base64-converter/",
+  "angle": "troubleshooting guide for typical problems",
+  "generated_at": "2026-12-13T11:31:50+00:00",
+  "words": 1475,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Audio to Base64 Converter",
+        "url": "https://denwix.com/audio-to-base64-converter/"
+      },
+      {
+        "anchor": "Audio to Base64 Converter",
+        "url": "https://denwix.com/audio-to-base64-converter/"
+      },
+      {
+        "anchor": "Image To Base64 Converter",
+        "url": "https://denwix.com/image-to-base64-converter/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Audio to Base64 Converter on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Audio to Base64 Converter on Denwix: close-up of the main working area and its options"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Audio to Base64 Converter on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
