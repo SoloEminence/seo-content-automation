@@ -179,3 +179,34 @@ def test_bluesky_uses_bsky_api_key(monkeypatch):
     monkeypatch.setenv("BSKY_API_KEY", "x")
     b = sy.Bluesky()
     assert b.available() and b.handle() == "denwix.bsky.social"
+
+
+def test_promo_waits_for_gemini_then_improves(settings, monkeypatch):
+    from src import daily_promo as dp
+
+    monkeypatch.setenv("MASTODON_API_KEY", "t")
+    sent, edits = [], []
+    monkeypatch.setattr(sy.Mastodon, "publish", lambda self, p: sent.append(p["text"]) or
+                        sy.PublishResult(True, "published", url="u", post_id="9"))
+    monkeypatch.setattr(sy.Mastodon, "update", lambda self, i, p: edits.append((i, p["text"])) or
+                        sy.PublishResult(True, "published", url="u", post_id=i))
+
+    class Down:
+        def _call(self, prompt):
+            raise RuntimeError("503")
+
+    class Up:
+        def _call(self, prompt):
+            return '{"hook": "Make redirects without errors.", "points": ["One row per page", "Pick 301 or 302"], "hashtags": ["SEO"]}'
+    tools_db = {"tools": {"https://denwix.com/a/": {"name": "Alpha", "url": "https://denwix.com/a/", "summary": "s" * 300,
+                                                    "features": ["Add one row for each moved page Insert the old URL"]}}}
+    history = {}
+    for _ in range(2):
+        dp.post_daily_promo(settings, tools_db, history, lambda: Down())
+    assert sent == []
+    dp.post_daily_promo(settings, tools_db, history, lambda: Down())
+    assert len(sent) == 1 and "Add one row for each moved page" in sent[0] and "Insert" not in sent[0]
+    dp.post_daily_promo(settings, tools_db, history, lambda: Up())
+    assert edits and edits[0][0] == "9" and "Make redirects without errors." in edits[0][1]
+    dp.post_daily_promo(settings, tools_db, history, lambda: Up())
+    assert len(edits) == 1

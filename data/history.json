@@ -949,7 +949,9 @@
       "status": "published",
       "post_url": "https://mastodon.social/@denwix/117779257843160608",
       "reason": null,
-      "at": "2026-12-13T13:34:12+00:00"
+      "at": "2026-12-13T13:34:12+00:00",
+      "id": "117779257843160608",
+      "copy": "facts"
     }
   ]
 }
