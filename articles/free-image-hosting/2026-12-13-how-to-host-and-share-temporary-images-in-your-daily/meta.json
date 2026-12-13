@@ -1,0 +1,53 @@
+{
+  "title": "How to Host and Share Temporary Images in Your Daily Workflow",
+  "subtitle": "Learn how to use short-term image hosting to share screenshots, forum visuals, and email signatures without clutter.",
+  "description": "Follow this practical workflow guide to upload temporary images, generate Markdown or HTML links, and share pictures safely without creating an account.",
+  "tags": [
+    "image hosting",
+    "workflow",
+    "web tools",
+    "markdown"
+  ],
+  "tool": "Free Image Hosting",
+  "tool_url": "https://denwix.com/free-image-hosting/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "generated_at": "2026-12-13T11:54:44+00:00",
+  "words": 1532,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Free Image Hosting",
+        "url": "https://denwix.com/free-image-hosting/"
+      },
+      {
+        "anchor": "Image Size Finder",
+        "url": "https://denwix.com/image-size-finder/"
+      },
+      {
+        "anchor": "Image Converter",
+        "url": "https://denwix.com/image-converter/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Free Image Hosting tool interface on Denwix with main tool area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Free Image Hosting on Denwix: close-up of the main working area and its options"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Free Image Hosting guide section on Denwix with the \"Using the Free Image Hosting: A Short Video...\" section highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Free Image Hosting on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
