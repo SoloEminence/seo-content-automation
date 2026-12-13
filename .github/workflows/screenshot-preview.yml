@@ -34,8 +34,7 @@ jobs:
           from src.screenshot_capture import ScreenshotCapture
           s = load_settings()
           with ScreenshotCapture(s) as cap:
-              os.environ.setdefault("X", "")
-          for path in os.environ["PATHS"].split():
+              for path in os.environ["PATHS"].split():
                   out = Path("preview") / path.strip("/").replace("/", "_")
                   try:
                       for shot in cap.capture(s["site"]["base_url"].rstrip("/") + path, path.strip("/"), out):
