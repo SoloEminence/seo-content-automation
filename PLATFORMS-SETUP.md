@@ -32,10 +32,10 @@ Add every secret here: https://github.com/mediawizards/denwix-content-automation
 ## Tumblr (10 minutes)
 1. Register an app: https://www.tumblr.com/oauth/apps → Register application.
    Website / Default callback URL: `https://mediawizards.github.io/denwix-content-automation/`.
-2. Copy **OAuth Consumer Key** and **Secret Key**.
+2. Copy **OAuth Consumer Key** (secret `TUMBLR_API_KEY` or `TUMBLR_CONSUMER_KEY`) and **Secret Key** (`TUMBLR_CONSUMER_SECRET`).
 3. Open https://api.tumblr.com/console/calls/user/info , paste the two keys, click Authenticate, Allow.
 4. Click **Show keys** and copy **Token** and **Token Secret**.
-5. Secrets: `TUMBLR_CONSUMER_KEY`, `TUMBLR_CONSUMER_SECRET`, `TUMBLR_TOKEN`, `TUMBLR_TOKEN_SECRET`,
+5. Secrets: `TUMBLR_API_KEY`, `TUMBLR_CONSUMER_SECRET`, `TUMBLR_TOKEN`, `TUMBLR_TOKEN_SECRET`,
    `TUMBLR_BLOG` = `yourblog.tumblr.com`.
 
 ## Blogger (15 minutes, one time)
