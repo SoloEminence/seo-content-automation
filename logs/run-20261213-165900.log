@@ -1,0 +1,89 @@
+2026-12-13T16:59:00Z INFO    [main] Run started (dry_run=False) log=run-20261213-165900.log
+2026-12-13T16:59:00Z INFO    [main] Synced dev.to post with the repo article: https://dev.to/denwix/qr-code-not-scanning-troubleshooting-steps-and-fixes-578d
+2026-12-13T16:59:02Z INFO    [syndication] Cross-posted to mastodon: https://mastodon.social/@denwix/117780010746928183
+2026-12-13T16:59:04Z INFO    [syndication] Cross-posted to bluesky: https://bsky.app/profile/denwix.bsky.social/post/3n4kvfuwe4k25
+2026-12-13T16:59:04Z INFO    [main] === Own telegraph article for QR Code Not Scanning? 6 Causes and How to Sort Them Out | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-13T16:59:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T16:59:16Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-13T16:59:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T17:00:19Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T17:01:40Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T17:01:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T17:01:53Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T17:02:15Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T17:02:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-13T17:04:17Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T17:04:35Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-13T17:04:47Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-13T17:05:11Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-13T17:06:20Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 4/5 in 81s
+2026-12-13T17:07:42Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-13T17:07:42Z WARNING [gemini] Main Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-13T17:09:26Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T17:09:26Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.29%, 5 uses)
+2026-12-13T17:09:56Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T17:10:00Z INFO    [cover] Cover image saved (74 KB)
+2026-12-13T17:10:09Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T17:10:16Z INFO    [main] Own article on telegraph: https://telegra.ph/Fix-a-QR-Code-Not-Scanning-Print-Design-Guide-12-13
+2026-12-13T17:10:36Z INFO    [main] === Own wordpress article for QR Code Not Scanning? 6 Causes and How to Sort Them Out | angle: common mistakes and how to avoid them
+2026-12-13T17:10:38Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-13T17:10:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T17:12:55Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-13T17:12:55Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-13T17:12:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T17:13:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-13T17:13:31Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-13T17:14:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T17:15:35Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T17:16:39Z INFO    [gemini] Gemini gemini-3.7-flash answered (attempt 1)
+2026-12-13T17:16:39Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-13T17:17:43Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T17:17:43Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.24%, 4 uses)
+2026-12-13T17:17:43Z ERROR   [main] Own article for wordpress failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 444, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 360, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/gemini_writer.py", line 321, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.24%, 4 uses)
+2026-12-13T17:18:03Z INFO    [main] === Own tumblr article for QR Code Not Scanning? 6 Causes and How to Sort Them Out | angle: explain the underlying concept, then show how the tool applies it
+2026-12-13T17:18:03Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T17:18:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T17:18:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T17:19:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-13T17:20:40Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T17:22:14Z INFO    [gemini] Gemini gemini-3.7-flash answered (attempt 1)
+2026-12-13T17:22:14Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.17%, 3 uses)
+2026-12-13T17:22:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T17:22:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T17:22:48Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-13T17:23:31Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-13T17:24:54Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T17:25:41Z INFO    [gemini] Gemini gemini-3.7-flash answered (attempt 1)
+2026-12-13T17:25:41Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-13T17:25:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T17:25:52Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-13T17:26:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T17:26:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-13T17:28:15Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T17:28:16Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T17:28:28Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-13T17:28:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-13T17:29:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-13T17:30:54Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T17:30:54Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-13T17:31:07Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-13T17:31:30Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-13T17:35:41Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 4)
+2026-12-13T17:35:41Z WARNING [main] Draft 'Fix a QR Code Not Scanning: 6 Key Troubleshooting Steps' too similar to 'QR Code Not Scanning: Troubleshooting Steps and Fixes' (attempt 1)
+2026-12-13T17:35:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T17:35:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T17:36:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T17:36:57Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
