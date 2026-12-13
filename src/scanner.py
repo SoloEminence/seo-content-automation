@@ -71,12 +71,9 @@ class Fetcher:
 
 def clean_tool_name(raw: str) -> str:
     raw = re.sub(r"\s+", " ", raw or "").strip()
-    for sep in (" | ", " – ", " — ", " - ", " :: "):
-        if sep in raw:
-            first = raw.split(sep)[0].strip()
-            if len(first) >= 3:
-                raw = first
-                break
+    first = re.split(r"\s+(?:\||–|—|-|::)\s+", raw, maxsplit=1)[0].strip()
+    if len(first) >= 3:
+        raw = first
     return raw.strip(" -|")
 
 
