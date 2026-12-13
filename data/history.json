@@ -241,6 +241,15 @@
           "tries": 1,
           "at": "2026-12-13T13:24:20.508885+00:00",
           "style": 3
+        },
+        "bluesky": {
+          "status": "published",
+          "url": "https://bsky.app/profile/denwix.bsky.social/post/3n4kk42fnun2c",
+          "id": "at://did:plc:uyzj5dkigpvqgqhnoqeusd4r/app.bsky.feed.post/3n4kk42fnun2c",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-13T13:36:43.412766+00:00",
+          "style": 3
         }
       },
       "syndication_old": {
@@ -712,6 +721,15 @@
           "tries": 1,
           "at": "2026-12-13T13:24:21.399596+00:00",
           "style": 3
+        },
+        "bluesky": {
+          "status": "published",
+          "url": "https://bsky.app/profile/denwix.bsky.social/post/3n4kk43qgig2f",
+          "id": "at://did:plc:uyzj5dkigpvqgqhnoqeusd4r/app.bsky.feed.post/3n4kk43qgig2f",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-13T13:36:44.904899+00:00",
+          "style": 3
         }
       },
       "syndication_old": {
@@ -838,6 +856,15 @@
           "tries": 1,
           "at": "2026-12-13T13:24:22.668941+00:00",
           "style": 3
+        },
+        "bluesky": {
+          "status": "published",
+          "url": "https://bsky.app/profile/denwix.bsky.social/post/3n4kk455zua25",
+          "id": "at://did:plc:uyzj5dkigpvqgqhnoqeusd4r/app.bsky.feed.post/3n4kk455zua25",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-13T13:36:46.311310+00:00",
+          "style": 3
         }
       }
     },
@@ -951,7 +978,7 @@
       "reason": null,
       "at": "2026-12-13T13:34:12+00:00",
       "id": "117779257843160608",
-      "copy": "facts"
+      "copy": "gemini"
     }
   ]
 }
