@@ -77,7 +77,7 @@ The job runs every day at **10:00 Asia/Karachi** (`cron: "0 5 * * *"`, since Git
 | `articles.language` | Article language |
 | `articles.max_links_per_article`, `related_tools_per_article` | Link limits |
 | `articles.angles`, `intro_styles` | Topic angles and opening styles, rotated to keep articles different |
-| `gemini.model`, `fallback_models` | Gemini model (default `gemini-2.5-flash`, falls back to `gemini-2.5-flash-lite`) |
+| `gemini.model`, `fallback_models` | Gemini model (default `gemini-3.8-flash`, falls back to `gemini-3.7-flash` and `gemini-3.5-flash`; if all are retired the newest Flash model is picked automatically) |
 | `gemini.max_retries`, `initial_backoff_seconds`, `request_spacing_seconds` | Rate-limit handling (exponential backoff on 429/5xx, pause between articles) |
 | `screenshots.width` / `height` / `format` / `quality` / `max_width` | Screenshot resolution and format (`png`, `jpeg`, `webp`; Medium accepts png/jpeg/gif only) |
 | `screenshots.full_page`, `embed_full_page` | Capture a full-page image; embed it in the article or only keep it in the folder |

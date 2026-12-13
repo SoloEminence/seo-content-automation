@@ -234,6 +234,7 @@ class GeminiWriter:
                     if not text:
                         raise GeminiError("empty response (possibly blocked by safety filters)")
                     log.info("Gemini %s answered (attempt %d)", model, attempt)
+                    self.last_model = model
                     return text
                 except Exception as exc:  # noqa: BLE001 - classify below
                     last_error = exc

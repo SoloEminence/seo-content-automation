@@ -170,7 +170,7 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
 
         meta = {"title": article["title"], "subtitle": article["subtitle"], "description": article["meta_description"],
                 "tags": article["tags"], "tool": name, "tool_url": tool["url"], "angle": angle,
-                "generated_at": entry["created_at"], "words": word_count(body), "model": settings["gemini"]["model"]}
+                "generated_at": entry["created_at"], "words": word_count(body), "model": getattr(writer, "last_model", settings["gemini"]["model"])}
         article_md = ab.build_article_md(article, body, meta)
         a = settings["articles"]
         medium_md = ab.build_medium_md(article, body, a.get("ai_disclosure_text") if a.get("ai_disclosure", True) else None)
