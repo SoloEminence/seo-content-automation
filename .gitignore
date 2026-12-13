@@ -10,3 +10,4 @@ secrets/
 .tmp-*.json
 .DS_Store
 Thumbs.db
+site/

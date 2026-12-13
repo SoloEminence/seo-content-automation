@@ -134,5 +134,11 @@
   },
   "logging": {
     "level": "INFO"
+  },
+  "blog": {
+    "enabled": true,
+    "title": "Denwix Blog",
+    "description": "Practical guides to the free online tools on Denwix.com: how they work, common problems and step-by-step fixes.",
+    "url": "https://mediawizards.github.io/denwix-content-automation/"
   }
 }
