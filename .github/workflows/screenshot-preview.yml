@@ -36,9 +36,10 @@ jobs:
           s = load_settings()
           with ScreenshotCapture(s) as cap:
               for path in os.environ["PATHS"].split():
-                  out = Path("preview") / path.strip("/").replace("/", "_")
+                  url = path if path.startswith("http") else s["site"]["base_url"].rstrip("/") + path
+                  out = Path("preview") / path.split("//")[-1].strip("/").replace("/", "_")[:80]
                   try:
-                      for shot in cap.capture(s["site"]["base_url"].rstrip("/") + path, path.strip("/"), out):
+                      for shot in cap.capture(url, path.strip("/"), out):
                           print(path, shot["kind"], "|", shot["alt"])
                   except Exception as exc:
                       print(path, "FAILED", exc)
