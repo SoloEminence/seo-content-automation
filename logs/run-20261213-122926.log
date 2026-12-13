@@ -1,0 +1,5 @@
+2026-12-13T12:29:26Z INFO    [main] Run started (dry_run=True) log=run-20261213-122926.log
+2026-12-13T12:29:46Z INFO    [scanner] No sitemap URLs found; falling back to homepage links
+2026-12-13T12:29:48Z INFO    [scanner] Discovered 13 relevant URLs
+2026-12-13T12:29:48Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-13T12:29:48Z INFO    [main] Scan-only run finished
