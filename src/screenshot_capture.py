@@ -92,43 +92,63 @@ HIGHLIGHT_JS = """
 }
 """
 
-ACTION_WORDS = ("convert|generate|encode|decode|upload|check|analy|create|calculate|start|run|compress|resize|"
-                "format|minify|beautify|test|scan|extract|merge|split|translate|count|validate|preview|build|"
-                "shorten|hash|crop|optimi|download|copy|choose|select file|browse")
+ACTION_WORDS = ("convert|generate|encode|decode|upload|check|analy[sz]e|create|calculate|start|run|compress|"
+                "resize|format|minify|beautify|test|scan|extract|merge|split|translate|validate|build|shorten|"
+                "hash|crop|optimi[sz]e|get |make|submit|search|lookup|look up|measure|compare")
+NOT_ACTION = "clear|reset|remove|delete|cancel|close|swap|sample|example|copy|download|fit|zoom|100%|share|more|less|show|hide"
 
 PANEL_JS = """
-(words) => {
-  const re = new RegExp(words, 'i');
-  const skip = el => el.closest('header, nav, footer, aside, [role=search], [class*=cookie], [id*=cookie], [class*=consent]');
+([words, notWords, maxH]) => {
+  const good = new RegExp(words, 'i'), bad = new RegExp('^(' + notWords + ')\\\\b|\\\\b(' + notWords + ')$', 'i');
+  const skip = el => el.closest('header, nav, footer, aside, details, [role=search], [class*=cookie], [id*=cookie], [class*=consent]');
   const main = document.querySelector('main') || document.body;
-  const shown = el => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 &&
-                        getComputedStyle(el).visibility !== 'hidden'; };
+  const shown = el => { const b = el.getBoundingClientRect(); const cs = getComputedStyle(el);
+                        return b.width > 0 && b.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
   const text = el => (el.innerText || el.value || '').replace(/\\s+/g, ' ').trim();
-  const isAction = el => { const t = text(el); return t.length >= 2 && t.length <= 30 && shown(el) && !skip(el); };
-  const buttonsIn = node => [...node.querySelectorAll('button, input[type=submit], input[type=button], [role=button]')]
-                             .filter(isAction);
-  const sel = 'input[type=file], textarea, select, input[type=text], input[type=url], input[type=number], ' +
-              'input:not([type]), canvas, [contenteditable=true]';
-  for (const el of main.querySelectorAll(sel)) {
-    if (skip(el)) continue;
-    let node = el.parentElement, sized = null;
+  const inputs = 'input[type=file], textarea, select, input[type=text], input[type=url], input[type=number], ' +
+                 'input[type=email], input:not([type]), [contenteditable=true]';
+  const cardLike = n => { const cs = getComputedStyle(n);
+    return (parseFloat(cs.borderTopWidth) > 0 || cs.boxShadow !== 'none') && parseFloat(cs.borderTopLeftRadius) >= 4; };
+  const pickPanel = start => {
+    let node = start.parentElement, best = null, bestCard = null;
     while (node && node !== main && node !== document.body) {
       const b = node.getBoundingClientRect();
-      if (b.height > 1500) break;
-      if (b.width >= 400 && b.height >= 180) {
-        sized = sized || node;
-        const btns = buttonsIn(node);
-        if (btns.length) {
-          const best = btns.find(x => re.test(text(x))) || btns.find(x => {
-            const bg = getComputedStyle(x).backgroundColor;
-            return bg && !/rgba\\(0, 0, 0, 0\\)|transparent|rgb\\(255, 255, 255\\)/.test(bg);
-          }) || btns[0];
-          return {panel: node, button: best};
-        }
+      if (b.height > maxH || node.querySelector('h1') || node.querySelectorAll('h2').length > 1) break;
+      if (b.width >= 400 && b.height >= 180 && node.querySelector(inputs)) {
+        best = node;
+        if (cardLike(node)) bestCard = node;
       }
       node = node.parentElement;
     }
-    if (sized) return {panel: sized, button: null};
+    return bestCard || best;
+  };
+  // 1) The button that runs the tool (Convert, Generate, Upload...).
+  const buttons = [...main.querySelectorAll('button, input[type=submit], input[type=button], [role=button]')]
+    .filter(el => !skip(el) && shown(el) && text(el).length >= 2 && text(el).length <= 30);
+  const action = buttons.find(el => good.test(text(el)) && !bad.test(text(el)));
+  if (action) {
+    const panel = pickPanel(action);
+    if (panel) return {panel, target: action, kind: 'button', label: text(action)};
+  }
+  // 2) No run button (the tool works live): mark where the user starts, the upload area or the input box.
+  for (const el of main.querySelectorAll(inputs)) {
+    if (skip(el)) continue;
+    let target = el, kind = 'input';
+    if (el.matches('input[type=file]')) {
+      kind = 'upload';
+      target = el.closest('label') && shown(el.closest('label')) ? el.closest('label') : null;
+      let n = el.parentElement;
+      while (!target && n && n !== main) {
+        const b = n.getBoundingClientRect();
+        if (shown(n) && b.width >= 200 && b.height >= 60) target = n;
+        n = n.parentElement;
+      }
+      if (!target) continue;
+    } else if (!shown(el) || el.matches('select')) {
+      continue;
+    }
+    const panel = pickPanel(target);
+    if (panel) return {panel, target, kind, label: ''};
   }
   return null;
 }
@@ -157,19 +177,33 @@ def hide_overlays(page) -> None:
         pass
 
 
-def find_panel(page, selectors: list[str] | None = None):
-    """(panel, action_button) for the tool's real working area: the smallest block around the first
-    input (file picker, text box, select...) that also holds the button which runs the tool.
-    Labels and plain text are never treated as buttons. (None, None) when the page has no tool input."""
+TARGET_TAGS = {"upload": ("Drop or choose your file here", "the upload area"),
+               "input": ("Enter your input here", "the input box")}
+
+
+def find_panel(page, max_height: int = 1000):
+    """Locate the tool and the one thing a user acts on first.
+
+    Returns (panel, target, tag_text, note) or (None, None, "", ""). The panel is the card around the
+    tool. The target is the button that runs the tool; for live tools without one it is the upload area
+    or the input box. Labels, Copy/Clear/Download style buttons and plain text are never chosen."""
     try:
-        handle = page.evaluate_handle(PANEL_JS, ACTION_WORDS)
-        if handle.json_value() is None:
-            return None, None
+        handle = page.evaluate_handle(PANEL_JS, [ACTION_WORDS, NOT_ACTION, max_height])
+        info = handle.json_value() if handle else None
+        if not info:
+            return None, None, "", ""
         panel = handle.get_property("panel").as_element()
-        button = handle.get_property("button").as_element()
-        return panel, button
+        target = handle.get_property("target").as_element()
+        kind = info.get("kind")
+        if kind == "button":
+            label = button_label(target)
+            if not label:
+                return panel, None, "", ""
+            return panel, target, f"Click: {label}", f"the {label} button"
+        tag, note = TARGET_TAGS.get(kind, ("", ""))
+        return panel, target, tag, note
     except Exception:  # noqa: BLE001
-        return None, None
+        return None, None, "", ""
 
 
 def button_label(button) -> str:
@@ -286,8 +320,8 @@ class ScreenshotCapture:
                     log.info("Saved %s (%d KB)", dest.name, dest.stat().st_size // 1024)
                     return True
 
-                panel, button = find_panel(page)
                 vh = cfg.get("height", 900)
+                panel, target, tag, note = find_panel(page, vh)
 
                 # 1) Interface: the real tool on screen, outlined only when it fits fully in the shot.
                 page.evaluate("window.scrollTo(0, 0)")
@@ -301,10 +335,8 @@ class ScreenshotCapture:
                 notes = []
                 if panel is not None and in_view(panel, vh) and highlight(page, panel, "Main tool area", dim=True):
                     notes.append("main tool area")
-                    if button is not None and in_view(button, vh):
-                        label = button_label(button)
-                        if label and highlight(page, button, f"Click: {label}"):
-                            notes.append(f"the {label} button")
+                    if target is not None and in_view(target, vh) and highlight(page, target, tag):
+                        notes.append(note)
                 save("tool-interface", lambda p: page.screenshot(path=str(p), full_page=False), notes)
                 clear_highlights(page)
 
@@ -314,10 +346,8 @@ class ScreenshotCapture:
                     page.evaluate("window.scrollBy(0, -60)")
                     page.wait_for_timeout(300)
                     notes = []
-                    if button is not None:
-                        label = button_label(button)
-                        if label and highlight(page, button, f"Click: {label}"):
-                            notes.append(f"the {label} button")
+                    if target is not None and highlight(page, target, tag):
+                        notes.append(note)
                     box = panel.bounding_box()
                     if box:
                         sy = page.evaluate("window.scrollY")

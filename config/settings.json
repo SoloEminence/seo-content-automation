@@ -81,7 +81,7 @@
   "screenshots": {
     "enabled": true,
     "width": 1366,
-    "height": 900,
+    "height": 1000,
     "device_scale_factor": 1,
     "format": "png",
     "quality": 85,
