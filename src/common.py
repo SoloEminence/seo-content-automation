@@ -21,7 +21,7 @@ LOGS_DIR = ROOT / "logs"
 TOOLS_PATH = DATA_DIR / "tools.json"
 HISTORY_PATH = DATA_DIR / "history.json"
 
-SECRET_ENV_VARS = ("GEMINI_API_KEY", "MEDIUM_INTEGRATION_TOKEN")
+SECRET_ENV_VARS = ("GEMINI_API_KEY", "MEDIUM_INTEGRATION_TOKEN", "DEVTO_API_KEY")
 
 
 def load_settings(path: Path | str | None = None) -> dict[str, Any]:

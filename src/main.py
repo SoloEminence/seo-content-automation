@@ -25,6 +25,7 @@ from .common import (ARTICLES_DIR, HISTORY_PATH, LOGS_DIR, TOOLS_PATH, load_sett
                      setup_logging, slugify, utc_now_iso, word_count, write_json)
 from .duplicate_detector import DuplicateDetector, minhash
 from .gemini_writer import GeminiError, GeminiWriter
+from .devto_publisher import DevtoPublisher
 from .medium_publisher import MediumPublisher
 from .scanner import DenwixScanner, Fetcher
 from .scheduler import plan
@@ -90,8 +91,9 @@ def run(argv=None) -> int:
 
     host = urlparse(settings["site"]["base_url"]).netloc.lower()
     links = BacklinkManager(settings, tools_db, LinkVerifier(fetcher, host))
-    publisher = MediumPublisher(settings)
-    publish_enabled = "medium" in settings["publishing"].get("destinations", []) and not dry_run
+    destinations = settings["publishing"].get("destinations", [])
+    factories = {"medium": MediumPublisher, "devto": DevtoPublisher}
+    publishers = {} if dry_run else {d: factories[d](settings) for d in destinations if d in factories}
     shots_enabled = settings["screenshots"].get("enabled", True) and not args.no_screenshots
 
     summary = ["### Denwix content run", "", f"dry run: `{dry_run}`", "",
@@ -110,12 +112,12 @@ def run(argv=None) -> int:
         for index, (tool, angle) in enumerate(jobs):
             if index:
                 time.sleep(settings["gemini"].get("request_spacing_seconds", 20))
-            entry = process_one(settings, tool, angle, writer, links, detector, capture_ctx, publisher,
-                                publish_enabled, dry_run, history, tools_db)
+            entry = process_one(settings, tool, angle, writer, links, detector, capture_ctx, publishers,
+                                dry_run, history, tools_db)
             if entry:
                 created += 1
                 summary.append(f"| {tool['name']} | {entry['title']} | {entry['words']} | {entry['screenshots']} | "
-                               f"{entry['status']}{' — ' + entry['medium_url'] if entry.get('medium_url') else ''} |")
+                               f"{entry['status']} {' '.join(u for u in entry.get('urls', {}).values())} |")
             else:
                 summary.append(f"| {tool['name']} | — | — | — | failed (see log) |")
     finally:
@@ -132,7 +134,7 @@ def run(argv=None) -> int:
     return 0 if created else 4
 
 
-def process_one(settings, tool, angle, writer, links, detector, capture, publisher, publish_enabled, dry_run,
+def process_one(settings, tool, angle, writer, links, detector, capture, publishers, dry_run,
                 history, tools_db) -> dict | None:
     name = tool["name"]
     log.info("=== %s | angle: %s", name, angle)
@@ -187,20 +189,40 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
                       "words": meta["words"], "screenshots": len(shots), "status": "generated",
                       "minhash": minhash(article["markdown"]), "tags": article["tags"]})
 
+        disclosure = a.get("ai_disclosure_text") if a.get("ai_disclosure", True) else None
         if dry_run:
             entry["publish_reason"] = "dry run: publishing skipped"
-        elif publish_enabled:
-            result = publisher.publish(article["title"], medium_md, article["tags"], article_dir)
-            entry["publish_reason"] = result.reason or None
-            if result.success:
-                public = result.details.get("publishStatus") in ("public", "unlisted")
-                entry.update({"status": "published" if public else "medium_draft", "medium_url": result.url,
-                              "medium_post_id": result.post_id, "published_at": utc_now_iso()})
-            else:
-                entry["status"] = "publish_unavailable" if result.status == "unavailable" else "publish_failed"
-                log.warning("Not published: %s", result.reason)
-        else:
+        elif not publishers:
             entry["publish_reason"] = "no publishing destination enabled in settings"
+        else:
+            results, reasons, urls = {}, [], {}
+            for dest, pub in publishers.items():
+                if dest == "medium":
+                    res = pub.publish(article["title"], medium_md, article["tags"], article_dir)
+                else:
+                    body_out = body.strip() + (f"\n\n---\n\n*{disclosure}*\n" if disclosure else "\n")
+                    res = pub.publish(article["title"], body_out, article["tags"], article["meta_description"])
+                results[dest] = {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None,
+                                 "publish_status": res.details.get("publishStatus")}
+                if res.success:
+                    urls[dest] = res.url
+                else:
+                    reasons.append(f"{dest}: {res.reason}")
+                    log.warning("Not published to %s: %s", dest, res.reason)
+            entry["destinations"] = results
+            entry["urls"] = urls
+            entry["publish_reason"] = "; ".join(reasons) or None
+            public = [d for d, r in results.items() if r["status"] == "published" and r["publish_status"] in ("public", "unlisted")]
+            if public:
+                entry.update({"status": "published", "published_at": utc_now_iso()})
+                if "medium" in urls:
+                    entry["medium_url"] = urls["medium"]
+            elif urls:
+                entry["status"] = "draft_created"
+            elif any(r["status"] == "failed" for r in results.values()):
+                entry["status"] = "publish_failed"
+            else:
+                entry["status"] = "publish_unavailable"
 
         rec = tools_db["tools"].get(tool["url"])
         if rec is not None:

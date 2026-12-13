@@ -7,7 +7,25 @@
     "max_retries": 3,
     "max_pages_per_run": 150,
     "rescan_after_days": 7,
-    "exclude_language_prefixes": ["es", "de", "fr", "ar", "hi", "ur", "pt", "it", "ru", "ja", "zh", "tr", "id", "nl", "pl", "ko", "bn"],
+    "exclude_language_prefixes": [
+      "es",
+      "de",
+      "fr",
+      "ar",
+      "hi",
+      "ur",
+      "pt",
+      "it",
+      "ru",
+      "ja",
+      "zh",
+      "tr",
+      "id",
+      "nl",
+      "pl",
+      "ko",
+      "bn"
+    ],
     "exclude_path_patterns": [
       "^/$",
       "(^|/)(privacy-policy|privacy|cookie-policy|cookies|terms-and-conditions|terms|disclaimer|dmca|refund-policy)(/|$)",
@@ -15,7 +33,10 @@
       "(^|/)(author|category|tag|feed|wp-admin|wp-content|wp-json|services|free-tools|search)(/|$)",
       "/page/\\d+/?$"
     ],
-    "blog_path_patterns": ["^/blog/", "^/how-to-"]
+    "blog_path_patterns": [
+      "^/blog/",
+      "^/how-to-"
+    ]
   },
   "articles": {
     "per_day_min": 2,
@@ -26,7 +47,7 @@
     "max_links_per_article": 5,
     "related_tools_per_article": 3,
     "ai_disclosure": true,
-    "ai_disclosure_text": "This article was drafted with AI assistance and is based on the publicly documented features of the tool on Denwix.com. Screenshots were captured from the live tool page.",
+    "ai_disclosure_text": "This article was drafted with AI assistance and is based on the publicly documented features of the tool on Denwix.com.",
     "angles": [
       "step-by-step beginner tutorial",
       "common mistakes and how to avoid them",
@@ -46,7 +67,10 @@
   },
   "gemini": {
     "model": "gemini-3.8-flash",
-    "fallback_models": ["gemini-3.7-flash", "gemini-3.5-flash"],
+    "fallback_models": [
+      "gemini-3.7-flash",
+      "gemini-3.5-flash"
+    ],
     "temperature": 0.85,
     "max_retries": 5,
     "initial_backoff_seconds": 10,
@@ -66,7 +90,13 @@
     "embed_full_page": false,
     "max_full_page_height": 6000,
     "navigation_timeout_ms": 45000,
-    "panel_selectors": ["main form", "main textarea", "[class*='tool'] form", "[class*='tool-']", "main section"]
+    "panel_selectors": [
+      "main form",
+      "main textarea",
+      "[class*='tool'] form",
+      "[class*='tool-']",
+      "main section"
+    ]
   },
   "duplicates": {
     "tool_cooldown_days": 21,
@@ -75,7 +105,10 @@
     "same_day_tool_similarity_threshold": 0.6
   },
   "publishing": {
-    "destinations": ["medium"],
+    "destinations": [
+      "devto",
+      "medium"
+    ],
     "medium": {
       "enabled": true,
       "publish_status": "public",
@@ -84,6 +117,14 @@
       "max_tags": 5,
       "canonical_url": "",
       "upload_images": true
+    },
+    "devto": {
+      "enabled": true,
+      "published": true,
+      "max_tags": 4,
+      "canonical_url": "",
+      "image_base_url": "",
+      "note": "dev.to cannot upload images. Set image_base_url to a public URL serving this repo's article folders (e.g. when the repo is public) to show screenshots; empty = posts without screenshots."
     }
   },
   "schedule": {
