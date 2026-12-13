@@ -195,6 +195,7 @@ def find_panel(page, max_height: int = 1000):
         panel = handle.get_property("panel").as_element()
         target = handle.get_property("target").as_element()
         kind = info.get("kind")
+        log.info("Tool area: %s target (%s)", kind, info.get("label") or "-")
         if kind == "button":
             label = button_label(target)
             if not label:

@@ -34,12 +34,17 @@ jobs:
           from src.screenshot_capture import ScreenshotCapture
           s = load_settings()
           with ScreenshotCapture(s) as cap:
-              for path in os.environ["PATHS"].split():
+              os.environ.setdefault("X", "")
+          for path in os.environ["PATHS"].split():
                   out = Path("preview") / path.strip("/").replace("/", "_")
-                  for shot in cap.capture(s["site"]["base_url"].rstrip("/") + path, path.strip("/"), out):
-                      print(path, shot["kind"], "|", shot["alt"])
+                  try:
+                      for shot in cap.capture(s["site"]["base_url"].rstrip("/") + path, path.strip("/"), out):
+                          print(path, shot["kind"], "|", shot["alt"])
+                  except Exception as exc:
+                      print(path, "FAILED", exc)
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: preview
           path: preview/
