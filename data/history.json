@@ -232,6 +232,14 @@
           "reason": null,
           "tries": 1,
           "at": "2026-12-13T12:50:45.406695+00:00"
+        },
+        "mastodon": {
+          "status": "published",
+          "url": "https://mastodon.social/@denwix/117779190899794901",
+          "id": "117779190899794901",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-13T13:17:10.370902+00:00"
         }
       },
       "syndication_old": {
@@ -694,6 +702,14 @@
           "reason": null,
           "tries": 1,
           "at": "2026-12-13T12:50:45.525083+00:00"
+        },
+        "mastodon": {
+          "status": "published",
+          "url": "https://mastodon.social/@denwix/117779191039761474",
+          "id": "117779191039761474",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-13T13:17:12.677126+00:00"
         }
       },
       "syndication_old": {
@@ -792,7 +808,9 @@
           "reason": null,
           "publish_status": "public",
           "images": true,
-          "check_ok": true
+          "check_ok": true,
+          "body_hash": "26957644ddfdc2b7",
+          "checked_hash": true
         }
       },
       "urls": {
@@ -809,6 +827,14 @@
           "path": "articles/webp-to-jpg-converter/2026-12-13-troubleshooting-webp-to-jpg-conversions-common-errors-and",
           "tries": 1,
           "at": "2026-12-13T13:06:33+00:00"
+        },
+        "mastodon": {
+          "status": "published",
+          "url": "https://mastodon.social/@denwix/117779191113067216",
+          "id": "117779191113067216",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-13T13:17:13.952590+00:00"
         }
       }
     },
