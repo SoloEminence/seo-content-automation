@@ -206,7 +206,8 @@
           "url": "https://dev.to/denwix/audio-base64-encoding-issues-common-errors-and-how-to-fix-them-3p87",
           "id": "5254292",
           "reason": null,
-          "publish_status": "public"
+          "publish_status": "public",
+          "images": true
         },
         "medium": {
           "status": "unavailable",
