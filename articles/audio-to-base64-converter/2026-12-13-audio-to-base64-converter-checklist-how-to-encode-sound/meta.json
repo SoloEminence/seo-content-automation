@@ -1,0 +1,50 @@
+{
+  "title": "Audio to Base64 Converter Checklist: How to Encode Sound Files Cleanly",
+  "subtitle": "Follow this practical checklist to pick the right format, handle line wrapping, and encode audio into text without server uploads.",
+  "description": "Use this audio to base64 checklist to convert MP3, WAV, OGG, or M4A files into plain text or data URIs in your browser without uploading files.",
+  "tags": [
+    "Audio to Base64",
+    "Data URI",
+    "Web Audio",
+    "Developer Tools"
+  ],
+  "tool": "Audio to Base64 Converter",
+  "tool_url": "https://denwix.com/audio-to-base64-converter/",
+  "angle": "quick checklist for getting good results",
+  "generated_at": "2026-12-13T14:02:04+00:00",
+  "words": 1567,
+  "platform": "tumblr",
+  "variant_of": "articles/audio-to-base64-converter/2026-12-13-audio-base64-encoding-issues-common-errors-and-how-to-fix",
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Audio to Base64 Converter",
+        "url": "https://denwix.com/audio-to-base64-converter/"
+      },
+      {
+        "anchor": "Audio to Base64 Converter",
+        "url": "https://denwix.com/audio-to-base64-converter/"
+      },
+      {
+        "anchor": "Image To Base64 Converter",
+        "url": "https://denwix.com/image-to-base64-converter/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Audio to Base64 Converter on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Audio to Base64 Converter on Denwix: close-up of the main working area and its options"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Audio to Base64 Converter on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
