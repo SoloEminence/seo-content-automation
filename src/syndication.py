@@ -275,7 +275,7 @@ class WriteAs(Platform):
 
 
 # ---------------------------------------------------------------- Mastodon (link post)
-POST_STYLE = 3  # bump to re-edit earlier social posts into a new layout
+POST_STYLE = 4  # bump to re-edit earlier social posts into a new layout
 
 
 def plain(text: str) -> str:
@@ -414,35 +414,71 @@ class Bluesky(Platform):
     def available(self) -> bool:
         return bool(self.password())
 
-    def publish(self, post: dict) -> PublishResult:
+    def _session(self):
         sess = self.s.post(f"{self.API}/com.atproto.server.createSession", timeout=TIMEOUT, headers=UA,
                            json={"identifier": self.handle(), "password": self.password()})
         if not sess.ok:
-            return fail(sess, "bluesky login")
-        auth = {"Authorization": f"Bearer {sess.json()['accessJwt']}", **UA}
-        text = social_text(post, 290, hashtags=False)
-        start = text.encode("utf-8").index(post["link"].encode("utf-8"))
-        record = {"$type": "app.bsky.feed.post", "text": text, "langs": ["en"],
+            return None, None, sess
+        return {"Authorization": f"Bearer {sess.json()['accessJwt']}", **UA}, sess.json()["did"], sess
+
+    def _record(self, post: dict, auth: dict) -> dict:
+        """Designed post: compact link text with real link facets, takeaways, and a card with the cover."""
+        text = social_text(post, 295, hashtags=False, url_len=30)
+        facets = []
+        for url in re.findall(r"https?://\S+", text):
+            short = re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
+            short = short if len(short) <= 30 else short[:28] + "…"
+            text = text.replace(url, short, 1)
+            start = text.encode("utf-8").index(short.encode("utf-8"))
+            facets.append({"index": {"byteStart": start, "byteEnd": start + len(short.encode("utf-8"))},
+                           "features": [{"$type": "app.bsky.richtext.facet#link", "uri": url}]})
+        record = {"$type": "app.bsky.feed.post", "text": text, "langs": ["en"], "facets": facets,
                   "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-                  "facets": [{"index": {"byteStart": start, "byteEnd": start + len(post["link"].encode("utf-8"))},
-                              "features": [{"$type": "app.bsky.richtext.facet#link", "uri": post["link"]}]}],
                   "embed": {"$type": "app.bsky.embed.external",
                             "external": {"uri": post["link"], "title": post["title"],
                                          "description": post["description"][:300]}}}
         img = fetch_image(self.s, post.get("cover_url", ""))
-        if img:
-            if True:
-                blob = self.s.post(f"{self.API}/com.atproto.repo.uploadBlob", timeout=TIMEOUT, data=img,
-                                   headers={**auth, "Content-Type": "image/png"})
-                if blob.ok:
-                    record["embed"]["external"]["thumb"] = blob.json()["blob"]
+        if not img:
+            log.warning("bluesky: cover not downloaded (%s)", post.get("cover_url") or "no cover")
+        else:
+            mime = "image/jpeg" if img[:3] == b"\xff\xd8\xff" else "image/png"
+            blob = self.s.post(f"{self.API}/com.atproto.repo.uploadBlob", timeout=TIMEOUT, data=img,
+                               headers={**auth, "Content-Type": mime})
+            if blob.ok:
+                record["embed"]["external"]["thumb"] = blob.json()["blob"]
+            else:
+                log.warning("bluesky: cover upload failed (HTTP %s)", blob.status_code)
+        return record
+
+    def publish(self, post: dict) -> PublishResult:
+        auth, did, sess = self._session()
+        if not auth:
+            return fail(sess, "bluesky login")
         resp = self.s.post(f"{self.API}/com.atproto.repo.createRecord", timeout=TIMEOUT, headers=auth,
-                           json={"repo": sess.json()["did"], "collection": "app.bsky.feed.post", "record": record})
+                           json={"repo": did, "collection": "app.bsky.feed.post", "record": self._record(post, auth)})
         if resp.ok:
             rkey = resp.json()["uri"].rsplit("/", 1)[-1]
             return PublishResult(True, "published", post_id=resp.json()["uri"],
                                  url=f"https://bsky.app/profile/{self.handle()}/post/{rkey}")
         return fail(resp, "bluesky")
+
+    def update(self, post_id: str, post: dict) -> PublishResult:
+        """Rewrite our own earlier post in place (same address) with the current layout."""
+        auth, did, sess = self._session()
+        if not auth:
+            return fail(sess, "bluesky login")
+        rkey = post_id.rsplit("/", 1)[-1]
+        old = self.s.get(f"{self.API}/com.atproto.repo.getRecord", timeout=TIMEOUT, headers=auth,
+                         params={"repo": did, "collection": "app.bsky.feed.post", "rkey": rkey})
+        record = self._record(post, auth)
+        if old.ok:
+            record["createdAt"] = old.json()["value"].get("createdAt", record["createdAt"])
+        resp = self.s.post(f"{self.API}/com.atproto.repo.putRecord", timeout=TIMEOUT, headers=auth,
+                           json={"repo": did, "collection": "app.bsky.feed.post", "rkey": rkey, "record": record})
+        if resp.ok:
+            return PublishResult(True, "published", post_id=post_id,
+                                 url=f"https://bsky.app/profile/{self.handle()}/post/{rkey}")
+        return fail(resp, "bluesky edit")
 
 
 PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Mastodon, Bluesky]

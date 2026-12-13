@@ -210,3 +210,16 @@ def test_promo_waits_for_gemini_then_improves(settings, monkeypatch):
     assert edits and edits[0][0] == "9" and "Make redirects without errors." in edits[0][1]
     dp.post_daily_promo(settings, tools_db, history, lambda: Up())
     assert len(edits) == 1
+
+
+def test_bluesky_record_compact_links(monkeypatch):
+    b = sy.Bluesky()
+    monkeypatch.setattr(sy, "fetch_image", lambda s, u: None)
+    rec = b._record(post(), {})
+    text = rec["text"]
+    assert "https://" not in text and len(text) <= 300 and "✅" in text
+    raw = text.encode("utf-8")
+    uris = [f["features"][0]["uri"] for f in rec["facets"]]
+    assert "https://dev.to/denwix/x" in uris and "https://denwix.com/image-converter/" in uris
+    for f in rec["facets"]:
+        assert raw[f["index"]["byteStart"]:f["index"]["byteEnd"]].decode().startswith(("dev.to", "denwix.com"))
