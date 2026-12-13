@@ -11,7 +11,7 @@ import logging
 import re
 
 from .common import local_now, utc_now_iso
-from .syndication import Mastodon, clip
+from .syndication import Mastodon, clip, first_sentence
 
 log = logging.getLogger("promo")
 
@@ -27,7 +27,7 @@ Return JSON only: {{"hook": "one friendly sentence, max 110 characters, no hasht
 
 
 def pick_tool(tools_db: dict, history: dict, settings: dict) -> dict | None:
-    done = {p.get("url"): p.get("date", "") for p in history.get("daily_promos", [])}
+    done = {p.get("url"): p.get("date", "") for p in history.get("daily_promos", []) if p.get("status") == "published"}
     tools = [t for t in tools_db.get("tools", {}).values()
              if t.get("url") and t.get("name") and len(t.get("summary", "")) >= 200]
     if not tools:
@@ -42,12 +42,21 @@ def facts_for(tool: dict) -> str:
     return "\n".join(f"- {p}" for p in parts if p)
 
 
-def write_copy(tool: dict, writer) -> dict:
-    fallback = {"hook": clip(tool.get("meta_description") or tool.get("description", ""), 110),
-                "points": [clip(f, 70) for f in (tool.get("features") or [])[:3]],
-                "hashtags": ["FreeTools", "WebTools", "Denwix"]}
+def fallback_copy(tool: dict) -> dict:
+    """Clean copy from the scanned facts: whole short sentences only, nothing cut mid-thought."""
+    points = []
+    for f in (tool.get("features") or []):
+        head = re.split(r"(?<=[a-z])\s+(?=[A-Z])|[.:]\s", f.strip(), maxsplit=1)[0].strip(" .")
+        if 8 <= len(head) <= 70:
+            points.append(head)
+    return {"hook": first_sentence(tool.get("meta_description") or tool.get("description", ""), 140),
+            "points": points[:3], "hashtags": ["FreeTools", "WebTools", "Denwix"], "source": "facts"}
+
+
+def write_copy(tool: dict, writer) -> dict | None:
+    """Gemini copy, or None when Gemini is unavailable (the post then waits for a later run)."""
     if writer is None:
-        return fallback
+        return None
     try:
         text = writer._call(PROMPT.format(name=tool["name"], facts=facts_for(tool)))
         data = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
@@ -55,10 +64,11 @@ def write_copy(tool: dict, writer) -> dict:
         points = [clip(str(p), 75) for p in data.get("points", [])][:3]
         tags = [re.sub(r"[^A-Za-z0-9]", "", str(h)) for h in data.get("hashtags", [])][:3]
         if hook and len(points) >= 2:
-            return {"hook": hook, "points": points, "hashtags": [t for t in tags if t] or fallback["hashtags"]}
+            return {"hook": hook, "points": points, "hashtags": [t for t in tags if t] or ["FreeTools"],
+                    "source": "gemini"}
     except Exception as exc:  # noqa: BLE001
-        log.warning("Promo copy from Gemini failed (%s); using the scanned facts", exc.__class__.__name__)
-    return fallback
+        log.warning("Promo copy from Gemini failed (%s)", exc.__class__.__name__)
+    return None
 
 
 def promo_text(tool: dict, copy: dict, limit: int = 490) -> str:
@@ -84,26 +94,44 @@ def post_daily_promo(settings: dict, tools_db: dict, history: dict, get_writer=N
         return
     today = local_now(settings).strftime("%Y-%m-%d")
     promos = history.setdefault("daily_promos", [])
-    if any(p.get("date") == today and p.get("status") == "published" for p in promos):
+    mine = [p for p in promos if p.get("date") == today]
+    posted = next((p for p in mine if p.get("status") == "published"), None)
+    if posted and posted.get("copy") == "gemini":
         return
-    if sum(1 for p in promos if p.get("date") == today) >= 3:
-        return  # failed three times today; try again tomorrow
+    if posted:  # went out with plain copy (or an older layout): improve it in place once Gemini answers
+        tool = next((t for t in tools_db.get("tools", {}).values() if t.get("url") == posted.get("url")), None)
+        copy = write_copy(tool, _writer(get_writer)) if tool and posted.get("id") else None
+        if copy:
+            res = mastodon.update(posted["id"], {"text": promo_text(tool, copy), "link": tool["url"]})
+            if res.success:
+                posted["copy"] = "gemini"
+                log.info("Daily tool post improved: %s", posted.get("post_url"))
+        return
+    tries = sum(1 for p in mine if p.get("status") == "waiting")
     tool = pick_tool(tools_db, history, settings)
     if tool is None:
         return
-    writer = None
-    if get_writer is not None:
-        try:
-            writer = get_writer()
-        except Exception:  # noqa: BLE001
-            writer = None
-    copy = write_copy(tool, writer)
-    text = promo_text(tool, copy)
+    copy = write_copy(tool, _writer(get_writer))
+    if copy is None:
+        if tries < 2:  # the publisher runs 3 times a day; give Gemini two more chances
+            promos.append({"date": today, "url": tool["url"], "status": "waiting", "at": utc_now_iso()})
+            log.info("Daily tool post waits for Gemini (try %d)", tries + 1)
+            return
+        copy = fallback_copy(tool)
     res = mastodon.publish({"title": tool["name"], "description": "", "tags": [], "link": tool["url"],
-                            "tool_url": tool["url"], "cover_url": "", "takeaways": [], "text": text})
-    promos.append({"date": today, "url": tool["url"], "name": tool["name"], "status": res.status,
-                   "post_url": res.url, "reason": res.reason or None, "at": utc_now_iso()})
+                            "tool_url": tool["url"], "cover_url": "", "takeaways": [], "text": promo_text(tool, copy)})
+    promos.append({"date": today, "url": tool["url"], "name": tool["name"], "status": res.status, "id": res.post_id,
+                   "post_url": res.url, "copy": copy["source"], "reason": res.reason or None, "at": utc_now_iso()})
     if res.success:
         log.info("Daily tool post on Mastodon: %s -> %s", tool["name"], res.url)
     else:
         log.warning("Daily tool post failed: %s", res.reason)
+
+
+def _writer(get_writer):
+    if get_writer is None:
+        return None
+    try:
+        return get_writer()
+    except Exception:  # noqa: BLE001
+        return None
