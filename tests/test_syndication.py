@@ -63,8 +63,7 @@ def test_platforms_enable_only_with_secrets(settings, monkeypatch):
     for n in sy.SECRET_NAMES:
         monkeypatch.delenv(n, raising=False)
     assert [p.name for p in sy.enabled_platforms(settings)] == ["telegraph"]  # needs no secret
-    monkeypatch.setenv("MASTODON_INSTANCE", "mastodon.social")
-    monkeypatch.setenv("MASTODON_TOKEN", "t")
+    monkeypatch.setenv("MASTODON_API_KEY", "t")
     assert [p.name for p in sy.enabled_platforms(settings)] == ["telegraph", "mastodon"]
 
 

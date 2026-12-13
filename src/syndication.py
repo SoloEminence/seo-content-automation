@@ -289,15 +289,29 @@ def short_text(post: dict, limit: int, tag_style: bool = True) -> str:
 
 
 class Mastodon(Platform):
-    name, needs, full_article = "mastodon", ("MASTODON_INSTANCE", "MASTODON_TOKEN"), False
+    """Token from MASTODON_TOKEN or MASTODON_API_KEY; instance from MASTODON_INSTANCE (default mastodon.social)."""
+    name, full_article = "mastodon", False
+
+    @staticmethod
+    def token() -> str:
+        return env("MASTODON_TOKEN") or env("MASTODON_API_KEY")
+
+    @staticmethod
+    def instance() -> str:
+        inst = (env("MASTODON_INSTANCE") or "mastodon.social").rstrip("/")
+        return inst if inst.startswith("http") else "https://" + inst
+
+    def available(self) -> bool:
+        return bool(self.token())
 
     def publish(self, post: dict) -> PublishResult:
-        instance = env("MASTODON_INSTANCE").rstrip("/")
-        if not instance.startswith("http"):
-            instance = "https://" + instance
-        resp = self.s.post(f"{instance}/api/v1/statuses", timeout=TIMEOUT,
-                           headers={"Authorization": f"Bearer {env('MASTODON_TOKEN')}", **UA,
-                                    "Idempotency-Key": hashlib.sha1(post["link"].encode()).hexdigest()},
+        auth = {"Authorization": f"Bearer {self.token()}", **UA}
+        who = self.s.get(f"{self.instance()}/api/v1/accounts/verify_credentials", timeout=TIMEOUT, headers=auth)
+        if not who.ok:
+            return PublishResult(False, "failed", f"mastodon: key not accepted by {self.instance()} "
+                                 f"(HTTP {who.status_code}); set MASTODON_INSTANCE or use the app's access token")
+        resp = self.s.post(f"{self.instance()}/api/v1/statuses", timeout=TIMEOUT,
+                           headers={**auth, "Idempotency-Key": hashlib.sha1(post["link"].encode()).hexdigest()},
                            data={"status": short_text(post, 480), "visibility": "public", "language": "en"})
         if resp.ok:
             data = resp.json()
@@ -342,7 +356,7 @@ class Bluesky(Platform):
 
 
 PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Mastodon, Bluesky]
-SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION"})
+SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION", "MASTODON_TOKEN", "MASTODON_API_KEY", "MASTODON_INSTANCE"})
 
 
 def enabled_platforms(settings: dict, session: requests.Session | None = None) -> list[Platform]:
