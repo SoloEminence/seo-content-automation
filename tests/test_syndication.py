@@ -1,0 +1,102 @@
+import base64
+import hashlib
+import hmac
+import json
+
+from src import syndication as sy
+
+
+class FakeResponse:
+    def __init__(self, status=200, json_data=None, text=""):
+        self.status_code, self._json, self.text = status, json_data, text
+        self.ok = status < 400
+
+    def json(self):
+        return self._json
+
+
+class Session:
+    def __init__(self, responses):
+        self.responses, self.calls = list(responses), []
+
+    def post(self, url, **kw):
+        self.calls.append((url, kw))
+        return self.responses.pop(0)
+
+    def get(self, url, **kw):
+        self.calls.append((url, kw))
+        return self.responses.pop(0)
+
+
+META = {"title": "How to Convert Images", "description": "A short guide.", "tags": ["webp", "Images!"],
+        "tool": "Image Converter", "tool_url": "https://denwix.com/image-converter/"}
+BODY = "Intro.\n\n## Steps\n\n![Tool](https://raw.example/x.png)\n*Figure 1: Tool.*\n\n| A | B |\n|---|---|\n| 1 | 2 |\n"
+
+
+def post():
+    return sy.build_post(META, BODY, "https://dev.to/denwix/x", "https://raw.example", "AI note.",
+                         "https://raw.example/cover.png")
+
+
+def test_build_post_attribution_and_cta():
+    p = post()
+    assert p["markdown"].startswith("*Originally published on [dev.to](https://dev.to/denwix/x).*")
+    assert "Image Converter on Denwix" in p["markdown"] and "AI note." in p["markdown"]
+    assert "<table>" in p["html"] and p["tags"] == ["webp", "images"] and p["canonical"] == "https://dev.to/denwix/x"
+
+
+def test_telegraph_nodes_only_allowed_tags():
+    nodes = sy.telegraph_nodes(post()["html"])
+
+    def walk(ns):
+        for n in ns:
+            if isinstance(n, dict):
+                assert n["tag"] in sy.TELEGRAPH_TAGS
+                walk(n.get("children", []))
+    walk(nodes)
+    flat = json.dumps(nodes)
+    assert '"h3"' in flat and '"figure"' in flat and "A | B" in flat
+
+
+def test_platforms_enable_only_with_secrets(settings, monkeypatch):
+    for n in sy.SECRET_NAMES:
+        monkeypatch.delenv(n, raising=False)
+    assert sy.enabled_platforms(settings) == []
+    monkeypatch.setenv("TELEGRAPH_TOKEN", "t")
+    assert [p.name for p in sy.enabled_platforms(settings)] == ["telegraph"]
+
+
+def test_telegraph_publish_and_syndicate_once(monkeypatch):
+    monkeypatch.setenv("TELEGRAPH_TOKEN", "t")
+    s = Session([FakeResponse(200, json_data={"ok": True, "result": {"url": "https://telegra.ph/x", "path": "x"}})])
+    entry = {}
+    sy.syndicate(entry, post(), [sy.Telegraph(s)])
+    sy.syndicate(entry, post(), [sy.Telegraph(s)])  # already published: no second call
+    assert entry["syndication"]["telegraph"]["url"] == "https://telegra.ph/x" and len(s.calls) == 1
+
+
+def test_failures_retry_then_stop(monkeypatch):
+    monkeypatch.setenv("TELEGRAPH_TOKEN", "t")
+    s = Session([FakeResponse(200, json_data={"ok": False, "error": "FLOOD_WAIT"})] * 5)
+    entry = {}
+    for _ in range(5):
+        sy.syndicate(entry, post(), [sy.Telegraph(s)])
+    assert entry["syndication"]["telegraph"]["tries"] == 3 and len(s.calls) == 3
+
+
+def test_ghost_token_is_valid_hs256():
+    key = "abc123:" + "00ff" * 16
+    tok = sy.ghost_token(key, now=1000)
+    head, payload, sig = tok.split(".")
+    pad = lambda x: x + "=" * (-len(x) % 4)  # noqa: E731
+    assert json.loads(base64.urlsafe_b64decode(pad(head)))["kid"] == "abc123"
+    assert json.loads(base64.urlsafe_b64decode(pad(payload)))["aud"] == "/admin/"
+    good = hmac.new(bytes.fromhex("00ff" * 16), f"{head}.{payload}".encode(), hashlib.sha256).digest()
+    assert base64.urlsafe_b64decode(pad(sig)) == good
+
+
+def test_short_text_fits():
+    p = post()
+    p["description"] = "word " * 200
+    text = sy.short_text(p, 290, tag_style=False)
+    assert len(text) <= 290 and p["link"] in text

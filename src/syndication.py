@@ -1,0 +1,333 @@
+"""Cross-post published articles to other platforms through their official APIs.
+
+Each platform switches itself on when its GitHub secrets exist; nothing else to configure.
+Full articles go to Telegraph, Blogger, WordPress.com, Ghost, Tumblr and Write.as, each with an
+"Originally published on dev.to" line (and a canonical URL where the platform supports one).
+Mastodon and Bluesky get a short post that links to the article.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import json
+import logging
+import os
+import re
+import time
+from datetime import datetime, timezone
+
+import markdown as md_lib
+import requests
+from bs4 import BeautifulSoup, NavigableString, Tag
+
+from .medium_publisher import PublishResult
+
+log = logging.getLogger("syndication")
+UA = {"User-Agent": "denwix-content-automation/1.0 (+https://denwix.com/)"}
+TIMEOUT = 60
+
+
+def env(name: str) -> str:
+    return os.environ.get(name, "").strip()
+
+
+def to_html(markdown_text: str) -> str:
+    return md_lib.markdown(markdown_text, extensions=["tables", "fenced_code", "sane_lists"], output_format="html")
+
+
+def fail(resp: requests.Response | None, what: str) -> PublishResult:
+    if resp is None:
+        return PublishResult(False, "failed", f"{what}: no response")
+    detail = re.sub(r"\s+", " ", resp.text or "")[:200]
+    return PublishResult(False, "failed", f"{what}: HTTP {resp.status_code} {detail}")
+
+
+class Platform:
+    name = ""
+    needs: tuple[str, ...] = ()
+    full_article = True
+
+    def __init__(self, session: requests.Session | None = None):
+        self.s = session or requests.Session()
+
+    def available(self) -> bool:
+        return all(env(n) for n in self.needs)
+
+    def publish(self, post: dict) -> PublishResult:  # pragma: no cover - overridden
+        raise NotImplementedError
+
+
+# ---------------------------------------------------------------- Telegraph
+TELEGRAPH_TAGS = {"a", "aside", "b", "blockquote", "br", "code", "em", "figcaption", "figure", "h3", "h4", "hr",
+                  "i", "img", "li", "ol", "p", "pre", "s", "strong", "u", "ul"}
+
+
+def telegraph_nodes(html: str) -> list:
+    """Convert article HTML to Telegraph's node format (h2->h3, tables->lists, images->figures)."""
+    soup = BeautifulSoup(html, "html.parser")
+
+    def conv(el) -> list:
+        if isinstance(el, NavigableString):
+            text = str(el)
+            return [text] if text.strip() or text == " " else ([" "] if text else [])
+        if not isinstance(el, Tag):
+            return []
+        name = el.name
+        if name == "table":
+            rows = []
+            for tr in el.find_all("tr"):
+                cells = [c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])]
+                if tr.find("th"):
+                    rows.append({"tag": "li", "children": [{"tag": "strong", "children": [" | ".join(cells)]}]})
+                else:
+                    rows.append({"tag": "li", "children": [" | ".join(cells)]})
+            return [{"tag": "ul", "children": rows}]
+        if name == "img":
+            return [{"tag": "figure", "children": [{"tag": "img", "attrs": {"src": el.get("src", "")}}]}]
+        children = [n for c in el.children for n in conv(c)]
+        mapped = {"h1": "h3", "h2": "h3", "h3": "h4", "h4": "h4", "h5": "h4", "h6": "h4"}.get(name, name)
+        if mapped not in TELEGRAPH_TAGS:
+            return children
+        if mapped == "p" and any(isinstance(c, dict) and c.get("tag") == "figure" for c in children):
+            return [c for c in children if not (isinstance(c, str) and not c.strip())]
+        node: dict = {"tag": mapped}
+        if mapped == "a" and el.get("href"):
+            node["attrs"] = {"href": el["href"]}
+        if children:
+            node["children"] = children
+        return [node]
+
+    return [n for top in soup.children for n in conv(top) if not (isinstance(n, str) and not n.strip())]
+
+
+class Telegraph(Platform):
+    name, needs = "telegraph", ("TELEGRAPH_TOKEN",)
+
+    def publish(self, post: dict) -> PublishResult:
+        nodes = telegraph_nodes(post["html"])
+        resp = self.s.post("https://api.telegra.ph/createPage", timeout=TIMEOUT, headers=UA, data={
+            "access_token": env("TELEGRAPH_TOKEN"), "title": post["title"][:256], "author_name": "Denwix",
+            "author_url": "https://denwix.com/", "content": json.dumps(nodes, ensure_ascii=False),
+            "return_content": "false"})
+        data = resp.json() if resp.ok else {}
+        if data.get("ok"):
+            return PublishResult(True, "published", url=data["result"]["url"], post_id=data["result"]["path"])
+        return PublishResult(False, "failed", f"telegraph: {data.get('error') or resp.status_code}")
+
+
+# ---------------------------------------------------------------- Blogger
+class Blogger(Platform):
+    name = "blogger"
+    needs = ("BLOGGER_CLIENT_ID", "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN", "BLOGGER_BLOG_ID")
+
+    def publish(self, post: dict) -> PublishResult:
+        tok = self.s.post("https://oauth2.googleapis.com/token", timeout=TIMEOUT, data={
+            "client_id": env("BLOGGER_CLIENT_ID"), "client_secret": env("BLOGGER_CLIENT_SECRET"),
+            "refresh_token": env("BLOGGER_REFRESH_TOKEN"), "grant_type": "refresh_token"})
+        if not tok.ok:
+            return fail(tok, "blogger token")
+        resp = self.s.post(f"https://www.googleapis.com/blogger/v3/blogs/{env('BLOGGER_BLOG_ID')}/posts/",
+                           timeout=TIMEOUT, headers={"Authorization": f"Bearer {tok.json()['access_token']}", **UA},
+                           json={"kind": "blogger#post", "title": post["title"], "content": post["html"],
+                                 "labels": post["tags"]})
+        if resp.ok:
+            data = resp.json()
+            return PublishResult(True, "published", url=data.get("url"), post_id=data.get("id"))
+        return fail(resp, "blogger")
+
+
+# ---------------------------------------------------------------- WordPress.com
+class WordPressCom(Platform):
+    name, needs = "wordpress", ("WPCOM_TOKEN", "WPCOM_SITE")
+
+    def publish(self, post: dict) -> PublishResult:
+        resp = self.s.post(f"https://public-api.wordpress.com/rest/v1.1/sites/{env('WPCOM_SITE')}/posts/new",
+                           timeout=TIMEOUT, headers={"Authorization": f"Bearer {env('WPCOM_TOKEN')}", **UA},
+                           data={"title": post["title"], "content": post["html"], "excerpt": post["description"],
+                                 "tags": ",".join(post["tags"]), "status": "publish", "format": "standard"})
+        if resp.ok:
+            data = resp.json()
+            return PublishResult(True, "published", url=data.get("URL"), post_id=str(data.get("ID")))
+        return fail(resp, "wordpress")
+
+
+# ---------------------------------------------------------------- Ghost
+def ghost_token(admin_key: str, now: int | None = None) -> str:
+    key_id, secret = admin_key.split(":")
+    now = now or int(time.time())
+
+    def b64(raw: bytes) -> str:
+        return base64.urlsafe_b64encode(raw).rstrip(b"=").decode()
+
+    header = b64(json.dumps({"alg": "HS256", "typ": "JWT", "kid": key_id}, separators=(",", ":")).encode())
+    payload = b64(json.dumps({"iat": now, "exp": now + 300, "aud": "/admin/"}, separators=(",", ":")).encode())
+    sig = hmac.new(bytes.fromhex(secret), f"{header}.{payload}".encode(), hashlib.sha256).digest()
+    return f"{header}.{payload}.{b64(sig)}"
+
+
+class Ghost(Platform):
+    name, needs = "ghost", ("GHOST_ADMIN_URL", "GHOST_ADMIN_KEY")
+
+    def publish(self, post: dict) -> PublishResult:
+        url = env("GHOST_ADMIN_URL").rstrip("/") + "/ghost/api/admin/posts/?source=html"
+        body = {"title": post["title"], "html": post["html"], "status": "published",
+                "custom_excerpt": post["description"][:300], "tags": [{"name": t} for t in post["tags"]],
+                "canonical_url": post["canonical"]}
+        if post.get("cover_url"):
+            body["feature_image"] = post["cover_url"]
+        resp = self.s.post(url, timeout=TIMEOUT, json={"posts": [body]},
+                           headers={"Authorization": f"Ghost {ghost_token(env('GHOST_ADMIN_KEY'))}", **UA})
+        if resp.ok:
+            data = resp.json()["posts"][0]
+            return PublishResult(True, "published", url=data.get("url"), post_id=data.get("id"))
+        return fail(resp, "ghost")
+
+
+# ---------------------------------------------------------------- Tumblr
+class Tumblr(Platform):
+    name = "tumblr"
+    needs = ("TUMBLR_CONSUMER_KEY", "TUMBLR_CONSUMER_SECRET", "TUMBLR_TOKEN", "TUMBLR_TOKEN_SECRET", "TUMBLR_BLOG")
+
+    def publish(self, post: dict) -> PublishResult:
+        from requests_oauthlib import OAuth1
+
+        auth = OAuth1(env("TUMBLR_CONSUMER_KEY"), env("TUMBLR_CONSUMER_SECRET"),
+                      env("TUMBLR_TOKEN"), env("TUMBLR_TOKEN_SECRET"))
+        blog = env("TUMBLR_BLOG")
+        resp = self.s.post(f"https://api.tumblr.com/v2/blog/{blog}/post", auth=auth, timeout=TIMEOUT, headers=UA,
+                           data={"type": "text", "format": "html", "title": post["title"], "body": post["html"],
+                                 "tags": ",".join(post["tags"]), "state": "published"})
+        if resp.ok:
+            pid = str(resp.json().get("response", {}).get("id_string") or resp.json().get("response", {}).get("id"))
+            host = blog if "." in blog else f"{blog}.tumblr.com"
+            return PublishResult(True, "published", url=f"https://{host}/post/{pid}", post_id=pid)
+        return fail(resp, "tumblr")
+
+
+# ---------------------------------------------------------------- Write.as
+class WriteAs(Platform):
+    name, needs = "writeas", ("WRITEAS_TOKEN",)
+
+    def publish(self, post: dict) -> PublishResult:
+        alias = env("WRITEAS_COLLECTION")
+        url = f"https://write.as/api/collections/{alias}/posts" if alias else "https://write.as/api/posts"
+        tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", t) for t in post["tags"])
+        resp = self.s.post(url, timeout=TIMEOUT, headers={"Authorization": f"Token {env('WRITEAS_TOKEN')}", **UA},
+                           json={"title": post["title"], "body": post["markdown"] + f"\n\n{tags}\n"})
+        if resp.ok:
+            data = resp.json().get("data", {})
+            link = data.get("url") or (f"https://write.as/{alias}/{data.get('slug')}" if alias else
+                                       f"https://write.as/{data.get('id')}")
+            return PublishResult(True, "published", url=link, post_id=data.get("id"))
+        return fail(resp, "writeas")
+
+
+# ---------------------------------------------------------------- Mastodon (link post)
+def short_text(post: dict, limit: int, tag_style: bool = True) -> str:
+    tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", t) for t in post["tags"][:4]) if tag_style else ""
+    lead = post["title"]
+    desc = post["description"]
+    base = f"{lead}\n\n{{desc}}\n\n{post['link']}" + (f"\n\n{tags}" if tags else "")
+    room = limit - len(base.format(desc="")) - 1
+    if room < 20:
+        desc = ""
+    elif len(desc) > room:
+        desc = desc[:room - 1].rsplit(" ", 1)[0] + "…"
+    return base.format(desc=desc).replace("\n\n\n\n", "\n\n")
+
+
+class Mastodon(Platform):
+    name, needs, full_article = "mastodon", ("MASTODON_INSTANCE", "MASTODON_TOKEN"), False
+
+    def publish(self, post: dict) -> PublishResult:
+        instance = env("MASTODON_INSTANCE").rstrip("/")
+        if not instance.startswith("http"):
+            instance = "https://" + instance
+        resp = self.s.post(f"{instance}/api/v1/statuses", timeout=TIMEOUT,
+                           headers={"Authorization": f"Bearer {env('MASTODON_TOKEN')}", **UA,
+                                    "Idempotency-Key": hashlib.sha1(post["link"].encode()).hexdigest()},
+                           data={"status": short_text(post, 480), "visibility": "public", "language": "en"})
+        if resp.ok:
+            data = resp.json()
+            return PublishResult(True, "published", url=data.get("url"), post_id=data.get("id"))
+        return fail(resp, "mastodon")
+
+
+# ---------------------------------------------------------------- Bluesky (link post with card)
+class Bluesky(Platform):
+    name, needs, full_article = "bluesky", ("BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD"), False
+    API = "https://bsky.social/xrpc"
+
+    def publish(self, post: dict) -> PublishResult:
+        sess = self.s.post(f"{self.API}/com.atproto.server.createSession", timeout=TIMEOUT, headers=UA,
+                           json={"identifier": env("BLUESKY_HANDLE"), "password": env("BLUESKY_APP_PASSWORD")})
+        if not sess.ok:
+            return fail(sess, "bluesky login")
+        auth = {"Authorization": f"Bearer {sess.json()['accessJwt']}", **UA}
+        text = short_text(post, 290, tag_style=False)
+        start = text.encode("utf-8").index(post["link"].encode("utf-8"))
+        record = {"$type": "app.bsky.feed.post", "text": text, "langs": ["en"],
+                  "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                  "facets": [{"index": {"byteStart": start, "byteEnd": start + len(post["link"].encode("utf-8"))},
+                              "features": [{"$type": "app.bsky.richtext.facet#link", "uri": post["link"]}]}],
+                  "embed": {"$type": "app.bsky.embed.external",
+                            "external": {"uri": post["link"], "title": post["title"],
+                                         "description": post["description"][:300]}}}
+        if post.get("cover_url"):
+            img = self.s.get(post["cover_url"], timeout=TIMEOUT, headers=UA)
+            if img.ok and len(img.content) < 950_000:
+                blob = self.s.post(f"{self.API}/com.atproto.repo.uploadBlob", timeout=TIMEOUT, data=img.content,
+                                   headers={**auth, "Content-Type": "image/png"})
+                if blob.ok:
+                    record["embed"]["external"]["thumb"] = blob.json()["blob"]
+        resp = self.s.post(f"{self.API}/com.atproto.repo.createRecord", timeout=TIMEOUT, headers=auth,
+                           json={"repo": sess.json()["did"], "collection": "app.bsky.feed.post", "record": record})
+        if resp.ok:
+            rkey = resp.json()["uri"].rsplit("/", 1)[-1]
+            return PublishResult(True, "published", post_id=resp.json()["uri"],
+                                 url=f"https://bsky.app/profile/{env('BLUESKY_HANDLE')}/post/{rkey}")
+        return fail(resp, "bluesky")
+
+
+PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Mastodon, Bluesky]
+SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION"})
+
+
+def enabled_platforms(settings: dict, session: requests.Session | None = None) -> list[Platform]:
+    off = set(settings["publishing"].get("syndication", {}).get("disabled", []))
+    return [p for cls in PLATFORMS if cls.name not in off and (p := cls(session)).available()]
+
+
+def build_post(meta: dict, body_markdown: str, devto_url: str, image_url: str, disclosure: str | None,
+               cover_url: str = "") -> dict:
+    """Everything a platform needs. `body_markdown` already has absolute image URLs."""
+    tool, tool_url = meta.get("tool", "Denwix"), meta.get("tool_url", "https://denwix.com/")
+    lead = f"*Originally published on [dev.to]({devto_url}).*\n\n" if devto_url else ""
+    tail = f"\n\n**Try it yourself:** [{tool} on Denwix]({tool_url}). It is free and runs in your browser.\n"
+    if disclosure:
+        tail += f"\n---\n\n*{disclosure}*\n"
+    full_md = lead + body_markdown.strip() + tail
+    return {"title": meta.get("title", ""), "description": meta.get("description", ""),
+            "tags": [re.sub(r"[^a-z0-9 ]", "", t.lower()).strip() for t in meta.get("tags", []) if t][:5],
+            "markdown": full_md, "html": to_html(full_md), "canonical": devto_url or tool_url,
+            "link": devto_url or tool_url, "cover_url": cover_url, "tool_url": tool_url}
+
+
+def syndicate(entry: dict, post: dict, platforms: list[Platform], max_tries: int = 3) -> None:
+    """Publish to every enabled platform that does not have this article yet; result kept in entry."""
+    done = entry.setdefault("syndication", {})
+    for p in platforms:
+        rec = done.get(p.name, {})
+        if rec.get("status") == "published" or rec.get("tries", 0) >= max_tries:
+            continue
+        try:
+            res = p.publish(post)
+        except Exception as exc:  # noqa: BLE001
+            res = PublishResult(False, "failed", f"{p.name}: {exc.__class__.__name__}: {str(exc)[:150]}")
+        done[p.name] = {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None,
+                        "tries": rec.get("tries", 0) + 1, "at": datetime.now(timezone.utc).isoformat()}
+        if res.success:
+            log.info("Cross-posted to %s: %s", p.name, res.url)
+        else:
+            log.warning("Cross-post to %s failed: %s", p.name, res.reason)

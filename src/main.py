@@ -97,6 +97,7 @@ def run(argv=None) -> int:
     publishers = {} if dry_run else {d: factories[d](settings) for d in destinations if d in factories}
     if publishers:
         retry_unpublished(settings, history, publishers, links)
+        cross_post_recent(settings, history)
         write_json(HISTORY_PATH, history)
 
     target, jobs = plan(settings, tools_db, history, detector, args.count, random.Random())
@@ -146,6 +147,9 @@ def run(argv=None) -> int:
         write_json(HISTORY_PATH, history)
         write_json(TOOLS_PATH, tools_db)
 
+    if publishers:
+        cross_post_recent(settings, history)
+        write_json(HISTORY_PATH, history)
     reasons = {e.get("publish_reason") for e in history["articles"][-len(jobs):] if e.get("publish_reason")}
     if reasons:
         summary += ["", "**Publishing notes:**"] + [f"- {r}" for r in reasons]
@@ -314,6 +318,34 @@ def originality_problem(settings: dict, markdown_text: str, tool_url: str) -> st
     if src and copied_share(words, src) > pl.get("max_overlap_site", 0.05):
         return "the Denwix page (too many repeated phrases)"
     return None
+
+
+def cross_post_recent(settings: dict, history: dict, days: int = 7) -> None:
+    """Cross-post every article published on dev.to in the last `days` days to the enabled platforms.
+    Platforms that already have it are skipped; failures are retried on later runs (3 tries)."""
+    from .syndication import build_post, enabled_platforms, syndicate
+
+    platforms = enabled_platforms(settings)
+    if not platforms:
+        return
+    a = settings["articles"]
+    disclosure = a.get("ai_disclosure_text") if a.get("ai_disclosure", True) else None
+    now = local_now(settings)
+    for entry in history.get("articles", []):
+        dev = (entry.get("destinations") or {}).get("devto") or {}
+        when = parse_iso(entry.get("published_at") or entry.get("created_at"))
+        if entry.get("status") != "published" or not dev.get("url") or not entry.get("path") or not when:
+            continue
+        if (now - when).days > days:
+            continue
+        article_dir = ARTICLES_DIR.parent / entry["path"]
+        if not (article_dir / "article.md").exists():
+            continue
+        meta = read_json(article_dir / "meta.json", {})
+        image_url = image_dir_url(settings, article_dir) if dev.get("images") else ""
+        cover = f"{image_url}/screenshots/cover.png" if image_url and (article_dir / "screenshots" / "cover.png").exists() else ""
+        body = prepare_body(article_body_from_file(article_dir), image_url)
+        syndicate(entry, build_post(meta, body, dev["url"], image_url, disclosure, cover), platforms)
 
 
 def earlier_articles(article_dir: Path) -> dict[str, str]:
