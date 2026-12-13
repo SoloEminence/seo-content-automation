@@ -1,0 +1,80 @@
+{
+  "title": "HTML Email Previewer: Build and Test Gmail Templates",
+  "subtitle": "Integrate real-time Gmail rendering checks into your template design workflow before sending campaigns.",
+  "description": "Use a free HTML email previewer to inspect your code against Gmail's CSS rules, test desktop and mobile views, and catch layout issues early.",
+  "tags": [
+    "html email previewer",
+    "email template testing",
+    "gmail css rules",
+    "email development"
+  ],
+  "tool": "HTML Email Previewer",
+  "tool_url": "https://denwix.com/html-email-previewer/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "focus_keyword": "HTML email previewer",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "HTML email previewer",
+    "density": 0.5,
+    "uses": 7,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-13T17:59:47+00:00",
+  "words": 1516,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "HTML Email Previewer",
+        "url": "https://denwix.com/html-email-previewer/"
+      },
+      {
+        "anchor": "HTML Email Previewer",
+        "url": "https://denwix.com/html-email-previewer/"
+      },
+      {
+        "anchor": "HTML Formatter",
+        "url": "https://denwix.com/html-formatter/"
+      },
+      {
+        "anchor": "Email Extractor",
+        "url": "https://denwix.com/email-extractor/"
+      },
+      {
+        "anchor": "HTML Minifier",
+        "url": "https://denwix.com/html-minifier/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [
+    "avoid phrases: seamless"
+  ],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "HTML Email Previewer tool interface on Denwix with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "HTML Email Previewer working area on Denwix with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "HTML Email Previewer guide section on Denwix with the \"The HTML Email Previewer in Action\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "HTML Email Previewer on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
