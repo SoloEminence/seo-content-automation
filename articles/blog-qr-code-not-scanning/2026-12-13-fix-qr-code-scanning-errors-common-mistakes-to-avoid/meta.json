@@ -1,0 +1,63 @@
+{
+  "title": "Fix QR Code Scanning Errors: Common Mistakes to Avoid",
+  "subtitle": "Learn how contrast, sizing, URL length, and margins affect readability so your codes scan reliably every time.",
+  "description": "Stop QR code scanning errors on your prints. Discover how low contrast, dense URLs, missing quiet zones, and tiny sizes cause cameras to fail.",
+  "tags": [
+    "QR Codes",
+    "Print Design",
+    "Troubleshooting",
+    "Mobile Scanning"
+  ],
+  "tool": "QR Code Not Scanning? 6 Causes and How to Sort Them Out",
+  "tool_url": "https://denwix.com/blog/qr-code-not-scanning/",
+  "angle": "common mistakes and how to avoid them",
+  "focus_keyword": "QR code scanning errors",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "QR code scanning errors",
+    "density": 0.2,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-13T16:51:43+00:00",
+  "words": 1650,
+  "platform": "telegraph",
+  "variant_of": "articles/blog-qr-code-not-scanning/2026-12-13-qr-code-not-scanning-troubleshooting-steps-and-fixes",
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "QR Code Generator",
+        "url": "https://denwix.com/qr-code-generator/"
+      },
+      {
+        "anchor": "QR Code Not Scanning? 6 Causes and How to Sort Them Out",
+        "url": "https://denwix.com/blog/qr-code-not-scanning/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "QR Code Not Scanning? 6 Causes and How to Sort Them Out on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "QR Code Not Scanning? 6 Causes and How to Sort Them Out guide section on Denwix with the \"Cause 1: Low Contrast\" heading..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "QR Code Not Scanning? 6 Causes and How to Sort Them Out on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
