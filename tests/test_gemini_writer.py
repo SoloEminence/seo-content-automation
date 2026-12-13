@@ -78,6 +78,19 @@ def test_falls_back_to_next_model_on_404(settings):
     assert w.client.models.calls == [settings["gemini"]["model"], settings["gemini"]["fallback_models"][0]]
 
 
+def test_discovers_current_model_when_configured_ones_are_retired(settings):
+    class M:
+        def __init__(self, name):
+            self.name = f"models/{name}"
+            self.supported_actions = ["generateContent"]
+
+    w = writer(settings, [ApiErr(404), ApiErr(404), good_json()])
+    w.client.models.list = lambda: [M("gemini-3.0-pro"), M("gemini-3.5-flash"), M("gemini-3.5-flash-image"),
+                                    M("gemini-3.0-flash"), M("text-embedding-004")]
+    w.generate(TOOL, "angle", [], [])
+    assert w.client.models.calls[-1] == "gemini-3.5-flash"
+
+
 def test_short_draft_is_regenerated(settings):
     short = json.dumps({"title": "T", "subtitle": "S", "markdown": "## a\n\ntoo short"})
     w = writer(settings, [short, good_json()])

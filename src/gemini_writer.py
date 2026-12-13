@@ -182,8 +182,46 @@ class GeminiWriter:
         except ImportError:  # test doubles
             return {"system_instruction": SYSTEM_INSTRUCTION, "response_mime_type": "application/json"}
 
+    def discover_models(self) -> list[str]:
+        """Ask the API which text models this key can use; newest stable 'flash' first."""
+        names: list[str] = []
+        try:
+            for m in self.client.models.list():
+                name = (getattr(m, "name", "") or "").removeprefix("models/")
+                actions = getattr(m, "supported_actions", None) or []
+                if actions and "generateContent" not in actions:
+                    continue
+                if not re.match(r"gemini-\d", name) or re.search(r"image|tts|audio|live|embed|vision|thinking|exp", name):
+                    continue
+                names.append(name)
+        except Exception as exc:  # noqa: BLE001
+            log.error("Could not list Gemini models: %s", exc.__class__.__name__)
+            return []
+
+        def rank(n: str):
+            ver = tuple(int(x) for x in re.findall(r"\d+", n.split("-")[1])) if "-" in n else (0,)
+            return ("flash" in n and "lite" not in n, "preview" not in n, ver, "pro" not in n)
+
+        names.sort(key=rank, reverse=True)
+        log.info("Gemini models available to this key: %s", ", ".join(names[:10]) or "none")
+        return names
+
     def _call(self, prompt: str) -> str:
-        models = [self.cfg["model"]] + list(self.cfg.get("fallback_models", []))
+        models = list(getattr(self, "_working_models", None) or [self.cfg["model"]] + list(self.cfg.get("fallback_models", [])))
+        try:
+            return self._call_models(models, prompt)
+        except GeminiError as exc:
+            if not getattr(self, "_all_404", False):
+                raise
+            found = [m for m in self.discover_models() if m not in models][:3]
+            if not found:
+                raise GeminiError("None of the configured Gemini models exist any more and no replacement was found") from exc
+            log.warning("Configured models are retired; using %s (update gemini.model in settings.json)", found[0])
+            self._working_models = found
+            return self._call_models(found, prompt)
+
+    def _call_models(self, models: list[str], prompt: str) -> str:
+        self._all_404 = True
         max_retries = int(self.cfg.get("max_retries", 5))
         base = float(self.cfg.get("initial_backoff_seconds", 10))
         cap = float(self.cfg.get("max_backoff_seconds", 120))
@@ -206,6 +244,7 @@ class GeminiWriter:
                     if code == 404 or (code == 400 and "model" in str(exc).lower()):
                         log.warning("Model %s unavailable (%s); trying next model", model, code)
                         break
+                    self._all_404 = False
                     if code in (401, 403):
                         detail = re.sub(r"\s+", " ", str(exc))[:400]
                         raise GeminiError(f"Gemini rejected the API key ({code}). Check the GEMINI_API_KEY secret. "
