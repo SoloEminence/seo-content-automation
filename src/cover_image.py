@@ -50,6 +50,9 @@ def _wrap(draw: ImageDraw.ImageDraw, text: str, font, width: int, max_lines: int
     return lines
 
 
+COVER_NAME = "cover-v2.png"  # new name so platforms that cache by URL pick up the fixed layout
+
+
 def make_cover(title: str, label: str, screenshot: Path | None, dest: Path) -> Path:
     img = Image.new("RGB", (W, H))
     top, bottom = (15, 32, 77), (37, 99, 235)

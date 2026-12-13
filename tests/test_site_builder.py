@@ -8,7 +8,7 @@ from src import site_builder as sb
 def make_article(root, name, status, dry=False, check_ok=None):
     d = root / "articles" / "tool" / f"2026-12-13-{name}"
     (d / "screenshots").mkdir(parents=True)
-    Image.new("RGB", (100, 42), (10, 20, 200)).save(d / "screenshots" / "cover.png")
+    Image.new("RGB", (100, 42), (10, 20, 200)).save(d / "screenshots" / "cover-v2.png")
     Image.new("RGB", (100, 60), (200, 20, 10)).save(d / "screenshots" / "tool-interface.png")
     body = ("Intro text.\n\n## Section\n\n![Tool view](screenshots/tool-interface.png)\n*Figure 1: The tool.*\n\n"
             "| A | B |\n|---|---|\n| 1 | 2 |\n\nSee [the tool](https://denwix.com/tool/).\n")
@@ -40,5 +40,5 @@ def test_blog_lists_only_verified_posts(settings, tmp_path, monkeypatch):
     post = (out / "posts" / "live" / "index.html").read_text(encoding="utf-8")
     assert "<table>" in post and 'src="screenshots/tool-interface.png"' in post
     assert "BlogPosting" in post and 'rel="canonical" href="https://dev.to/denwix/live"' in post
-    assert (out / "posts" / "live" / "screenshots" / "cover.png").exists()
+    assert (out / "posts" / "live" / "screenshots" / "cover-v2.png").exists()
     assert "posts/live/" in (out / "sitemap.xml").read_text() and "<item>" in (out / "feed.xml").read_text()

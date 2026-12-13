@@ -28,6 +28,7 @@ from .common import (ARTICLES_DIR, HISTORY_PATH, LOGS_DIR, TOOLS_PATH, load_sett
                      setup_logging, slugify, utc_now_iso, word_count, write_json)
 from .duplicate_detector import DuplicateDetector, minhash
 from .gemini_writer import GeminiError, GeminiWriter
+from .cover_image import COVER_NAME, make_cover
 from .devto_publisher import DevtoPublisher, devto_tags, prepare_body
 from .prepublish_checker import check_article, url_ok
 from .medium_publisher import PublishResult
@@ -195,10 +196,8 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
                 log.error("Screenshot capture failed for %s: %s", tool["url"], exc)
         body = ab.insert_screenshots(body, shots, name, article_dir, settings["screenshots"].get("embed_full_page", False))
         try:
-            from .cover_image import make_cover
-
             first = next((Path(s["path"]) for s in shots if s["kind"] == "tool-interface"), None)
-            make_cover(article["title"], name, first, article_dir / "screenshots" / "cover.png")
+            make_cover(article["title"], name, first, article_dir / "screenshots" / COVER_NAME)
         except Exception:  # noqa: BLE001
             log.exception("Cover image failed; publishing without a cover")
 
@@ -261,7 +260,7 @@ def publish_entry(settings, entry, title, description, tags, body, article_dir: 
             shots_dir = article_dir / "screenshots"
             has_images = shots_dir.exists() and any(shots_dir.iterdir())
             image_url = image_dir_url(settings, article_dir) if has_images and push_files(article_dir) else ""
-            cover_url = f"{image_url}/screenshots/cover.png" if image_url and (shots_dir / "cover.png").exists() else ""
+            cover_url = f"{image_url}/screenshots/{COVER_NAME}" if image_url and (shots_dir / COVER_NAME).exists() else ""
             report = check_article(settings=settings, title=title, description=description, tags=devto_tags(tags),
                                    body=prepare_body(body_out, image_url), article_dir=article_dir, host=host,
                                    link_ok=links.verifier.verify, image_ok=lambda u: url_ok(u, want_image=True),
@@ -343,7 +342,7 @@ def cross_post_recent(settings: dict, history: dict, days: int = 7) -> None:
             continue
         meta = read_json(article_dir / "meta.json", {})
         image_url = image_dir_url(settings, article_dir) if dev.get("images") else ""
-        cover = f"{image_url}/screenshots/cover.png" if image_url and (article_dir / "screenshots" / "cover.png").exists() else ""
+        cover = f"{image_url}/screenshots/cover.png" if image_url and (article_dir / "screenshots" / COVER_NAME).exists() else ""
         body = prepare_body(article_body_from_file(article_dir), image_url)
         syndicate(entry, build_post(meta, body, dev["url"], image_url, disclosure, cover), platforms)
 
@@ -441,11 +440,19 @@ def refresh_devto_images(settings: dict) -> int:
         md_file = article_dir / "article.md"
         if not md_file.exists() or not (article_dir / "screenshots").exists():
             continue
+        shots = article_dir / "screenshots"
+        if not (shots / COVER_NAME).exists() and (shots / "tool-interface.png").exists():
+            meta = read_json(article_dir / "meta.json", {})
+            make_cover(meta.get("title", entry.get("title", "")), meta.get("tool", entry.get("tool_name", "")),
+                       shots / "tool-interface.png", shots / COVER_NAME)
+            (shots / "cover.png").unlink(missing_ok=True)
+            push_files(article_dir)
+        cover = f"{image_dir_url(settings, article_dir)}/screenshots/{COVER_NAME}" if (shots / COVER_NAME).exists() else ""
         body = article_body_from_file(article_dir).strip() + (f"\n\n---\n\n*{disclosure}*\n" if disclosure else "\n")
-        digest = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
-        if dev.get("images") and dev.get("body_hash", digest if dev.get("checked_hash") else "") == digest:
+        digest = hashlib.sha256((body + cover).encode("utf-8")).hexdigest()[:16]
+        if dev.get("images") and dev.get("body_hash") == digest:
             continue  # live post already matches the article in the repo
-        res = pub.update_body(dev["id"], body, image_dir_url(settings, article_dir))
+        res = pub.update_body(dev["id"], body, image_dir_url(settings, article_dir), main_image=cover)
         if res.success:
             dev["images"] = True
             dev["body_hash"] = digest

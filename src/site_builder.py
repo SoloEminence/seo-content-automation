@@ -17,6 +17,8 @@ from pathlib import Path
 
 import markdown
 
+from .cover_image import COVER_NAME
+
 from .common import ARTICLES_DIR, HISTORY_PATH, ROOT, load_settings, read_json, word_count
 
 log = logging.getLogger("site")
@@ -149,8 +151,8 @@ def build(settings: dict | None = None, out_dir: Path = SITE_DIR) -> int:
         shots = post["dir"] / "screenshots"
         if shots.exists():
             shutil.copytree(shots, dest / "screenshots")
-        has_cover = (dest / "screenshots" / "cover.png").exists()
-        cover_url = f"{url}screenshots/cover.png" if has_cover else ""
+        has_cover = (dest / "screenshots" / COVER_NAME).exists()
+        cover_url = f"{url}screenshots/{COVER_NAME}" if has_cover else ""
         content = render_markdown(body_markdown(post["dir"]))
         tool_url = meta.get("tool_url", settings["site"]["base_url"])
         tool = meta.get("tool", "this tool")
@@ -165,7 +167,7 @@ def build(settings: dict | None = None, out_dir: Path = SITE_DIR) -> int:
 <p class="meta">{esc(post['date'])} · {esc(tool)}</p>
 <h1>{esc(meta.get('title', ''))}</h1>
 <p class="sub">{esc(meta.get('subtitle', ''))}</p>
-{f'<img class="cover" src="screenshots/cover.png" width="1000" height="420" alt="{esc(meta.get("title", ""))}">' if has_cover else ''}
+{f'<img class="cover" src="screenshots/{COVER_NAME}" width="1000" height="420" alt="{esc(meta.get("title", ""))}">' if has_cover else ''}
 {content}
 <div class="cta"><strong>Try it yourself:</strong> <a href="{esc(tool_url)}">{esc(tool)} on Denwix</a>. It is free and runs in your browser.</div>
 {f'<p class="note"><em>{esc(disclosure)}</em></p>' if disclosure else ''}
@@ -173,7 +175,7 @@ def build(settings: dict | None = None, out_dir: Path = SITE_DIR) -> int:
         head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
         (dest / "index.html").write_text(page(f"{meta.get('title', '')} | {blog['title']}", meta.get("description", ""),
                                               canonical, body, settings, head, cover_url, "article"), encoding="utf-8")
-        thumb = f'<a href="posts/{slug}/"><img src="posts/{slug}/screenshots/cover.png" width="1000" height="420" alt="" loading="lazy"></a>' if has_cover else "<span></span>"
+        thumb = f'<a href="posts/{slug}/"><img src="posts/{slug}/screenshots/{COVER_NAME}" width="1000" height="420" alt="" loading="lazy"></a>' if has_cover else "<span></span>"
         cards.append(f"""<li class="card">{thumb}<div><h2><a href="posts/{slug}/">{esc(meta.get('title', ''))}</a></h2>
 <div class="meta">{esc(post['date'])} · {esc(tool)}</div><p>{esc(meta.get('description', ''))}</p></div></li>""")
 

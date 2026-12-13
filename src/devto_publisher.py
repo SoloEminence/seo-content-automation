@@ -133,13 +133,14 @@ class DevtoPublisher:
             return []
         return [a.get("title", "") for a in (resp.json() or []) if isinstance(a, dict)]
 
-    def update_body(self, article_id: str, body: str, image_dir_url: str) -> PublishResult:
+    def update_body(self, article_id: str, body: str, image_dir_url: str, main_image: str = "") -> PublishResult:
         """Replace the markdown of an existing article (used to add screenshots to older posts)."""
         ok, reason = self.available()
         if not ok:
             return PublishResult(False, "unavailable", reason)
         resp = self._request("PUT", f"{API}/articles/{article_id}",
-                             json={"article": {"body_markdown": prepare_body(body, image_dir_url)}})
+                             json={"article": {"body_markdown": prepare_body(body, image_dir_url),
+                                               **({"main_image": main_image} if main_image else {})}})
         if resp is not None and resp.status_code == 200 and (resp.json() or {}).get("url"):
             return PublishResult(True, "published", "", resp.json()["url"], str(article_id))
         code = getattr(resp, "status_code", "no response")
