@@ -238,11 +238,11 @@ class Ghost(Platform):
 # ---------------------------------------------------------------- Tumblr
 class Tumblr(Platform):
     name = "tumblr"
-    needs = ("TUMBLR_CONSUMER_SECRET", "TUMBLR_TOKEN", "TUMBLR_TOKEN_SECRET", "TUMBLR_BLOG")
+    needs = ("TUMBLR_CONSUMER_SECRET", "TUMBLR_TOKEN", "TUMBLR_TOKEN_SECRET")
 
     @staticmethod
     def key() -> str:
-        return env("TUMBLR_CONSUMER_KEY") or env("TUMBLR_API_KEY")
+        return env("TUMBLR_CONSUMER_KEY") or env("TUMBLR_API_KEY") or env("OAUTH_CONSUMER_KEY")
 
     def available(self) -> bool:
         return bool(self.key()) and super().available()
@@ -252,7 +252,7 @@ class Tumblr(Platform):
 
         auth = OAuth1(self.key(), env("TUMBLR_CONSUMER_SECRET"),
                       env("TUMBLR_TOKEN"), env("TUMBLR_TOKEN_SECRET"))
-        blog = env("TUMBLR_BLOG")
+        blog = env("TUMBLR_BLOG") or "denwix.tumblr.com"
         resp = self.s.post(f"https://api.tumblr.com/v2/blog/{blog}/post", auth=auth, timeout=TIMEOUT, headers=UA,
                            data={"type": "text", "format": "html", "title": post["title"], "body": post["html"],
                                  "tags": ",".join(post["tags"]), "state": "published"})
@@ -491,7 +491,7 @@ class Bluesky(Platform):
 PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Mastodon, Bluesky]
 SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION", "MASTODON_TOKEN", "MASTODON_API_KEY", "MASTODON_INSTANCE",
                                                                  "BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD", "BSKY_API_KEY", "BSKY_HANDLE",
-                                                                 "TUMBLR_CONSUMER_KEY", "TUMBLR_API_KEY"})
+                                                                 "TUMBLR_CONSUMER_KEY", "TUMBLR_API_KEY", "OAUTH_CONSUMER_KEY"})
 
 
 def enabled_platforms(settings: dict, session: requests.Session | None = None) -> list[Platform]:
