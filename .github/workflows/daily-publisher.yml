@@ -121,6 +121,7 @@ jobs:
       - name: Self-repair retry
         if: steps.run.outcome == 'failure'
         timeout-minutes: 40
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
