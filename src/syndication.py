@@ -49,8 +49,40 @@ def fix_lists(markdown_text: str) -> str:
     return "\n".join(out)
 
 
+IMG_STYLE = "max-width:100%;height:auto;display:block;margin:0 auto;border-radius:6px;border:1px solid #e2e4e7"
+CAP_STYLE = "font-size:0.9em;color:#646970;text-align:center;margin-top:0.5em"
+TABLE_STYLE = "width:100%;border-collapse:collapse;margin:1.5em 0"
+CELL_STYLE = "border:1px solid #dcdcde;padding:8px 10px;text-align:left;vertical-align:top"
+
+
 def to_html(markdown_text: str) -> str:
-    return md_lib.markdown(fix_lists(markdown_text), extensions=["tables", "fenced_code", "sane_lists"], output_format="html")
+    """Markdown to HTML that looks right in any blog theme: images never wider than the text column,
+    screenshots as figures with their caption, tables with borders."""
+    raw = md_lib.markdown(fix_lists(markdown_text), extensions=["tables", "fenced_code", "sane_lists"], output_format="html")
+    soup = BeautifulSoup(raw, "html.parser")
+    for p in soup.find_all("p"):
+        img = p.find("img")
+        if not img:
+            continue
+        img["style"] = IMG_STYLE
+        img["loading"] = "lazy"
+        fig = soup.new_tag("figure", style="margin:1.75em 0;max-width:100%")
+        fig.append(img.extract())
+        cap = p.find("em")
+        if cap and cap.get_text(strip=True).lower().startswith("figure"):
+            fc = soup.new_tag("figcaption", style=CAP_STYLE)
+            fc.string = cap.get_text(" ", strip=True)
+            fig.append(fc)
+            cap.decompose()
+        rest = p.get_text(strip=True)
+        p.insert_before(fig)
+        if not rest:
+            p.decompose()
+    for t in soup.find_all("table"):
+        t["style"] = TABLE_STYLE
+        for c in t.find_all(["th", "td"]):
+            c["style"] = CELL_STYLE + (";background:#f6f7f7;font-weight:600" if c.name == "th" else "")
+    return str(soup)
 
 
 def fail(resp: requests.Response | None, what: str) -> PublishResult:
@@ -108,6 +140,12 @@ def telegraph_nodes(html: str) -> list:
                     item.append(" — " + "; ".join(rest))
                 rows.append({"tag": "li", "children": item})
             return [{"tag": "ul", "children": rows}]
+        if name == "figure":
+            img, cap = el.find("img"), el.find("figcaption")
+            kids = [{"tag": "img", "attrs": {"src": img.get("src", "")}}] if img else []
+            if cap and cap.get_text(strip=True):
+                kids.append({"tag": "figcaption", "children": [cap.get_text(" ", strip=True)]})
+            return [{"tag": "figure", "children": kids}] if kids else []
         if name == "img":
             return [{"tag": "figure", "children": [{"tag": "img", "attrs": {"src": el.get("src", "")}}]}]
         children = [n for c in el.children for n in conv(c)]
@@ -200,6 +238,14 @@ class WordPressCom(Platform):
             data = resp.json()
             return PublishResult(True, "published", url=data.get("URL"), post_id=str(data.get("ID")))
         return fail(resp, "wordpress")
+
+    def update(self, post_id: str, post: dict) -> PublishResult:
+        resp = self.s.post(f"https://public-api.wordpress.com/rest/v1.1/sites/{env('WPCOM_SITE')}/posts/{post_id}",
+                           timeout=TIMEOUT, headers={"Authorization": f"Bearer {env('WPCOM_TOKEN')}", **UA},
+                           data={"content": post["html"]})
+        if resp.ok:
+            return PublishResult(True, "published", url=resp.json().get("URL"), post_id=post_id)
+        return fail(resp, "wordpress edit")
 
 
 # ---------------------------------------------------------------- Ghost

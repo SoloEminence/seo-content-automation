@@ -102,6 +102,7 @@ def run(argv=None) -> int:
         safely("cross-posting", cross_post_recent, settings, history, tools_db, links, detector,
                lambda: lazy_writer(settings))
         safely("daily tool post", post_daily_promo, settings, tools_db, history, lambda: lazy_writer(settings))
+        safely("restyle of earlier blog posts", restyle_full_posts, settings, history)
         write_json(HISTORY_PATH, history)
 
     target, jobs = plan(settings, tools_db, history, detector, args.count, random.Random())
@@ -317,6 +318,33 @@ def originality_problem(settings: dict, markdown_text: str, tool_url: str) -> st
     return None
 
 
+HTML_STYLE = 2  # bump when to_html changes how articles look, to re-send earlier posts once
+
+
+def restyle_full_posts(settings: dict, history: dict) -> None:
+    """Re-send earlier full-article posts (platforms that allow editing) with the current HTML layout."""
+    from .syndication import build_post, enabled_platforms
+
+    platforms = {p.name: p for p in enabled_platforms(settings) if p.full_article and hasattr(p, "update")}
+    a = settings["articles"]
+    disclosure = a.get("ai_disclosure_text") if a.get("ai_disclosure", True) else None
+    for e in history.get("articles", []):
+        name = e.get("platform")
+        dest = (e.get("destinations") or {}).get(name or "", {})
+        if name not in platforms or e.get("status") != "published" or not dest.get("id") \
+                or dest.get("style", 1) >= HTML_STYLE or not e.get("path"):
+            continue
+        article_dir = ARTICLES_DIR.parent / e["path"]
+        if not (article_dir / "article.md").exists():
+            continue
+        meta = read_json(article_dir / "meta.json", {})
+        image_url = image_dir_url(settings, article_dir) if (article_dir / "screenshots").exists() else ""
+        body = prepare_body(article_body_from_file(article_dir), image_url)
+        res = platforms[name].update(dest["id"], build_post(meta, body, "", image_url, disclosure))
+        dest["style"] = HTML_STYLE  # once, whatever happens: a failed edit leaves the live post as it is
+        log.info("Restyled %s post %s: %s", name, dest.get("url"), "ok" if res.success else res.reason)
+
+
 def safely(what: str, fn, *args) -> None:
     """Self-repair: a side task failing (a platform down, a network error) never stops the run;
     whatever was not done is picked up again on the next run."""
@@ -466,7 +494,7 @@ def publish_variant(settings, entry, meta, platform, tools_db, links, detector, 
         "dry_run": False, "title": article["title"], "path": new_dir.relative_to(ARTICLES_DIR.parent).as_posix(),
         "words": vmeta["words"], "screenshots": len(shots), "tags": article["tags"], "minhash": minhash(article["markdown"]),
         "variant_of": entry.get("id"), "platform": platform.name,
-        "destinations": {platform.name: {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None}},
+        "destinations": {platform.name: {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None, "style": HTML_STYLE}},
         "urls": {platform.name: res.url} if res.success else {}})
     push_files(new_dir)
     if res.success:

@@ -223,3 +223,11 @@ def test_bluesky_record_compact_links(monkeypatch):
     assert "https://dev.to/denwix/x" in uris and "https://denwix.com/image-converter/" in uris
     for f in rec["facets"]:
         assert raw[f["index"]["byteStart"]:f["index"]["byteEnd"]].decode().startswith(("dev.to", "denwix.com"))
+
+
+def test_html_images_fit_the_column():
+    html = sy.to_html("Text.\n\n![Alt text](https://x/a.png)\n*Figure 1: The tool.*\n\n| A | B |\n|---|---|\n| 1 | 2 |\n")
+    assert "<figure" in html and "max-width:100%" in html and "<figcaption" in html and "Figure 1: The tool." in html
+    assert "<p></p>" not in html and "border-collapse" in html
+    nodes = json.dumps(sy.telegraph_nodes(html))
+    assert '"figcaption"' in nodes and nodes.count('"figure"') == 1
