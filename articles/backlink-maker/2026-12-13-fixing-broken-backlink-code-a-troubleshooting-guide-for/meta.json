@@ -52,5 +52,16 @@
       "file": "full-page.png",
       "alt": "Free Backlink Generator on Denwix: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "images",
+      "links"
+    ]
+  }
 }

@@ -2514,9 +2514,9 @@
       "last_scanned": "2026-12-13T09:49:34+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "not_published",
-      "last_article_date": null,
-      "article_count": 0
+      "publication_status": "published",
+      "last_article_date": "2026-12-13T12:16:38+00:00",
+      "article_count": 1
     },
     "https://denwix.com/link-extractor/": {
       "name": "Link Extractor",
@@ -10765,6 +10765,6 @@
       "article_count": 0
     }
   },
-  "last_scan": "2026-12-13T12:03:54+00:00",
+  "last_scan": "2026-12-13T12:16:37+00:00",
   "other_pages": {}
 }

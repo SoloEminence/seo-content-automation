@@ -1,0 +1,16 @@
+2026-12-13T12:16:21Z INFO    [main] Run started (dry_run=False) log=run-20261213-121621.log
+2026-12-13T12:16:37Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T12:16:37Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-13T12:16:37Z INFO    [scheduler] Articles to create this run: 1
+2026-12-13T12:16:38Z INFO    [main] === Free Backlink Generator | angle: troubleshooting guide for typical problems
+2026-12-13T12:17:12Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T12:17:13Z INFO    [backlinks] Removed link URL (not a Denwix URL)
+2026-12-13T12:17:18Z INFO    [screenshots] Tool area: input target (-)
+2026-12-13T12:17:18Z INFO    [screenshots] Saved tool-interface.png (109 KB)
+2026-12-13T12:17:19Z INFO    [screenshots] Saved tool-panel.png (86 KB)
+2026-12-13T12:17:19Z INFO    [screenshots] Saved page-guide.png (188 KB)
+2026-12-13T12:17:21Z INFO    [screenshots] Saved full-page.png (1226 KB)
+2026-12-13T12:17:21Z INFO    [cover] Cover image saved (60 KB)
+2026-12-13T12:17:29Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T12:17:29Z INFO    [devto] dev.to confirmed article 5254505 (public)
+2026-12-13T12:17:29Z INFO    [main] Run finished: 1/1 articles created
