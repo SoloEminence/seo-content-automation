@@ -275,17 +275,58 @@ class WriteAs(Platform):
 
 
 # ---------------------------------------------------------------- Mastodon (link post)
-def short_text(post: dict, limit: int, tag_style: bool = True) -> str:
-    tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", t) for t in post["tags"][:4]) if tag_style else ""
-    lead = post["title"]
-    desc = post["description"]
-    base = f"{lead}\n\n{{desc}}\n\n{post['link']}" + (f"\n\n{tags}" if tags else "")
-    room = limit - len(base.format(desc="")) - 1
-    if room < 20:
-        desc = ""
-    elif len(desc) > room:
-        desc = desc[:room - 1].rsplit(" ", 1)[0] + "…"
-    return base.format(desc=desc).replace("\n\n\n\n", "\n\n")
+POST_STYLE = 2  # bump to re-edit earlier social posts into a new layout
+
+
+def plain(text: str) -> str:
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    return re.sub(r"[*_`#>]", "", text).strip()
+
+
+def takeaways(markdown_text: str, n: int = 3) -> list[str]:
+    """The article's own 'Key takeaways' bullets, cleaned."""
+    m = re.search(r"Key takeaways\**\s*\n((?:\s*[-*]\s+.+\n?)+)", markdown_text, re.I)
+    if not m:
+        return []
+    return [plain(re.sub(r"^\s*[-*]\s+", "", line)) for line in m.group(1).strip().splitlines()][:n]
+
+
+def clip(text: str, n: int) -> str:
+    text = text.strip()
+    if len(text) <= n:
+        return text
+    cut = text[:n - 1].rsplit(" ", 1)[0].rstrip(",;:.-—")
+    return cut + "…"
+
+
+def social_text(post: dict, limit: int, hashtags: bool = True) -> str:
+    """A designed social post: title, short hook, the article's key takeaways, links, a few hashtags.
+    Shrinks takeaways (then drops them one by one) until it fits `limit` characters."""
+    tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", t.title()) for t in post["tags"][:3]) if hashtags else ""
+    points = list(post.get("takeaways", []))
+    head = f"📘 {post['title']}"
+    tail = f"📖 Full guide: {post['link']}"
+    if post.get("tool_url") and post["tool_url"] != post["link"]:
+        tail += f"\n🛠️ Free tool: {post['tool_url']}"
+    for width in (110, 90, 70):
+        for count in range(len(points), -1, -1):
+            hook = clip(post["description"], width + 30)
+            body = "\n".join(f"✅ {clip(x, width)}" for x in points[:count])
+            parts = [head, hook, body, tail, tags]
+            text = "\n\n".join(x for x in parts if x)
+            if len(text) <= limit:
+                return text
+    return clip("\n\n".join(x for x in (head, tail) if x), limit)
+
+
+def fetch_image(session, url: str) -> bytes | None:
+    if not url:
+        return None
+    try:
+        r = session.get(url, timeout=TIMEOUT, headers=UA)
+        return r.content if r.ok and len(r.content) < 950_000 else None
+    except requests.RequestException:
+        return None
 
 
 class Mastodon(Platform):
@@ -304,19 +345,44 @@ class Mastodon(Platform):
     def available(self) -> bool:
         return bool(self.token())
 
+    def _auth(self) -> dict:
+        return {"Authorization": f"Bearer {self.token()}", **UA}
+
+    def _media(self, post: dict) -> list[str]:
+        """Attach the article cover with alt text, so the post shows a proper image."""
+        img = fetch_image(self.s, post.get("cover_url", ""))
+        if not img:
+            return []
+        r = self.s.post(f"{self.instance()}/api/v2/media", timeout=TIMEOUT, headers=self._auth(),
+                        files={"file": ("cover.png", img, "image/png")},
+                        data={"description": clip(f"Cover image: {post['title']}", 1400)})
+        return [str(r.json()["id"])] if r.ok else []
+
     def publish(self, post: dict) -> PublishResult:
-        auth = {"Authorization": f"Bearer {self.token()}", **UA}
-        who = self.s.get(f"{self.instance()}/api/v1/accounts/verify_credentials", timeout=TIMEOUT, headers=auth)
+        who = self.s.get(f"{self.instance()}/api/v1/accounts/verify_credentials", timeout=TIMEOUT, headers=self._auth())
         if not who.ok:
             return PublishResult(False, "failed", f"mastodon: key not accepted by {self.instance()} "
                                  f"(HTTP {who.status_code}); set MASTODON_INSTANCE or use the app's access token")
-        resp = self.s.post(f"{self.instance()}/api/v1/statuses", timeout=TIMEOUT,
-                           headers={**auth, "Idempotency-Key": hashlib.sha1(post["link"].encode()).hexdigest()},
-                           data={"status": short_text(post, 480), "visibility": "public", "language": "en"})
+        data = {"status": social_text(post, 490), "visibility": "public", "language": "en"}
+        media = self._media(post)
+        if media:
+            data["media_ids[]"] = media
+        resp = self.s.post(f"{self.instance()}/api/v1/statuses", timeout=TIMEOUT, data=data,
+                           headers={**self._auth(), "Idempotency-Key": hashlib.sha1(post["link"].encode()).hexdigest()})
         if resp.ok:
-            data = resp.json()
-            return PublishResult(True, "published", url=data.get("url"), post_id=data.get("id"))
+            out = resp.json()
+            return PublishResult(True, "published", url=out.get("url"), post_id=out.get("id"))
         return fail(resp, "mastodon")
+
+    def update(self, post_id: str, post: dict) -> PublishResult:
+        data = {"status": social_text(post, 490), "language": "en"}
+        media = self._media(post)
+        if media:
+            data["media_ids[]"] = media
+        resp = self.s.put(f"{self.instance()}/api/v1/statuses/{post_id}", timeout=TIMEOUT, data=data, headers=self._auth())
+        if resp.ok:
+            return PublishResult(True, "published", url=resp.json().get("url"), post_id=post_id)
+        return fail(resp, "mastodon edit")
 
 
 # ---------------------------------------------------------------- Bluesky (link post with card)
@@ -330,7 +396,7 @@ class Bluesky(Platform):
         if not sess.ok:
             return fail(sess, "bluesky login")
         auth = {"Authorization": f"Bearer {sess.json()['accessJwt']}", **UA}
-        text = short_text(post, 290, tag_style=False)
+        text = social_text(post, 290, hashtags=False)
         start = text.encode("utf-8").index(post["link"].encode("utf-8"))
         record = {"$type": "app.bsky.feed.post", "text": text, "langs": ["en"],
                   "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -339,10 +405,10 @@ class Bluesky(Platform):
                   "embed": {"$type": "app.bsky.embed.external",
                             "external": {"uri": post["link"], "title": post["title"],
                                          "description": post["description"][:300]}}}
-        if post.get("cover_url"):
-            img = self.s.get(post["cover_url"], timeout=TIMEOUT, headers=UA)
-            if img.ok and len(img.content) < 950_000:
-                blob = self.s.post(f"{self.API}/com.atproto.repo.uploadBlob", timeout=TIMEOUT, data=img.content,
+        img = fetch_image(self.s, post.get("cover_url", ""))
+        if img:
+            if True:
+                blob = self.s.post(f"{self.API}/com.atproto.repo.uploadBlob", timeout=TIMEOUT, data=img,
                                    headers={**auth, "Content-Type": "image/png"})
                 if blob.ok:
                     record["embed"]["external"]["thumb"] = blob.json()["blob"]
@@ -376,7 +442,8 @@ def build_post(meta: dict, body_markdown: str, devto_url: str, image_url: str, d
     return {"title": meta.get("title", ""), "description": meta.get("description", ""),
             "tags": [re.sub(r"[^a-z0-9 ]", "", t.lower()).strip() for t in meta.get("tags", []) if t][:5],
             "markdown": full_md, "html": to_html(full_md), "canonical": devto_url,
-            "link": devto_url or tool_url, "cover_url": cover_url, "tool_url": tool_url}
+            "link": devto_url or tool_url, "cover_url": cover_url, "tool_url": tool_url,
+            "takeaways": takeaways(body_markdown)}
 
 
 def syndicate(entry: dict, post: dict, platforms: list[Platform], max_tries: int = 3) -> None:
@@ -384,14 +451,21 @@ def syndicate(entry: dict, post: dict, platforms: list[Platform], max_tries: int
     done = entry.setdefault("syndication", {})
     for p in platforms:
         rec = done.get(p.name, {})
-        if rec.get("status") == "published" or rec.get("tries", 0) >= max_tries:
+        restyle = (rec.get("status") == "published" and not p.full_article and hasattr(p, "update")
+                   and rec.get("id") and rec.get("style", 1) < POST_STYLE)
+        if not restyle and (rec.get("status") == "published" or rec.get("tries", 0) >= max_tries):
             continue
         try:
-            res = p.publish(post)
+            res = p.update(rec["id"], post) if restyle else p.publish(post)
         except Exception as exc:  # noqa: BLE001
             res = PublishResult(False, "failed", f"{p.name}: {exc.__class__.__name__}: {str(exc)[:150]}")
+        if restyle and not res.success:
+            log.warning("Could not restyle %s post: %s", p.name, res.reason)
+            rec["style"] = POST_STYLE  # keep the live post as it is; do not retry every run
+            continue
         done[p.name] = {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None,
-                        "tries": rec.get("tries", 0) + 1, "at": datetime.now(timezone.utc).isoformat()}
+                        "tries": rec.get("tries", 0) + (0 if restyle else 1), "at": datetime.now(timezone.utc).isoformat(),
+                        "style": POST_STYLE}
         if res.success:
             log.info("Cross-posted to %s: %s", p.name, res.url)
         else:

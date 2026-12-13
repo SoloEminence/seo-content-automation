@@ -106,11 +106,37 @@ def test_ghost_token_is_valid_hs256():
     assert base64.urlsafe_b64decode(pad(sig)) == good
 
 
-def test_short_text_fits():
+def test_social_post_is_designed_and_fits():
     p = post()
+    assert p["takeaways"] == ["one", "two"]
+    text = sy.social_text(p, 490)
+    assert text.startswith("📘 How to Convert Images") and "✅ one" in text and "📖 Full guide: https://dev.to/denwix/x" in text
+    assert "🛠️ Free tool: https://denwix.com/image-converter/" in text and "#Webp" in text
     p["description"] = "word " * 200
-    text = sy.short_text(p, 290, tag_style=False)
-    assert len(text) <= 290 and p["link"] in text
+    p["takeaways"] = ["long point " * 30] * 3
+    for limit in (290, 490):
+        t = sy.social_text(p, limit, hashtags=limit > 300)
+        assert len(t) <= limit and p["link"] in t
+
+
+def test_old_plain_posts_are_restyled_once(monkeypatch):
+    class M(sy.Platform):
+        name, full_article = "mastodon", False
+
+        def __init__(self):
+            self.updated, self.published = [], []
+
+        def publish(self, post):
+            self.published.append(post)
+
+        def update(self, pid, post):
+            self.updated.append(pid)
+            return sy.PublishResult(True, "published", url="u", post_id=pid)
+    m = M()
+    entry = {"syndication": {"mastodon": {"status": "published", "id": "42", "tries": 1}}}
+    sy.syndicate(entry, post(), [m])
+    sy.syndicate(entry, post(), [m])
+    assert m.updated == ["42"] and m.published == [] and entry["syndication"]["mastodon"]["style"] == sy.POST_STYLE
 
 
 def test_lists_and_figures_render_cleanly():
