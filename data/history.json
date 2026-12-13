@@ -223,7 +223,17 @@
         "devto": "https://dev.to/denwix/audio-base64-encoding-issues-common-errors-and-how-to-fix-them-3p87"
       },
       "publish_reason": "medium: MEDIUM_INTEGRATION_TOKEN secret is not configured. Medium's official API no longer issues new integration tokens, and browser-based publishing is not an authorized method, so the article was saved as Medium-ready markdown in the repository instead.",
-      "published_at": "2026-12-13T11:32:57+00:00"
+      "published_at": "2026-12-13T11:32:57+00:00",
+      "syndication": {
+        "telegraph": {
+          "status": "published",
+          "url": "https://telegra.ph/Audio-Base64-Encoding-Issues-Common-Errors-and-How-to-Fix-Them-12-13",
+          "id": "Audio-Base64-Encoding-Issues-Common-Errors-and-How-to-Fix-Them-12-13",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-13T12:43:59.650037+00:00"
+        }
+      }
     },
     {
       "id": "86c01555b3f8",
@@ -672,7 +682,17 @@
         "devto": "https://dev.to/denwix/fixing-broken-backlink-code-a-troubleshooting-guide-for-link-formats-a48"
       },
       "publish_reason": null,
-      "published_at": "2026-12-13T12:17:29+00:00"
+      "published_at": "2026-12-13T12:17:29+00:00",
+      "syndication": {
+        "telegraph": {
+          "status": "published",
+          "url": "https://telegra.ph/Fixing-Broken-Backlink-Code-A-Troubleshooting-Guide-for-Link-Formats-12-13",
+          "id": "Fixing-Broken-Backlink-Code-A-Troubleshooting-Guide-for-Link-Formats-12-13",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-13T12:43:59.799574+00:00"
+        }
+      }
     }
   ]
 }
