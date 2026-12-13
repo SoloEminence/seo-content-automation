@@ -1,0 +1,14 @@
+2026-12-13T11:17:07Z INFO    [main] Run started (dry_run=True) log=run-20261213-111707.log
+2026-12-13T11:17:23Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T11:17:23Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-13T11:17:23Z INFO    [scheduler] Articles to create this run: 1
+2026-12-13T11:17:24Z INFO    [main] === JPG to WebP Converter | angle: step-by-step beginner tutorial
+2026-12-13T11:17:24Z WARNING [gemini] Model gemini-2.5-flash unavailable (404); trying next model
+2026-12-13T11:17:25Z WARNING [gemini] Model gemini-2.5-flash-lite unavailable (404); trying next model
+2026-12-13T11:17:25Z INFO    [gemini] Gemini models available to this key: gemini-3.8-flash, gemini-3.7-flash, gemini-3.6-flash, gemini-3.5-flash, gemini-2.5-flash, gemini-3-flash-preview, gemini-4-argon, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon
+2026-12-13T11:17:25Z WARNING [gemini] Configured models are retired; using gemini-3.8-flash (update gemini.model in settings.json)
+2026-12-13T11:18:35Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T11:18:47Z INFO    [screenshots] Saved tool-interface.png (115 KB)
+2026-12-13T11:18:48Z INFO    [screenshots] Saved tool-panel.png (76 KB)
+2026-12-13T11:18:50Z INFO    [screenshots] Saved full-page.png (1250 KB)
+2026-12-13T11:18:50Z INFO    [main] Run finished: 1/1 articles created

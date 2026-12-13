@@ -1,0 +1,57 @@
+{
+  "title": "How to Convert JPG to WebP in Your Browser: A Beginner Tutorial",
+  "subtitle": "Step-by-step instructions to compress photos, preview quality live, and convert up to 100 files locally.",
+  "description": "Learn how to convert JPG images to WebP right in your browser. Follow this beginner tutorial to reduce file sizes safely without uploading your data.",
+  "tags": [
+    "image conversion",
+    "webp",
+    "jpg to webp",
+    "web performance"
+  ],
+  "tool": "JPG to WebP Converter",
+  "tool_url": "https://denwix.com/jpg-to-webp-converter/",
+  "angle": "step-by-step beginner tutorial",
+  "generated_at": "2026-12-13T11:17:24+00:00",
+  "words": 1550,
+  "model": "gemini-2.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "JPG to WebP Converter",
+        "url": "https://denwix.com/jpg-to-webp-converter/"
+      },
+      {
+        "anchor": "JPG to WebP Converter",
+        "url": "https://denwix.com/jpg-to-webp-converter/"
+      },
+      {
+        "anchor": "WebP to JPG Converter",
+        "url": "https://denwix.com/webp-to-jpg-converter/"
+      },
+      {
+        "anchor": "JPG to PNG Converter",
+        "url": "https://denwix.com/jpg-to-png-converter/"
+      },
+      {
+        "anchor": "AVIF to JPG Converter",
+        "url": "https://denwix.com/avif-to-jpg-converter/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "JPG to WebP Converter on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "JPG to WebP Converter on Denwix: close-up of the main working area and its options"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "JPG to WebP Converter on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
