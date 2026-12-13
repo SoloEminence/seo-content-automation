@@ -32,6 +32,7 @@ jobs:
           from pathlib import Path
           from src.common import load_settings
           from src.screenshot_capture import ScreenshotCapture
+          import logging; logging.basicConfig(level=logging.INFO)
           s = load_settings()
           with ScreenshotCapture(s) as cap:
               for path in os.environ["PATHS"].split():

@@ -109,12 +109,12 @@ PANEL_JS = """
                  'input[type=email], input:not([type]), [contenteditable=true]';
   const cardLike = n => { const cs = getComputedStyle(n);
     return (parseFloat(cs.borderTopWidth) > 0 || cs.boxShadow !== 'none') && parseFloat(cs.borderTopLeftRadius) >= 4; };
-  const pickPanel = start => {
+  const pickPanel = (start, minH) => {
     let node = start.parentElement, best = null, bestCard = null;
     while (node && node !== main && node !== document.body) {
       const b = node.getBoundingClientRect();
       if (b.height > maxH || node.querySelector('h1') || node.querySelectorAll('h2').length > 1) break;
-      if (b.width >= 400 && b.height >= 180 && node.querySelector(inputs)) {
+      if (b.width >= 400 && b.height >= minH && node.querySelector(inputs)) {
         best = node;
         if (cardLike(node)) bestCard = node;
       }
@@ -125,9 +125,8 @@ PANEL_JS = """
   // 1) The button that runs the tool (Convert, Generate, Upload...).
   const buttons = [...main.querySelectorAll('button, input[type=submit], input[type=button], [role=button]')]
     .filter(el => !skip(el) && shown(el) && text(el).length >= 2 && text(el).length <= 30);
-  const action = buttons.find(el => good.test(text(el)) && !bad.test(text(el)));
-  if (action) {
-    const panel = pickPanel(action);
+  for (const action of buttons.filter(el => good.test(text(el)) && !bad.test(text(el)))) {
+    const panel = pickPanel(action, 60);
     if (panel) return {panel, target: action, kind: 'button', label: text(action)};
   }
   // 2) No run button (the tool works live): mark where the user starts, the upload area or the input box.
@@ -147,7 +146,7 @@ PANEL_JS = """
     } else if (!shown(el) || el.matches('select')) {
       continue;
     }
-    const panel = pickPanel(target);
+    const panel = pickPanel(target, 180);
     if (panel) return {panel, target, kind, label: ''};
   }
   return null;
