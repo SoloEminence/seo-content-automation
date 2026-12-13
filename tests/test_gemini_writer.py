@@ -58,7 +58,7 @@ def writer(settings, outcomes):
 def test_generate_success(settings):
     w = writer(settings, [good_json()])
     art = w.generate(TOOL, "beginner tutorial", [], [])
-    assert art["title"].startswith("Converting")
+    assert art["title"].startswith("Image Converter") and art["yoast"]["ok"]
     assert not art["markdown"].startswith("# ")
 
 
@@ -97,7 +97,7 @@ def test_short_draft_is_regenerated(settings):
     short = json.dumps({"title": "T", "subtitle": "S", "markdown": "## a\n\ntoo short"})
     w = writer(settings, [short, good_json()])
     art = w.generate(TOOL, "angle", [], [])
-    assert art["title"].startswith("Converting")
+    assert art["title"].startswith("Image Converter") and art["yoast"]["ok"]
 
 
 def test_missing_key_raises(settings, monkeypatch):

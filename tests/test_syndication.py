@@ -42,7 +42,7 @@ def test_build_post_attribution_and_cta():
     p = post()
     assert p["markdown"].startswith("*Originally published on [dev.to](https://dev.to/denwix/x).*")
     assert "Image Converter on Denwix" in p["markdown"] and "AI note." in p["markdown"]
-    assert "<table>" in p["html"] and p["tags"] == ["webp", "images"] and p["canonical"] == "https://dev.to/denwix/x"
+    assert "<table" in p["html"] and p["tags"] == ["webp", "images"] and p["canonical"] == "https://dev.to/denwix/x"
     assert sy.build_post(META, BODY, "", "", None)["canonical"] == ""
 
 

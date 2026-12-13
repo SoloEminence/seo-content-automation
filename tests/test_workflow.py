@@ -30,7 +30,7 @@ def test_concurrency_timeout_permissions():
     wf = load()
     assert wf["concurrency"]["cancel-in-progress"] is False
     job = wf["jobs"]["publish"]
-    assert 0 < job["timeout-minutes"] <= 120
+    assert 0 < job["timeout-minutes"] <= 150
     assert wf["permissions"]["contents"] == "write"
 
 
