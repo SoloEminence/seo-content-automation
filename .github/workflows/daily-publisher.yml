@@ -8,6 +8,8 @@ on:
     # and retry any failed publish. When the day's target is already met they finish in about a minute.
     - cron: "0 9 * * *"
     - cron: "0 14 * * *"
+    # One-off test 2026-12-13 23:50 UTC: Hashnode + Netlify only, no new dev.to article.
+    - cron: "50 23 13 12 *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -114,7 +116,8 @@ jobs:
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           BSKY_API_KEY: ${{ secrets.BSKY_API_KEY }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
-          COUNT: ${{ inputs.count }}
+          COUNT: ${{ github.event.schedule == '50 23 13 12 *' && '0' || inputs.count }}
+          ONLY_PLATFORMS: ${{ github.event.schedule == '50 23 13 12 *' && 'hashnode,netlify' || '' }}
           SCAN_ONLY: ${{ inputs.scan_only && 'true' || 'false' }}
           REFRESH: ${{ inputs.refresh_devto_images && 'true' || 'false' }}
         run: |
@@ -163,7 +166,8 @@ jobs:
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           BSKY_API_KEY: ${{ secrets.BSKY_API_KEY }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
-          COUNT: ${{ inputs.count }}
+          COUNT: ${{ github.event.schedule == '50 23 13 12 *' && '0' || inputs.count }}
+          ONLY_PLATFORMS: ${{ github.event.schedule == '50 23 13 12 *' && 'hashnode,netlify' || '' }}
         run: |
           echo "First attempt failed; waiting 2 minutes, then retrying with the stored site data"
           sleep 120

@@ -751,7 +751,9 @@ SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLEC
 
 def enabled_platforms(settings: dict, session: requests.Session | None = None) -> list[Platform]:
     off = set(settings["publishing"].get("syndication", {}).get("disabled", []))
-    return [p for cls in PLATFORMS if cls.name not in off and (p := cls(session)).available()]
+    only = {x.strip() for x in env("ONLY_PLATFORMS").split(",") if x.strip()}  # one-off test runs
+    return [p for cls in PLATFORMS if cls.name not in off and (not only or cls.name in only)
+            and (p := cls(session)).available()]
 
 
 def build_post(meta: dict, body_markdown: str, devto_url: str, image_url: str, disclosure: str | None,
