@@ -58,5 +58,23 @@
       "file": "full-page.png",
       "alt": "WebP to JPG Converter on Denwix: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.005,
+      "closest": "2026-12-13-troubleshooting-webp-to-jpg-conversions-common-errors-and",
+      "longest_run_copied_from_site": 0,
+      "overlap_with_site": 0.0
+    }
+  }
 }
