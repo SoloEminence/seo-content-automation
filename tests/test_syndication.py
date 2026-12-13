@@ -171,3 +171,11 @@ def test_daily_tool_promo(settings, monkeypatch):
     dp.post_daily_promo(settings, tools_db, history, lambda: W())  # once a day
     assert len(sent) == 1 and "Beta" in sent[0] and "👉 Try it now: https://denwix.com/b/" in sent[0]
     assert "⚡ Works in your browser" in sent[0] and "#WebP" in sent[0] and len(sent[0]) <= 490
+
+
+def test_bluesky_uses_bsky_api_key(monkeypatch):
+    for n in ("BLUESKY_APP_PASSWORD", "BLUESKY_HANDLE", "BSKY_HANDLE"):
+        monkeypatch.delenv(n, raising=False)
+    monkeypatch.setenv("BSKY_API_KEY", "x")
+    b = sy.Bluesky()
+    assert b.available() and b.handle() == "denwix.bsky.social"

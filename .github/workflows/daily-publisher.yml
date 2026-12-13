@@ -93,6 +93,7 @@ jobs:
           MASTODON_API_KEY: ${{ secrets.MASTODON_API_KEY }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BSKY_API_KEY: ${{ secrets.BSKY_API_KEY }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
           COUNT: ${{ inputs.count }}
           SCAN_ONLY: ${{ inputs.scan_only && 'true' || 'false' }}
@@ -131,6 +132,7 @@ jobs:
           MASTODON_API_KEY: ${{ secrets.MASTODON_API_KEY }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          BSKY_API_KEY: ${{ secrets.BSKY_API_KEY }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
           COUNT: ${{ inputs.count }}
         run: |

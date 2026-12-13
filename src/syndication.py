@@ -399,12 +399,24 @@ class Mastodon(Platform):
 
 # ---------------------------------------------------------------- Bluesky (link post with card)
 class Bluesky(Platform):
-    name, needs, full_article = "bluesky", ("BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD"), False
+    """App password from BLUESKY_APP_PASSWORD or BSKY_API_KEY; handle from BLUESKY_HANDLE (default denwix.bsky.social)."""
+    name, full_article = "bluesky", False
     API = "https://bsky.social/xrpc"
+
+    @staticmethod
+    def password() -> str:
+        return env("BLUESKY_APP_PASSWORD") or env("BSKY_API_KEY")
+
+    @staticmethod
+    def handle() -> str:
+        return (env("BLUESKY_HANDLE") or env("BSKY_HANDLE") or "denwix.bsky.social").lstrip("@")
+
+    def available(self) -> bool:
+        return bool(self.password())
 
     def publish(self, post: dict) -> PublishResult:
         sess = self.s.post(f"{self.API}/com.atproto.server.createSession", timeout=TIMEOUT, headers=UA,
-                           json={"identifier": env("BLUESKY_HANDLE"), "password": env("BLUESKY_APP_PASSWORD")})
+                           json={"identifier": self.handle(), "password": self.password()})
         if not sess.ok:
             return fail(sess, "bluesky login")
         auth = {"Authorization": f"Bearer {sess.json()['accessJwt']}", **UA}
@@ -429,12 +441,13 @@ class Bluesky(Platform):
         if resp.ok:
             rkey = resp.json()["uri"].rsplit("/", 1)[-1]
             return PublishResult(True, "published", post_id=resp.json()["uri"],
-                                 url=f"https://bsky.app/profile/{env('BLUESKY_HANDLE')}/post/{rkey}")
+                                 url=f"https://bsky.app/profile/{self.handle()}/post/{rkey}")
         return fail(resp, "bluesky")
 
 
 PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Mastodon, Bluesky]
-SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION", "MASTODON_TOKEN", "MASTODON_API_KEY", "MASTODON_INSTANCE"})
+SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION", "MASTODON_TOKEN", "MASTODON_API_KEY", "MASTODON_INSTANCE",
+                                                                 "BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD", "BSKY_API_KEY", "BSKY_HANDLE"})
 
 
 def enabled_platforms(settings: dict, session: requests.Session | None = None) -> list[Platform]:
