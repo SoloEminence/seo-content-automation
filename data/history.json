@@ -1412,7 +1412,8 @@
           "status": "published",
           "url": "https://mediawizards8.wordpress.com/2026/12/13/audio-to-base64-converter-common-misconceptions-clarified/",
           "id": "8",
-          "reason": null
+          "reason": null,
+          "style": 2
         }
       },
       "urls": {
@@ -1512,7 +1513,8 @@
           "status": "published",
           "url": "https://mediawizards8.wordpress.com/2026/12/13/a-bloggers-guide-to-clean-backlink-code-across-formats/",
           "id": "9",
-          "reason": null
+          "reason": null,
+          "style": 2
         }
       },
       "urls": {
@@ -1611,7 +1613,8 @@
           "status": "published",
           "url": "https://mediawizards8.wordpress.com/2026/12/13/why-webp-wont-open-everywhere-common-conversion-myths-clarified/",
           "id": "10",
-          "reason": null
+          "reason": null,
+          "style": 2
         }
       },
       "urls": {
