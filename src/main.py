@@ -12,7 +12,9 @@ import argparse
 import logging
 import os
 import random
+import re
 import shutil
+import subprocess
 import sys
 import time
 import uuid
@@ -40,6 +42,8 @@ def parse_args(argv=None):
     p.add_argument("--scan-only", action="store_true", help="only scan the website")
     p.add_argument("--skip-scan", action="store_true", help="use the existing tools database")
     p.add_argument("--no-screenshots", action="store_true", help="skip Playwright (debugging only)")
+    p.add_argument("--refresh-devto-images", action="store_true",
+                   help="add screenshots to dev.to posts that were published without them")
     return p.parse_args(argv)
 
 
@@ -56,6 +60,8 @@ def run(argv=None) -> int:
     dry_run = args.dry_run or os.environ.get("DRY_RUN", "").lower() in ("1", "true", "yes")
     log_path = setup_logging(settings.get("logging", {}).get("level", "INFO"))
     log.info("Run started (dry_run=%s) log=%s", dry_run, log_path.name)
+    if args.refresh_devto_images:
+        return refresh_devto_images(settings)
 
     fetcher = Fetcher(settings)
     scanner = DenwixScanner(settings, fetcher)
@@ -201,9 +207,14 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
                     res = pub.publish(article["title"], medium_md, article["tags"], article_dir)
                 else:
                     body_out = body.strip() + (f"\n\n---\n\n*{disclosure}*\n" if disclosure else "\n")
-                    res = pub.publish(article["title"], body_out, article["tags"], article["meta_description"])
+                    image_url = image_dir_url(settings, article_dir) if shots and push_files(article_dir) else ""
+                    res = pub.publish(article["title"], body_out, article["tags"], article["meta_description"],
+                                      image_dir_url=image_url)
+                    results_extra = {"images": bool(image_url)}
                 results[dest] = {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None,
                                  "publish_status": res.details.get("publishStatus")}
+                if dest == "devto":
+                    results[dest].update(results_extra)
                 if res.success:
                     urls[dest] = res.url
                 else:
@@ -239,6 +250,65 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
         return None
     finally:
         history["articles"].append(entry)
+
+
+def image_dir_url(settings: dict, article_dir: Path) -> str:
+    base = settings["publishing"].get("devto", {}).get("image_base_url", "").rstrip("/")
+    if not base:
+        return ""
+    return f"{base}/{article_dir.relative_to(ARTICLES_DIR.parent).as_posix()}"
+
+
+def push_files(article_dir: Path) -> bool:
+    """Commit and push one article folder so its screenshots have public URLs before publishing."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return False
+    rel = article_dir.relative_to(ARTICLES_DIR.parent).as_posix()
+
+    def git(*cmd) -> bool:
+        res = subprocess.run(["git", *cmd], cwd=ARTICLES_DIR.parent, capture_output=True, text=True)
+        if res.returncode:
+            log.warning("git %s failed: %s", cmd[0], (res.stderr or res.stdout).strip()[:300])
+        return res.returncode == 0
+
+    if not (git("add", rel) and git("commit", "-q", "-m", f"Article files: {article_dir.name}")):
+        return False
+    branch = os.environ.get("GITHUB_REF_NAME", "main")
+    for attempt in range(3):
+        if git("pull", "-q", "--rebase", "--autostash", "origin", branch) and git("push", "-q", "origin", f"HEAD:{branch}"):
+            time.sleep(5)  # give raw.githubusercontent.com a moment
+            return True
+        time.sleep(10 * (attempt + 1))
+    return False
+
+
+def refresh_devto_images(settings: dict) -> int:
+    history = read_json(HISTORY_PATH, {"articles": []})
+    pub = DevtoPublisher(settings)
+    a = settings["articles"]
+    disclosure = a.get("ai_disclosure_text") if a.get("ai_disclosure", True) else None
+    fixed = 0
+    for entry in history.get("articles", []):
+        dev = (entry.get("destinations") or {}).get("devto") or {}
+        if dev.get("status") != "published" or dev.get("images") or not dev.get("id") or not entry.get("path"):
+            continue
+        article_dir = ARTICLES_DIR.parent / entry["path"]
+        md_file = article_dir / "article.md"
+        if not md_file.exists() or not (article_dir / "screenshots").exists():
+            continue
+        text = md_file.read_text(encoding="utf-8").split("---", 2)[2]
+        body = re.sub(r"^\s*# [^\n]*\n+\*[^\n]*\*\n+", "", text.lstrip(), count=1)
+        body = body.strip() + (f"\n\n---\n\n*{disclosure}*\n" if disclosure else "\n")
+        res = pub.update_body(dev["id"], body, image_dir_url(settings, article_dir))
+        if res.success:
+            dev["images"] = True
+            fixed += 1
+            log.info("Added screenshots to %s", res.url)
+        else:
+            log.error("Could not update %s: %s", dev.get("url"), res.reason)
+    write_json(HISTORY_PATH, history)
+    step_summary(["### dev.to image refresh", "", f"Posts updated: {fixed}"])
+    return 0
 
 
 def main() -> None:

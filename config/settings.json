@@ -122,8 +122,8 @@
       "published": true,
       "max_tags": 4,
       "canonical_url": "",
-      "image_base_url": "",
-      "note": "dev.to cannot upload images. Set image_base_url to a public URL serving this repo's article folders (e.g. when the repo is public) to show screenshots; empty = posts without screenshots."
+      "image_base_url": "https://raw.githubusercontent.com/mediawizards/denwix-content-automation/main",
+      "note": "dev.to cannot upload images; each article folder is pushed to this public repo first and screenshots are linked from image_base_url. Empty = posts without screenshots."
     }
   },
   "schedule": {

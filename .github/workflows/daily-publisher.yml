@@ -18,6 +18,10 @@ on:
         description: "Only scan denwix.com and update data/tools.json"
         type: boolean
         default: false
+      refresh_devto_images:
+        description: "Add screenshots to dev.to posts published without them"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -51,6 +55,11 @@ jobs:
         timeout-minutes: 10
         run: python -m pytest -q
 
+      - name: Configure git
+        run: |
+          git config user.name "denwix-content-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Generate and publish
         id: run
         timeout-minutes: 70
@@ -61,8 +70,10 @@ jobs:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
           COUNT: ${{ inputs.count }}
           SCAN_ONLY: ${{ inputs.scan_only && 'true' || 'false' }}
+          REFRESH: ${{ inputs.refresh_devto_images && 'true' || 'false' }}
         run: |
           args=""
+          if [ "$REFRESH" = "true" ]; then args="$args --refresh-devto-images"; fi
           if [ "$SCAN_ONLY" = "true" ]; then args="$args --scan-only"; fi
           if [ -n "$COUNT" ]; then args="$args --count $COUNT"; fi
           python -m src.main $args

@@ -94,13 +94,13 @@ class DevtoPublisher:
         return self._checked
 
     def publish(self, title: str, body: str, tags: list[str], description: str = "",
-                canonical_url: str | None = None) -> PublishResult:
+                canonical_url: str | None = None, image_dir_url: str = "") -> PublishResult:
         ok, reason = self.available()
         if not ok:
             return PublishResult(False, "unavailable", reason)
         article = {
             "title": title[:128],
-            "body_markdown": prepare_body(body, self.cfg.get("image_base_url", "")),
+            "body_markdown": prepare_body(body, image_dir_url),
             "published": bool(self.cfg.get("published", True)),
             "tags": devto_tags(tags, self.cfg.get("max_tags", 4)),
         }
@@ -121,3 +121,15 @@ class DevtoPublisher:
             return PublishResult(False, "failed", "dev.to returned 201 without an article URL")
         snippet = re.sub(r"\s+", " ", resp.text)[:300]
         return PublishResult(False, "failed", f"dev.to create-article returned HTTP {resp.status_code}: {snippet}")
+
+    def update_body(self, article_id: str, body: str, image_dir_url: str) -> PublishResult:
+        """Replace the markdown of an existing article (used to add screenshots to older posts)."""
+        ok, reason = self.available()
+        if not ok:
+            return PublishResult(False, "unavailable", reason)
+        resp = self._request("PUT", f"{API}/articles/{article_id}",
+                             json={"article": {"body_markdown": prepare_body(body, image_dir_url)}})
+        if resp is not None and resp.status_code == 200 and (resp.json() or {}).get("url"):
+            return PublishResult(True, "published", "", resp.json()["url"], str(article_id))
+        code = getattr(resp, "status_code", "no response")
+        return PublishResult(False, "failed", f"dev.to update returned {code}")
