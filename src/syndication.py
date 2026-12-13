@@ -1,7 +1,7 @@
 """Cross-post published articles to other platforms through their official APIs.
 
 Each platform switches itself on when its GitHub secrets exist; nothing else to configure.
-Full articles go to Telegraph, Blogger, WordPress.com, Ghost, Tumblr, Write.as and Paragraph, each with an
+Full articles go to Telegraph, Blogger, WordPress.com, Ghost, Tumblr, Write.as, Paragraph and Hashnode, each with an
 "Originally published on dev.to" line (and a canonical URL where the platform supports one).
 Mastodon and Bluesky get a short post that links to the article.
 """
@@ -374,6 +374,60 @@ class Paragraph(Platform):
         return fail(resp, "paragraph edit")
 
 
+# ---------------------------------------------------------------- Hashnode
+HASHNODE_API = "https://gql.hashnode.com"
+
+
+class Hashnode(Platform):
+    name, needs = "hashnode", ("HASHNODE_API_KEY",)
+    _pub_id = ""
+
+    def gql(self, query: str, variables: dict | None = None) -> tuple[dict | None, str]:
+        resp = self.s.post(HASHNODE_API, timeout=TIMEOUT, json={"query": query, "variables": variables or {}},
+                           headers={"Authorization": env("HASHNODE_API_KEY"), **UA})
+        if not resp.ok:
+            return None, fail(resp, "hashnode").reason
+        data = resp.json() or {}
+        if data.get("errors"):
+            return None, "hashnode: " + json.dumps(data["errors"])[:300]
+        return data.get("data"), ""
+
+    def publication(self) -> str:
+        if not Hashnode._pub_id:
+            Hashnode._pub_id = env("HASHNODE_PUBLICATION_ID")
+        if not Hashnode._pub_id:
+            data, _ = self.gql("query { me { publications(first: 1) { edges { node { id } } } } }")
+            edges = (((data or {}).get("me") or {}).get("publications") or {}).get("edges") or []
+            Hashnode._pub_id = edges[0]["node"]["id"] if edges else ""
+        return Hashnode._pub_id
+
+    def publish(self, post: dict) -> PublishResult:
+        pub = self.publication()
+        if not pub:
+            return PublishResult(False, "failed", "hashnode: no publication on this account")
+        tags = [{"name": t, "slug": slugify(t)} for t in post["tags"] if slugify(t) != "post"]
+        inp = {"title": post["title"][:250], "subtitle": post["description"][:150], "publicationId": pub,
+               "contentMarkdown": post["markdown"], "tags": tags}
+        if post.get("canonical"):
+            inp["originalArticleURL"] = post["canonical"]
+        if post.get("cover_url"):
+            inp["coverImageOptions"] = {"coverImageURL": post["cover_url"]}
+        data, err = self.gql("mutation P($input: PublishPostInput!) { publishPost(input: $input) "
+                              "{ post { id url } } }", {"input": inp})
+        p = ((data or {}).get("publishPost") or {}).get("post")
+        if not p:
+            return PublishResult(False, "failed", err or "hashnode: no post returned")
+        return PublishResult(True, "published", url=p.get("url"), post_id=p.get("id"))
+
+    def update(self, post_id: str, post: dict) -> PublishResult:
+        data, err = self.gql("mutation U($input: UpdatePostInput!) { updatePost(input: $input) { post { id url } } }",
+                              {"input": {"id": post_id, "contentMarkdown": post["markdown"]}})
+        p = ((data or {}).get("updatePost") or {}).get("post")
+        if not p:
+            return PublishResult(False, "failed", err or "hashnode edit: no post returned")
+        return PublishResult(True, "published", url=p.get("url"), post_id=post_id)
+
+
 # ---------------------------------------------------------------- Mastodon (link post)
 POST_STYLE = 4  # bump to re-edit earlier social posts into a new layout
 
@@ -581,8 +635,8 @@ class Bluesky(Platform):
         return fail(resp, "bluesky edit")
 
 
-PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Paragraph, Mastodon, Bluesky]
-SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION", "MASTODON_TOKEN", "MASTODON_API_KEY", "MASTODON_INSTANCE",
+PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Paragraph, Hashnode, Mastodon, Bluesky]
+SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION", "HASHNODE_PUBLICATION_ID", "MASTODON_TOKEN", "MASTODON_API_KEY", "MASTODON_INSTANCE",
                                                                  "BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD", "BSKY_API_KEY", "BSKY_HANDLE",
                                                                  "TUMBLR_CONSUMER_KEY", "TUMBLR_API_KEY", "OAUTH_CONSUMER_KEY"})
 

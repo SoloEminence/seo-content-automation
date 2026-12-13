@@ -102,6 +102,8 @@ jobs:
           WRITEAS_TOKEN: ${{ secrets.WRITEAS_TOKEN }}
           WRITEAS_COLLECTION: ${{ secrets.WRITEAS_COLLECTION }}
           PARAGRAPH_API_KEY: ${{ secrets.PARAGRAPH_API_KEY }}
+          HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
+          HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
           MASTODON_API_KEY: ${{ secrets.MASTODON_API_KEY }}
@@ -146,6 +148,8 @@ jobs:
           WRITEAS_TOKEN: ${{ secrets.WRITEAS_TOKEN }}
           WRITEAS_COLLECTION: ${{ secrets.WRITEAS_COLLECTION }}
           PARAGRAPH_API_KEY: ${{ secrets.PARAGRAPH_API_KEY }}
+          HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
+          HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
           MASTODON_API_KEY: ${{ secrets.MASTODON_API_KEY }}

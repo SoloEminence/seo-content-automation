@@ -249,3 +249,18 @@ def test_paragraph_publish_with_canonical_and_url(monkeypatch):
     assert res.url == f"https://paragraph.com/@denwix/{body['slug']}"
     assert sy.Paragraph(Session([FakeResponse(404, text="no")])).publish(post()).success is False
     sy.Paragraph._pub_slug = ""
+
+
+def test_hashnode_finds_publication_and_publishes(monkeypatch):
+    monkeypatch.setenv("HASHNODE_API_KEY", "k")
+    monkeypatch.delenv("HASHNODE_PUBLICATION_ID", raising=False)
+    sy.Hashnode._pub_id = ""
+    s = Session([FakeResponse(200, json_data={"data": {"me": {"publications": {"edges": [{"node": {"id": "pub1"}}]}}}}),
+                 FakeResponse(200, json_data={"data": {"publishPost": {"post": {"id": "h1", "url": "https://x.hashnode.dev/a"}}}})])
+    res = sy.Hashnode(s).publish(post())
+    inp = s.calls[1][1]["json"]["variables"]["input"]
+    assert res.success and res.url == "https://x.hashnode.dev/a" and inp["publicationId"] == "pub1"
+    assert s.calls[1][1]["headers"]["Authorization"] == "k" and inp["originalArticleURL"] == "https://dev.to/denwix/x"
+    bad = sy.Hashnode(Session([FakeResponse(200, json_data={"errors": [{"message": "bad tag"}]})])).publish(post())
+    assert not bad.success and "bad tag" in bad.reason
+    sy.Hashnode._pub_id = ""
