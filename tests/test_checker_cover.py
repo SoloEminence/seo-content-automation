@@ -92,3 +92,17 @@ def test_original_text_passes(settings, tmp_path):
     other = "## Other\n\n" + " ".join(f"different{i} wording{i}" for i in range(400))
     r = run(settings, body(), tmp_path, previous={"other": other}, source_text="Some page facts about the tool.")
     assert r.ok, r.errors
+
+
+def test_cover_title_never_reaches_screenshot(tmp_path):
+    from PIL import ImageDraw
+
+    from src import cover_image as ci
+    shot = tmp_path / "s.png"
+    Image.new("RGB", (1366, 900), (255, 255, 255)).save(shot)
+    out = make_cover("Fixing Broken Backlink Code: A Troubleshooting Guide for Link Formats", "Free Backlink Generator",
+                     shot, tmp_path / "c.png")
+    with Image.open(out) as img:
+        # The white screenshot card starts at x=586; the gap before it holds no white title pixels.
+        gap = img.crop((550, 100, 584, 330)).convert("L")
+        assert max(gap.getdata()) < 200

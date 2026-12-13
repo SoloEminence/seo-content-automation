@@ -57,7 +57,7 @@ def make_cover(title: str, label: str, screenshot: Path | None, dest: Path) -> P
         t = y / H
         ImageDraw.Draw(img).line([(0, y), (W, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(top, bottom)))
     draw = ImageDraw.Draw(img)
-    text_w = 560 if screenshot else 900
+    text_w = 900
 
     if screenshot and screenshot.exists():
         with Image.open(screenshot) as shot:
@@ -70,9 +70,12 @@ def make_cover(title: str, label: str, screenshot: Path | None, dest: Path) -> P
             frame = Image.new("RGB", (shot.width + 8, shot.height + 8), (255, 255, 255))
             frame.paste(shot, (4, 4))
             img.paste(frame, (x - 4, y - 4))
+            text_w = x - 4 - 50 - 36  # keep a clear gap between the title and the screenshot card
 
     pill_font = _font(BOLD_FONTS, 18)
     pill = label.upper()[:40]
+    while draw.textlength(pill, font=pill_font) + 28 > text_w and " " in pill:
+        pill = pill.rsplit(" ", 1)[0]
     pw = int(draw.textlength(pill, font=pill_font)) + 28
     draw.rounded_rectangle([50, 48, 50 + pw, 84], radius=18, fill=(250, 204, 21))
     draw.text((64, 55), pill, font=pill_font, fill=(15, 23, 42))
@@ -81,7 +84,8 @@ def make_cover(title: str, label: str, screenshot: Path | None, dest: Path) -> P
     while size >= 28:
         title_font = _font(BOLD_FONTS, size)
         lines = _wrap(draw, title, title_font, text_w, 4)
-        if len(lines) <= 4 and not lines[-1].endswith("…"):
+        fits = all(draw.textlength(line, font=title_font) <= text_w for line in lines)
+        if fits and len(lines) <= 4 and not lines[-1].endswith("…"):
             break
         size -= 4
     y = 110
