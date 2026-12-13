@@ -98,7 +98,7 @@ def run(argv=None) -> int:
     publishers = {} if dry_run else {d: factories[d](settings) for d in destinations if d in factories}
     if publishers:
         retry_unpublished(settings, history, publishers, links)
-        cross_post_recent(settings, history)
+        cross_post_recent(settings, history, tools_db, links, detector, lambda: lazy_writer(settings))
         write_json(HISTORY_PATH, history)
 
     target, jobs = plan(settings, tools_db, history, detector, args.count, random.Random())
@@ -149,7 +149,7 @@ def run(argv=None) -> int:
         write_json(TOOLS_PATH, tools_db)
 
     if publishers:
-        cross_post_recent(settings, history)
+        cross_post_recent(settings, history, tools_db, links, detector, lambda: writer)
         write_json(HISTORY_PATH, history)
     reasons = {e.get("publish_reason") for e in history["articles"][-len(jobs):] if e.get("publish_reason")}
     if reasons:
@@ -167,18 +167,7 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
              "created_at": utc_now_iso(), "status": "failed", "dry_run": dry_run}
     article_dir: Path | None = None
     try:
-        related = links.related_tools(tool)
-        article = None
-        for attempt in range(2):
-            draft = writer.generate(tool, angle, related, detector.previous_titles())
-            dup = (detector.duplicate_title(draft["title"]) or detector.duplicate_content(draft["markdown"])
-                   or originality_problem(settings, draft["markdown"], tool["url"]))
-            if not dup:
-                article = draft
-                break
-            log.warning("Draft '%s' too similar to '%s' (attempt %d)", draft["title"], dup, attempt + 1)
-        if article is None:
-            raise RuntimeError("could not produce a non-duplicate article")
+        article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
 
         body, link_report = links.process(article["markdown"], tool)
         date = local_now(settings).strftime("%Y-%m-%d")
@@ -319,32 +308,154 @@ def originality_problem(settings: dict, markdown_text: str, tool_url: str) -> st
     return None
 
 
-def cross_post_recent(settings: dict, history: dict, days: int = 7) -> None:
-    """Cross-post every article published on dev.to in the last `days` days to the enabled platforms.
-    Platforms that already have it are skipped; failures are retried on later runs (3 tries)."""
+def unique_draft(settings, writer, detector, tool, angle, related) -> dict:
+    """A Gemini draft that is not a duplicate of, and does not copy from, any earlier article or the site."""
+    for attempt in range(2):
+        draft = writer.generate(tool, angle, related, detector.previous_titles())
+        dup = (detector.duplicate_title(draft["title"]) or detector.duplicate_content(draft["markdown"])
+               or originality_problem(settings, draft["markdown"], tool["url"]))
+        if not dup:
+            return draft
+        log.warning("Draft '%s' too similar to '%s' (attempt %d)", draft["title"], dup, attempt + 1)
+    raise RuntimeError("could not produce a non-duplicate article")
+
+
+_WRITER: list = []
+
+
+def lazy_writer(settings: dict):
+    if not _WRITER:
+        _WRITER.append(GeminiWriter(settings))
+    return _WRITER[0]
+
+
+def cross_post_recent(settings: dict, history: dict, tools_db: dict | None = None, links=None, detector=None,
+                      get_writer=None, days: int = 7) -> None:
+    """Share every article published on dev.to in the last `days` days on the enabled platforms.
+
+    Full-article platforms each get their OWN article: Gemini writes a new piece about the same tool from a
+    different angle, it passes the same originality and pre-publish checks, and only then goes out.
+    Mastodon and Bluesky get a short post linking to the dev.to article. Failures retry on later runs."""
     from .syndication import build_post, enabled_platforms, syndicate
 
     platforms = enabled_platforms(settings)
     if not platforms:
         return
+    link_only = [p for p in platforms if not p.full_article]
+    full = [p for p in platforms if p.full_article]
+    budget = settings["publishing"].get("syndication", {}).get("max_new_articles_per_run", 6)
     a = settings["articles"]
     disclosure = a.get("ai_disclosure_text") if a.get("ai_disclosure", True) else None
     now = local_now(settings)
-    for entry in history.get("articles", []):
+    for entry in list(history.get("articles", [])):
         dev = (entry.get("destinations") or {}).get("devto") or {}
         when = parse_iso(entry.get("published_at") or entry.get("created_at"))
-        if entry.get("status") != "published" or not dev.get("url") or not entry.get("path") or not when:
-            continue
-        if (now - when).days > days:
+        if (entry.get("status") != "published" or entry.get("variant_of") or not dev.get("url")
+                or not entry.get("path") or not when or (now - when).days > days):
             continue
         article_dir = ARTICLES_DIR.parent / entry["path"]
         if not (article_dir / "article.md").exists():
             continue
         meta = read_json(article_dir / "meta.json", {})
-        image_url = image_dir_url(settings, article_dir) if dev.get("images") else ""
-        cover = f"{image_url}/screenshots/cover.png" if image_url and (article_dir / "screenshots" / COVER_NAME).exists() else ""
-        body = prepare_body(article_body_from_file(article_dir), image_url)
-        syndicate(entry, build_post(meta, body, dev["url"], image_url, disclosure, cover), platforms)
+        if link_only:
+            image_url = image_dir_url(settings, article_dir) if dev.get("images") else ""
+            cover = f"{image_url}/screenshots/{COVER_NAME}" if image_url and (article_dir / "screenshots" / COVER_NAME).exists() else ""
+            body = prepare_body(article_body_from_file(article_dir), image_url)
+            syndicate(entry, build_post(meta, body, dev["url"], image_url, disclosure, cover), link_only)
+        if not full or tools_db is None or get_writer is None:
+            continue
+        done = entry.setdefault("syndication", {})
+        for platform in full:
+            rec = done.get(platform.name, {})
+            if rec.get("status") == "published" or rec.get("tries", 0) >= 3:
+                continue
+            if budget <= 0:
+                return
+            budget -= 1
+            try:
+                writer = get_writer()
+                new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+                                      disclosure)
+            except Exception as exc:  # noqa: BLE001
+                log.exception("Own article for %s failed", platform.name)
+                new = {"status": "failed", "reason": f"{exc.__class__.__name__}: {str(exc)[:200]}"}
+            done[platform.name] = {**new, "tries": rec.get("tries", 0) + 1, "at": utc_now_iso()}
+            time.sleep(settings["gemini"].get("request_spacing_seconds", 20))
+
+
+def publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history, disclosure) -> dict:
+    """Write, check and publish a new article about the same tool for one platform."""
+    from .syndication import build_post
+
+    tool = next((tools_db[k][entry["tool_url"]] for k in ("tools", "site_articles", "other_pages")
+                 if entry["tool_url"] in tools_db.get(k, {})), None)
+    if tool is None:
+        raise RuntimeError("tool no longer in the site scan")
+    used = {entry.get("angle")} | {h.get("angle") for h in history["articles"] if h.get("variant_of") == entry.get("id")}
+    angles = [x for x in settings["articles"]["angles"] if x not in used] or settings["articles"]["angles"]
+    angle = random.choice(angles)
+    log.info("=== Own %s article for %s | angle: %s", platform.name, tool["name"], angle)
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+    body, link_report = links.process(article["markdown"], tool)
+
+    src_dir = ARTICLES_DIR.parent / entry["path"]
+    new_dir = src_dir.parent / f"{local_now(settings):%Y-%m-%d}-{slugify(article['title'], 60)}"
+    if new_dir.exists():
+        new_dir = new_dir.with_name(new_dir.name + "-" + platform.name)
+    (new_dir / "screenshots").mkdir(parents=True, exist_ok=True)
+    shots = []
+    for s in meta.get("screenshots", []):
+        src = src_dir / "screenshots" / s["file"]
+        if src.exists():
+            shutil.copy2(src, new_dir / "screenshots" / s["file"])
+            shots.append({"kind": Path(s["file"]).stem, "path": new_dir / "screenshots" / s["file"], "alt": s["alt"]})
+    body = ab.insert_screenshots(body, shots, tool["name"], new_dir, settings["screenshots"].get("embed_full_page", False))
+    if (new_dir / "screenshots" / "tool-interface.png").exists():
+        make_cover(article["title"], tool["name"], new_dir / "screenshots" / "tool-interface.png",
+                   new_dir / "screenshots" / COVER_NAME)
+    vmeta = {"title": article["title"], "subtitle": article["subtitle"], "description": article["meta_description"],
+             "tags": article["tags"], "tool": tool["name"], "tool_url": tool["url"], "angle": angle,
+             "generated_at": utc_now_iso(), "words": word_count(body), "platform": platform.name,
+             "variant_of": entry.get("path"), "model": getattr(writer, "last_model", ""),
+             "links": link_report, "screenshots": meta.get("screenshots", [])}
+    article_md = ab.build_article_md(article, body, vmeta)
+    problems = ab.check_article_format(article_md)
+    if problems:
+        raise RuntimeError("format check failed: " + "; ".join(problems))
+    (new_dir / "article.md").write_text(article_md, encoding="utf-8")
+    write_json(new_dir / "meta.json", vmeta)
+
+    image_url = image_dir_url(settings, new_dir) if push_files(new_dir) else ""
+    cover = f"{image_url}/screenshots/{COVER_NAME}" if image_url and (new_dir / "screenshots" / COVER_NAME).exists() else ""
+    post = build_post(vmeta, prepare_body(body, image_url), "", image_url, disclosure, cover)
+    host = urlparse(settings["site"]["base_url"]).netloc.lower()
+    report = check_article(settings=settings, title=post["title"], description=post["description"], tags=post["tags"],
+                           body=post["markdown"], article_dir=new_dir, host=host, link_ok=links.verifier.verify,
+                           image_ok=lambda u: url_ok(u, want_image=True), cover_url=cover, own_titles=[],
+                           disclosure=disclosure, previous=earlier_articles(new_dir),
+                           source_text=source_text_for(entry))
+    vmeta["prepublish_check"] = report.as_dict()
+    write_json(new_dir / "meta.json", vmeta)
+    if report.ok:
+        res = platform.publish(post)
+    else:
+        res = PublishResult(False, "check_failed", "pre-publish check failed: " + "; ".join(report.errors[:5]))
+    status = "published" if res.success else "variant_failed"
+    history["articles"].append({
+        "id": uuid.uuid4().hex[:12], "tool_url": tool["url"], "tool_name": tool["name"], "angle": angle,
+        "created_at": utc_now_iso(), "published_at": utc_now_iso() if res.success else None, "status": status,
+        "dry_run": False, "title": article["title"], "path": new_dir.relative_to(ARTICLES_DIR.parent).as_posix(),
+        "words": vmeta["words"], "screenshots": len(shots), "tags": article["tags"], "minhash": minhash(article["markdown"]),
+        "variant_of": entry.get("id"), "platform": platform.name,
+        "destinations": {platform.name: {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None}},
+        "urls": {platform.name: res.url} if res.success else {}})
+    push_files(new_dir)
+    if res.success:
+        log.info("Own article on %s: %s", platform.name, res.url)
+    else:
+        log.warning("Own article for %s not published: %s", platform.name, res.reason)
+    return {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None,
+            "path": new_dir.relative_to(ARTICLES_DIR.parent).as_posix()}
 
 
 def earlier_articles(article_dir: Path) -> dict[str, str]:
@@ -377,7 +488,8 @@ def retry_unpublished(settings, history, publishers, links, max_retries: int = 3
     """Self-repair: publish recent articles whose earlier publish or check failed."""
     now = local_now(settings)
     for entry in history.get("articles", []):
-        if entry.get("status") not in ("publish_failed", "check_failed", "publish_unavailable") or entry.get("dry_run"):
+        if (entry.get("status") not in ("publish_failed", "check_failed", "publish_unavailable") or entry.get("dry_run")
+                or entry.get("variant_of")):
             continue
         created = parse_iso(entry.get("created_at"))
         if not created or (now - created).days > 7 or entry.get("retries", 0) >= max_retries or not entry.get("path"):

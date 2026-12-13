@@ -43,6 +43,7 @@ def test_build_post_attribution_and_cta():
     assert p["markdown"].startswith("*Originally published on [dev.to](https://dev.to/denwix/x).*")
     assert "Image Converter on Denwix" in p["markdown"] and "AI note." in p["markdown"]
     assert "<table>" in p["html"] and p["tags"] == ["webp", "images"] and p["canonical"] == "https://dev.to/denwix/x"
+    assert sy.build_post(META, BODY, "", "", None)["canonical"] == ""
 
 
 def test_telegraph_nodes_only_allowed_tags():
@@ -55,7 +56,7 @@ def test_telegraph_nodes_only_allowed_tags():
                 walk(n.get("children", []))
     walk(nodes)
     flat = json.dumps(nodes)
-    assert '"h3"' in flat and '"figure"' in flat and "A | B" in flat
+    assert '"h3"' in flat and '"figure"' in flat and '"1"' in flat and "B: 2" in flat
 
 
 def test_platforms_enable_only_with_secrets(settings, monkeypatch):

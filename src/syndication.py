@@ -95,13 +95,18 @@ def telegraph_nodes(html: str) -> list:
             return []
         name = el.name
         if name == "table":
+            # Telegraph has no tables: each row becomes a list item, "First cell — Header: value; ...".
+            head = [c.get_text(" ", strip=True) for c in (el.find("tr").find_all(["th", "td"]) if el.find("tr") else [])]
             rows = []
-            for tr in el.find_all("tr"):
+            for tr in el.find_all("tr")[1:] if el.find("th") else el.find_all("tr"):
                 cells = [c.get_text(" ", strip=True) for c in tr.find_all(["th", "td"])]
-                if tr.find("th"):
-                    rows.append({"tag": "li", "children": [{"tag": "strong", "children": [" | ".join(cells)]}]})
-                else:
-                    rows.append({"tag": "li", "children": [" | ".join(cells)]})
+                if not cells:
+                    continue
+                rest = [f"{h}: {v}" if h else v for h, v in zip(head[1:], cells[1:])] if head else cells[1:]
+                item = [{"tag": "strong", "children": [cells[0]]}]
+                if rest:
+                    item.append(" — " + "; ".join(rest))
+                rows.append({"tag": "li", "children": item})
             return [{"tag": "ul", "children": rows}]
         if name == "img":
             return [{"tag": "figure", "children": [{"tag": "img", "attrs": {"src": el.get("src", "")}}]}]
@@ -217,8 +222,9 @@ class Ghost(Platform):
     def publish(self, post: dict) -> PublishResult:
         url = env("GHOST_ADMIN_URL").rstrip("/") + "/ghost/api/admin/posts/?source=html"
         body = {"title": post["title"], "html": post["html"], "status": "published",
-                "custom_excerpt": post["description"][:300], "tags": [{"name": t} for t in post["tags"]],
-                "canonical_url": post["canonical"]}
+                "custom_excerpt": post["description"][:300], "tags": [{"name": t} for t in post["tags"]]}
+        if post.get("canonical"):
+            body["canonical_url"] = post["canonical"]
         if post.get("cover_url"):
             body["feature_image"] = post["cover_url"]
         resp = self.s.post(url, timeout=TIMEOUT, json={"posts": [body]},
@@ -355,7 +361,7 @@ def build_post(meta: dict, body_markdown: str, devto_url: str, image_url: str, d
     full_md = lead + body_markdown.strip() + tail
     return {"title": meta.get("title", ""), "description": meta.get("description", ""),
             "tags": [re.sub(r"[^a-z0-9 ]", "", t.lower()).strip() for t in meta.get("tags", []) if t][:5],
-            "markdown": full_md, "html": to_html(full_md), "canonical": devto_url or tool_url,
+            "markdown": full_md, "html": to_html(full_md), "canonical": devto_url,
             "link": devto_url or tool_url, "cover_url": cover_url, "tool_url": tool_url}
 
 

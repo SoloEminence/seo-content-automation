@@ -144,8 +144,9 @@ def build(settings: dict | None = None, out_dir: Path = SITE_DIR) -> int:
         meta, slug = post["meta"], post["slug"]
         url = f"{base}posts/{slug}/"
         # The same text is on dev.to; point search engines at that copy so it never counts as duplicate content.
-        devto_url = ((post["entry"].get("destinations") or {}).get("devto") or {}).get("url") or ""
-        canonical = devto_url or url
+        dests = post["entry"].get("destinations") or {}
+        live_urls = [d.get("url") for d in ([dests.get("devto") or {}] + list(dests.values())) if d.get("url")]
+        canonical = live_urls[0] if live_urls else url
         dest = out_dir / "posts" / slug
         dest.mkdir(parents=True)
         shots = post["dir"] / "screenshots"
