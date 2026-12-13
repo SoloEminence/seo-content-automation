@@ -207,7 +207,9 @@
           "id": "5254292",
           "reason": null,
           "publish_status": "public",
-          "images": true
+          "images": true,
+          "body_hash": "7615c34656e26958",
+          "checked_hash": true
         },
         "medium": {
           "status": "unavailable",
@@ -661,7 +663,9 @@
           "reason": null,
           "publish_status": "public",
           "images": true,
-          "check_ok": true
+          "check_ok": true,
+          "body_hash": "c136ed2317a4854e",
+          "checked_hash": true
         }
       },
       "urls": {
