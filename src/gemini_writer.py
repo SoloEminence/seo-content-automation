@@ -145,6 +145,8 @@ def validate_article(article: dict, settings: dict) -> tuple[list[str], list[str
     body = article.get("markdown", "")
     if not article.get("title"):
         hard.append("missing title")
+    elif len(article["title"]) > 110:
+        soft.append("title longer than 110 characters")
     if not article.get("focus_keyword"):
         hard.append("missing focus keyphrase")
     else:
@@ -152,8 +154,6 @@ def validate_article(article: dict, settings: dict) -> tuple[list[str], list[str
         article["yoast"] = y
         if y["gaps"]:
             hard.append("Yoast SEO: " + yoast_feedback(y))
-    elif len(article["title"]) > 110:
-        soft.append("title longer than 110 characters")
     if not article.get("subtitle"):
         soft.append("missing subtitle")
     words = word_count(body)
