@@ -1,0 +1,12 @@
+2026-12-13T11:59:14Z INFO    [main] Run started (dry_run=True) log=run-20261213-115914.log
+2026-12-13T11:59:30Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T11:59:30Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-13T11:59:30Z INFO    [scheduler] Articles to create this run: 1
+2026-12-13T11:59:31Z INFO    [main] === Text To Hex Converter | angle: workflow guide: where this tool fits in a bigger task
+2026-12-13T12:00:47Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T12:00:56Z INFO    [screenshots] Saved tool-interface.png (55 KB)
+2026-12-13T12:00:56Z INFO    [screenshots] Saved tool-panel.png (17 KB)
+2026-12-13T12:00:57Z INFO    [screenshots] Saved page-guide.png (149 KB)
+2026-12-13T12:00:58Z INFO    [screenshots] Saved full-page.png (873 KB)
+2026-12-13T12:00:58Z INFO    [cover] Cover image saved (40 KB)
+2026-12-13T12:00:58Z INFO    [main] Run finished: 1/1 articles created

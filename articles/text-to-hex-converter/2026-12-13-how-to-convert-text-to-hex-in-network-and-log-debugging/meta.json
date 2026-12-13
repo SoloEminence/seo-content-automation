@@ -1,0 +1,53 @@
+{
+  "title": "How to Convert Text to Hex in Network and Log Debugging",
+  "subtitle": "Inspect byte streams, decode logs, and verify UTF-8 values using an in-browser hex and encoding workflow.",
+  "description": "Learn how to use a text to hex converter to inspect logs, decode packet payloads, and translate text across Base32, Base58, Base85, and UTF-8 byte streams.",
+  "tags": [
+    "Hex Converter",
+    "UTF-8",
+    "Data Encoding",
+    "Debugging"
+  ],
+  "tool": "Text To Hex Converter",
+  "tool_url": "https://denwix.com/text-to-hex-converter/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "generated_at": "2026-12-13T11:59:31+00:00",
+  "words": 1816,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Text To Hex Converter",
+        "url": "https://denwix.com/text-to-hex-converter/"
+      },
+      {
+        "anchor": "Text To Hex Converter",
+        "url": "https://denwix.com/text-to-hex-converter/"
+      },
+      {
+        "anchor": "Case Converter",
+        "url": "https://denwix.com/case-converter/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Text To Hex Converter tool interface on Denwix with main tool area and the Direction button highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Text To Hex Converter working area on Denwix with the Direction button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Text To Hex Converter guide section on Denwix with the \"Using the Text to Hex Converter: A Short Video Guide\" heading..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Text To Hex Converter on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
