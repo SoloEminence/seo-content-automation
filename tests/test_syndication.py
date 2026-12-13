@@ -23,6 +23,10 @@ class Session:
         self.calls.append((url, kw))
         return self.responses.pop(0)
 
+    def put(self, url, **kw):
+        self.calls.append((url, kw))
+        return self.responses.pop(0)
+
     def get(self, url, **kw):
         self.calls.append((url, kw))
         return self.responses.pop(0)
@@ -231,3 +235,17 @@ def test_html_images_fit_the_column():
     assert "<p></p>" not in html and "border-collapse" in html
     nodes = json.dumps(sy.telegraph_nodes(html))
     assert '"figcaption"' in nodes and nodes.count('"figure"') == 1
+
+
+def test_paragraph_publish_with_canonical_and_url(monkeypatch):
+    monkeypatch.setenv("PARAGRAPH_API_KEY", "k")
+    sy.Paragraph._pub_slug = ""
+    s = Session([FakeResponse(200, json_data={"id": "p1", "status": "published"}),
+                 FakeResponse(200, json_data={"slug": "denwix"})])
+    res = sy.Paragraph(s).publish(post())
+    body = s.calls[0][1]["json"]
+    assert res.success and res.post_id == "p1" and s.calls[0][1]["headers"]["Authorization"] == "Bearer k"
+    assert body["canonicalUrl"] == "https://dev.to/denwix/x" and body["sendNewsletter"] is False
+    assert res.url == f"https://paragraph.com/@denwix/{body['slug']}"
+    assert sy.Paragraph(Session([FakeResponse(404, text="no")])).publish(post()).success is False
+    sy.Paragraph._pub_slug = ""

@@ -1,7 +1,7 @@
 """Cross-post published articles to other platforms through their official APIs.
 
 Each platform switches itself on when its GitHub secrets exist; nothing else to configure.
-Full articles go to Telegraph, Blogger, WordPress.com, Ghost, Tumblr and Write.as, each with an
+Full articles go to Telegraph, Blogger, WordPress.com, Ghost, Tumblr, Write.as and Paragraph, each with an
 "Originally published on dev.to" line (and a canonical URL where the platform supports one).
 Mastodon and Bluesky get a short post that links to the article.
 """
@@ -327,6 +327,53 @@ class WriteAs(Platform):
         return fail(resp, "writeas")
 
 
+# ---------------------------------------------------------------- Paragraph
+PARAGRAPH_API = "https://public.api.paragraph.com/api/v1"
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", text.lower())).strip("-")[:80] or "post"
+
+
+class Paragraph(Platform):
+    name, needs = "paragraph", ("PARAGRAPH_API_KEY",)
+    _pub_slug = ""
+
+    def headers(self) -> dict:
+        return {"Authorization": f"Bearer {env('PARAGRAPH_API_KEY')}", **UA}
+
+    def pub_slug(self) -> str:
+        if not Paragraph._pub_slug:
+            resp = self.s.get(f"{PARAGRAPH_API}/me", timeout=TIMEOUT, headers=self.headers())
+            if resp.ok:
+                Paragraph._pub_slug = (resp.json() or {}).get("slug") or ""
+        return Paragraph._pub_slug
+
+    def publish(self, post: dict) -> PublishResult:
+        slug = f"{slugify(post['title'])}-{int(time.time()) % 100000}"
+        body = {"title": post["title"][:200], "markdown": post["markdown"], "status": "published",
+                "sendNewsletter": False, "slug": slug, "postPreview": post["description"][:500],
+                "categories": post["tags"]}
+        if post.get("canonical"):
+            body["canonicalUrl"] = post["canonical"]
+        if post.get("cover_url"):
+            body["imageUrl"], body["imageAlt"] = post["cover_url"], post["title"][:1000]
+        resp = self.s.post(f"{PARAGRAPH_API}/posts", timeout=TIMEOUT, headers=self.headers(), json=body)
+        if not resp.ok:
+            return fail(resp, "paragraph")
+        pid = str((resp.json() or {}).get("id") or "")
+        pub = self.pub_slug()
+        url = f"https://paragraph.com/@{pub}/{slug}" if pub else None
+        return PublishResult(True, "published", url=url, post_id=pid)
+
+    def update(self, post_id: str, post: dict) -> PublishResult:
+        resp = self.s.put(f"{PARAGRAPH_API}/posts/{post_id}", timeout=TIMEOUT, headers=self.headers(),
+                          json={"markdown": post["markdown"]})
+        if resp.ok:
+            return PublishResult(True, "published", post_id=post_id)
+        return fail(resp, "paragraph edit")
+
+
 # ---------------------------------------------------------------- Mastodon (link post)
 POST_STYLE = 4  # bump to re-edit earlier social posts into a new layout
 
@@ -534,7 +581,7 @@ class Bluesky(Platform):
         return fail(resp, "bluesky edit")
 
 
-PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Mastodon, Bluesky]
+PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Paragraph, Mastodon, Bluesky]
 SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION", "MASTODON_TOKEN", "MASTODON_API_KEY", "MASTODON_INSTANCE",
                                                                  "BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD", "BSKY_API_KEY", "BSKY_HANDLE",
                                                                  "TUMBLR_CONSUMER_KEY", "TUMBLR_API_KEY", "OAUTH_CONSUMER_KEY"})

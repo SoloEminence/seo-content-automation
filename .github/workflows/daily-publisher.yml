@@ -101,6 +101,7 @@ jobs:
           TUMBLR_BLOG: ${{ secrets.TUMBLR_BLOG }}
           WRITEAS_TOKEN: ${{ secrets.WRITEAS_TOKEN }}
           WRITEAS_COLLECTION: ${{ secrets.WRITEAS_COLLECTION }}
+          PARAGRAPH_API_KEY: ${{ secrets.PARAGRAPH_API_KEY }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
           MASTODON_API_KEY: ${{ secrets.MASTODON_API_KEY }}
@@ -144,6 +145,7 @@ jobs:
           TUMBLR_BLOG: ${{ secrets.TUMBLR_BLOG }}
           WRITEAS_TOKEN: ${{ secrets.WRITEAS_TOKEN }}
           WRITEAS_COLLECTION: ${{ secrets.WRITEAS_COLLECTION }}
+          PARAGRAPH_API_KEY: ${{ secrets.PARAGRAPH_API_KEY }}
           MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
           MASTODON_API_KEY: ${{ secrets.MASTODON_API_KEY }}
