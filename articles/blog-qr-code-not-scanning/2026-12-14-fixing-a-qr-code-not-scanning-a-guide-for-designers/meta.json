@@ -1,0 +1,78 @@
+{
+  "title": "Fixing a QR Code Not Scanning: A Guide for Designers",
+  "subtitle": "Learn how graphic designers can diagnose unreadable codes, fix contrast issues, and prevent print layout errors.",
+  "description": "Struggling with a QR code not scanning on your prints? Learn how to fix contrast, quiet zones, logo damage, and URL density before press.",
+  "tags": [
+    "Graphic Design",
+    "Print Design",
+    "QR Codes",
+    "Troubleshooting"
+  ],
+  "tool": "QR Code Not Scanning? 6 Causes and How to Sort Them Out",
+  "tool_url": "https://denwix.com/blog/qr-code-not-scanning/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "focus_keyword": "QR code not scanning",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "QR code not scanning",
+    "density": 0.23,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-13T22:04:13+00:00",
+  "words": 1835,
+  "platform": "telegraph",
+  "variant_of": "articles/blog-qr-code-not-scanning/2026-12-13-qr-code-not-scanning-troubleshooting-steps-and-fixes",
+  "model": "gemini-3.7-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "QR Code Not Scanning? 6 Causes and How to Sort Them Out",
+        "url": "https://denwix.com/blog/qr-code-not-scanning/"
+      },
+      {
+        "anchor": "Color Code Picker",
+        "url": "https://denwix.com/color-code-picker/"
+      },
+      {
+        "anchor": "QR Code Generator",
+        "url": "https://denwix.com/qr-code-generator/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "",
+        "url": "https://example.com/campaign/spring?utm_source=brochure&utm_medium=print&utm_campaign=regional_fair_2026_q2_track",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com/spring",
+        "reason": "bare non-Denwix URL"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "QR Code Not Scanning? 6 Causes and How to Sort Them Out on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "QR Code Not Scanning? 6 Causes and How to Sort Them Out guide section on Denwix with the \"Cause 1: Low Contrast\" heading..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "QR Code Not Scanning? 6 Causes and How to Sort Them Out on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
