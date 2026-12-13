@@ -195,6 +195,9 @@ class GeminiWriter:
             from google import genai  # imported lazily so tests run without the SDK
 
             self.client = genai.Client(api_key=key)
+            # Optional backup key (secret GEMINI_API_KEY_2): used only when the main key is out of quota or rejected.
+            backup = os.environ.get("GEMINI_API_KEY_2", "")
+            self._backup = (lambda: genai.Client(api_key=backup)) if backup and backup != key else None
 
     def _config(self):
         try:
@@ -233,6 +236,17 @@ class GeminiWriter:
         return names
 
     def _call(self, prompt: str) -> str:
+        try:
+            return self._call_main(prompt)
+        except GeminiError:
+            backup = getattr(self, "_backup", None)
+            if not backup:
+                raise
+            log.warning("Main Gemini key failed; switching to the backup key GEMINI_API_KEY_2")
+            self.client, self._backup = backup(), None
+            return self._call_main(prompt)
+
+    def _call_main(self, prompt: str) -> str:
         models = list(getattr(self, "_working_models", None) or [self.cfg["model"]] + list(self.cfg.get("fallback_models", [])))
         try:
             return self._call_models(models, prompt)

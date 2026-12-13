@@ -98,9 +98,10 @@ def run(argv=None) -> int:
     factories = {"medium": MediumPublisher, "devto": DevtoPublisher}
     publishers = {} if dry_run else {d: factories[d](settings) for d in destinations if d in factories}
     if publishers:
-        retry_unpublished(settings, history, publishers, links)
-        cross_post_recent(settings, history, tools_db, links, detector, lambda: lazy_writer(settings))
-        post_daily_promo(settings, tools_db, history, lambda: lazy_writer(settings))
+        safely("retry of unpublished articles", retry_unpublished, settings, history, publishers, links)
+        safely("cross-posting", cross_post_recent, settings, history, tools_db, links, detector,
+               lambda: lazy_writer(settings))
+        safely("daily tool post", post_daily_promo, settings, tools_db, history, lambda: lazy_writer(settings))
         write_json(HISTORY_PATH, history)
 
     target, jobs = plan(settings, tools_db, history, detector, args.count, random.Random())
@@ -151,8 +152,8 @@ def run(argv=None) -> int:
         write_json(TOOLS_PATH, tools_db)
 
     if publishers:
-        cross_post_recent(settings, history, tools_db, links, detector, lambda: writer)
-        post_daily_promo(settings, tools_db, history, lambda: writer)
+        safely("cross-posting", cross_post_recent, settings, history, tools_db, links, detector, lambda: writer)
+        safely("daily tool post", post_daily_promo, settings, tools_db, history, lambda: writer)
         write_json(HISTORY_PATH, history)
     reasons = {e.get("publish_reason") for e in history["articles"][-len(jobs):] if e.get("publish_reason")}
     if reasons:
@@ -314,6 +315,15 @@ def originality_problem(settings: dict, markdown_text: str, tool_url: str) -> st
     if src and copied_share(words, src) > pl.get("max_overlap_site", 0.05):
         return "the Denwix page (too many repeated phrases)"
     return None
+
+
+def safely(what: str, fn, *args) -> None:
+    """Self-repair: a side task failing (a platform down, a network error) never stops the run;
+    whatever was not done is picked up again on the next run."""
+    try:
+        fn(*args)
+    except Exception:  # noqa: BLE001
+        log.exception("%s failed; it will be retried on the next run", what)
 
 
 def unique_draft(settings, writer, detector, tool, angle, related) -> dict:
