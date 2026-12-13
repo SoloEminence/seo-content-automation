@@ -14,7 +14,7 @@ def make_body(words=1300):
     sections = ["Getting started", "Choosing a format", "Step by step", "Practical examples",
                 "Frequently Asked Questions", "Conclusion"]
     per = words // len(sections)
-    parts = ["Intro paragraph about converting images."]
+    parts = ["Intro paragraph about converting images.", "| Format | Use |\n|---|---|\n| WebP | web |"]
     for s in sections:
         parts.append(f"## {s}\n\n" + " ".join(["word"] * per))
     return "\n\n".join(parts)
