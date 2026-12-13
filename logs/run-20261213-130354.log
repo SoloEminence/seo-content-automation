@@ -1,0 +1,20 @@
+2026-12-13T13:03:54Z INFO    [main] Run started (dry_run=False) log=run-20261213-130354.log
+2026-12-13T13:04:10Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T13:04:10Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-13T13:04:10Z INFO    [scheduler] Articles to create this run: 1
+2026-12-13T13:04:11Z INFO    [main] === WebP to JPG Converter | angle: step-by-step beginner tutorial
+2026-12-13T13:04:55Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T13:05:05Z INFO    [screenshots] Tool area: button target (Convert to JPG)
+2026-12-13T13:05:06Z INFO    [screenshots] Saved tool-interface.png (119 KB)
+2026-12-13T13:05:07Z INFO    [screenshots] Saved tool-panel.png (90 KB)
+2026-12-13T13:05:07Z INFO    [screenshots] Saved page-guide.png (162 KB)
+2026-12-13T13:05:10Z INFO    [screenshots] Saved full-page.png (1391 KB)
+2026-12-13T13:05:10Z INFO    [cover] Cover image saved (79 KB)
+2026-12-13T13:05:18Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T13:05:18Z INFO    [devto] dev.to confirmed article 5254728 (public)
+2026-12-13T13:05:18Z INFO    [main] === Own telegraph article for WebP to JPG Converter | angle: troubleshooting guide for typical problems
+2026-12-13T13:06:18Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T13:06:19Z INFO    [cover] Cover image saved (73 KB)
+2026-12-13T13:06:26Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T13:06:33Z INFO    [main] Own article on telegraph: https://telegra.ph/Troubleshooting-WebP-to-JPG-Conversions-Common-Errors-and-Fixes-12-13
+2026-12-13T13:06:53Z INFO    [main] Run finished: 1/1 articles created
