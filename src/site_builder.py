@@ -119,7 +119,9 @@ def body_markdown(article_dir: Path) -> str:
 
 
 def render_markdown(md_text: str) -> str:
-    out = markdown.markdown(md_text, extensions=["tables", "fenced_code", "sane_lists"], output_format="html")
+    from .syndication import fix_lists
+
+    out = markdown.markdown(fix_lists(md_text), extensions=["tables", "fenced_code", "sane_lists"], output_format="html")
     # Links to other sites open in a new tab.
     return re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" rel="noopener" target="_blank"', out)
 

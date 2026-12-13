@@ -30,7 +30,7 @@ class Session:
 
 META = {"title": "How to Convert Images", "description": "A short guide.", "tags": ["webp", "Images!"],
         "tool": "Image Converter", "tool_url": "https://denwix.com/image-converter/"}
-BODY = "Intro.\n\n## Steps\n\n![Tool](https://raw.example/x.png)\n*Figure 1: Tool.*\n\n| A | B |\n|---|---|\n| 1 | 2 |\n"
+BODY = "Intro.\n\n**Key takeaways**\n- one\n- two\n\nSteps:\n\n1. **A:** first\n2. **B:** second\n\n## Steps\n\n![Tool](https://raw.example/x.png)\n*Figure 1: Tool.*\n\n| A | B |\n|---|---|\n| 1 | 2 |\n"
 
 
 def post():
@@ -111,3 +111,14 @@ def test_short_text_fits():
     p["description"] = "word " * 200
     text = sy.short_text(p, 290, tag_style=False)
     assert len(text) <= 290 and p["link"] in text
+
+
+def test_lists_and_figures_render_cleanly():
+    html = post()["html"]
+    assert "<li>one</li>" in html and "<ol>" in html
+    nodes = sy.telegraph_nodes(html)
+    flat = json.dumps(nodes)
+    assert '"figcaption"' in flat and "Figure 1: Tool." in flat
+    for n in nodes:
+        if isinstance(n, dict) and n["tag"] in ("ol", "ul"):
+            assert all(isinstance(c, dict) and c["tag"] == "li" for c in n["children"])

@@ -32,8 +32,25 @@ def env(name: str) -> str:
     return os.environ.get(name, "").strip()
 
 
+LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
+
+
+def fix_lists(markdown_text: str) -> str:
+    """Python-Markdown needs a blank line before a list; dev.to (CommonMark) does not. Add it."""
+    out, in_code, prev = [], False, ""
+    for line in markdown_text.split("\n"):
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+        if (not in_code and LIST_ITEM.match(line) and prev.strip() and not LIST_ITEM.match(prev)
+                and not prev.startswith((" ", "\t")) and not prev.lstrip().startswith("|")):
+            out.append("")
+        out.append(line)
+        prev = line
+    return "\n".join(out)
+
+
 def to_html(markdown_text: str) -> str:
-    return md_lib.markdown(markdown_text, extensions=["tables", "fenced_code", "sane_lists"], output_format="html")
+    return md_lib.markdown(fix_lists(markdown_text), extensions=["tables", "fenced_code", "sane_lists"], output_format="html")
 
 
 def fail(resp: requests.Response | None, what: str) -> PublishResult:
@@ -70,7 +87,10 @@ def telegraph_nodes(html: str) -> list:
     def conv(el) -> list:
         if isinstance(el, NavigableString):
             text = str(el)
-            return [text] if text.strip() or text == " " else ([" "] if text else [])
+            if text.strip():
+                return [text.replace("\n", " ")]
+            inline = el.parent is not None and el.parent.name in ("p", "a", "strong", "em", "b", "i", "code", "li", "figcaption")
+            return [" "] if text and inline else []
         if not isinstance(el, Tag):
             return []
         name = el.name
@@ -90,7 +110,16 @@ def telegraph_nodes(html: str) -> list:
         if mapped not in TELEGRAPH_TAGS:
             return children
         if mapped == "p" and any(isinstance(c, dict) and c.get("tag") == "figure" for c in children):
-            return [c for c in children if not (isinstance(c, str) and not c.strip())]
+            figures = [c for c in children if isinstance(c, dict) and c.get("tag") == "figure"]
+            rest = [c for c in children if c not in figures]
+            while rest and isinstance(rest[0], str) and not rest[0].strip():
+                rest.pop(0)
+            if rest:  # the caption under the image becomes the figure's caption
+                caption = [n for c in rest for n in (c.get("children", []) if isinstance(c, dict) and c.get("tag") == "em" else [c])]
+                figures[-1]["children"].append({"tag": "figcaption", "children": caption})
+            return figures
+        if mapped == "li":  # Telegraph list items hold inline content only
+            children = [n for c in children for n in (c.get("children", []) if isinstance(c, dict) and c.get("tag") == "p" else [c])]
         node: dict = {"tag": mapped}
         if mapped == "a" and el.get("href"):
             node["attrs"] = {"href": el["href"]}
