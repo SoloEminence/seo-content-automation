@@ -195,6 +195,7 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
 
         meta = {"title": article["title"], "subtitle": article["subtitle"], "description": article["meta_description"],
                 "tags": article["tags"], "tool": name, "tool_url": tool["url"], "angle": angle,
+                "focus_keyword": article.get("focus_keyword", ""), "yoast": article.get("yoast"),
                 "generated_at": entry["created_at"], "words": word_count(body), "model": getattr(writer, "last_model", settings["gemini"]["model"])}
         article_md = ab.build_article_md(article, body, meta)
         a = settings["articles"]
@@ -257,7 +258,8 @@ def publish_entry(settings, entry, title, description, tags, body, article_dir: 
                                    body=prepare_body(body_out, image_url), article_dir=article_dir, host=host,
                                    link_ok=links.verifier.verify, image_ok=lambda u: url_ok(u, want_image=True),
                                    cover_url=cover_url, own_titles=pub.my_titles(), disclosure=disclosure,
-                                   previous=earlier_articles(article_dir), source_text=source_text_for(entry))
+                                   previous=earlier_articles(article_dir), source_text=source_text_for(entry),
+                                   focus_keyword=read_json(article_dir / "meta.json", {}).get("focus_keyword", ""))
             meta_path = article_dir / "meta.json"
             meta = read_json(meta_path, {})
             meta["prepublish_check"] = report.as_dict()
@@ -421,6 +423,7 @@ def publish_variant(settings, entry, meta, platform, tools_db, links, detector, 
                    new_dir / "screenshots" / COVER_NAME)
     vmeta = {"title": article["title"], "subtitle": article["subtitle"], "description": article["meta_description"],
              "tags": article["tags"], "tool": tool["name"], "tool_url": tool["url"], "angle": angle,
+             "focus_keyword": article.get("focus_keyword", ""), "yoast": article.get("yoast"),
              "generated_at": utc_now_iso(), "words": word_count(body), "platform": platform.name,
              "variant_of": entry.get("path"), "model": getattr(writer, "last_model", ""),
              "links": link_report, "screenshots": meta.get("screenshots", [])}
@@ -439,7 +442,7 @@ def publish_variant(settings, entry, meta, platform, tools_db, links, detector, 
                            body=post["markdown"], article_dir=new_dir, host=host, link_ok=links.verifier.verify,
                            image_ok=lambda u: url_ok(u, want_image=True), cover_url=cover, own_titles=[],
                            disclosure=disclosure, previous=earlier_articles(new_dir),
-                           source_text=source_text_for(entry))
+                           source_text=source_text_for(entry), focus_keyword=vmeta["focus_keyword"])
     vmeta["prepublish_check"] = report.as_dict()
     write_json(new_dir / "meta.json", vmeta)
     if report.ok:

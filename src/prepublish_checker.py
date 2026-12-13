@@ -68,6 +68,7 @@ class CheckReport:
     warnings: list[str] = field(default_factory=list)
     checked: list[str] = field(default_factory=list)
     originality: dict = field(default_factory=dict)
+    yoast: dict = field(default_factory=dict)
 
     @property
     def ok(self) -> bool:
@@ -75,7 +76,7 @@ class CheckReport:
 
     def as_dict(self) -> dict:
         return {"ok": self.ok, "errors": self.errors, "warnings": self.warnings, "checked": self.checked,
-                "originality": self.originality}
+                "originality": self.originality, "yoast": self.yoast}
 
 
 def url_ok(url: str, want_image: bool = False, session: requests.Session | None = None,
@@ -99,7 +100,7 @@ def check_article(*, settings: dict, title: str, description: str, tags: list[st
                   article_dir: Path, host: str, link_ok: Callable[[str], bool],
                   image_ok: Callable[[str], bool], cover_url: str = "", own_titles: list[str] | None = None,
                   disclosure: str | None = None, previous: dict[str, str] | None = None,
-                  source_text: str = "") -> CheckReport:
+                  source_text: str = "", focus_keyword: str = "") -> CheckReport:
     """`body` is the exact markdown that will be sent (image URLs already absolute when hosted)."""
     a = settings["articles"]
     r = CheckReport()
@@ -209,4 +210,11 @@ def check_article(*, settings: dict, title: str, description: str, tags: list[st
     for w in r.warnings:
         log.info("Check note: %s", w)
     log.info("Pre-publish check %s (%d errors, %d warnings)", "PASSED" if r.ok else "FAILED", len(r.errors), len(r.warnings))
+    if focus_keyword:  # Yoast-style focus keyphrase rules (articles written before this rule have none)
+        from .yoast_check import check as yoast_check
+        y = yoast_check(focus_keyword, title, description, body)
+        r.yoast = y
+        r.checked.append(f"Yoast SEO for '{focus_keyword}': density {y['density']}%, {y['uses']} uses")
+        r.errors += [f"Yoast SEO: {g.replace('_', ' ')}" for g in y["gaps"]]
+        r.warnings += y["warnings"]
     return r

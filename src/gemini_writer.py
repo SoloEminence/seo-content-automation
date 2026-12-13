@@ -10,6 +10,7 @@ import time
 from typing import Any, Callable
 
 from .common import word_count
+from .yoast_check import check as yoast_check, feedback as yoast_feedback
 
 log = logging.getLogger("gemini")
 
@@ -88,14 +89,17 @@ STRUCTURE of "markdown" (it must read like a polished, professional publication)
 - A "## Frequently Asked Questions" section with 3-5 questions as "### " headings, answered only from the facts.
 - End with a conclusion section ("## Conclusion" or a natural equivalent such as "## Final Thoughts").
 - Avoid these phrases: {', '.join(BANNED_PHRASES)}.
+- YOAST SEO (all must pass): pick ONE focus keyphrase of 2-4 words that people search for. Use it in the title,
+  in the meta description, in the FIRST paragraph, and in at least two "## " headings; use it naturally 3+ times
+  overall (density 0.5-3%, never stuffing). Meta description 120-156 characters. Title ideally 60 characters or fewer.
 {('FIX THESE PROBLEMS FROM YOUR LAST DRAFT: ' + feedback) if feedback else ''}
 
 Return JSON with exactly these keys:
 {{"title": "SEO-friendly title, max 90 characters",
   "subtitle": "one-sentence subtitle, max 140 characters",
-  "meta_description": "max 155 characters",
+  "meta_description": "120-156 characters, contains the focus keyphrase",
   "tags": ["3 to 5 short topic tags, each max 25 characters"],
-  "focus_keyword": "main search phrase",
+  "focus_keyword": "the focus keyphrase (2-4 words), used as required above",
   "markdown": "the full article body in markdown"}}"""
 
 
@@ -126,7 +130,7 @@ def normalize_article(data: dict) -> dict:
     return {
         "title": re.sub(r"\s+", " ", str(data.get("title", ""))).strip().strip('"'),
         "subtitle": re.sub(r"\s+", " ", str(data.get("subtitle", ""))).strip(),
-        "meta_description": str(data.get("meta_description", "")).strip()[:160],
+        "meta_description": str(data.get("meta_description", "")).strip()[:170],
         "tags": tags,
         "focus_keyword": str(data.get("focus_keyword", "")).strip(),
         "markdown": body,
@@ -141,6 +145,13 @@ def validate_article(article: dict, settings: dict) -> tuple[list[str], list[str
     body = article.get("markdown", "")
     if not article.get("title"):
         hard.append("missing title")
+    if not article.get("focus_keyword"):
+        hard.append("missing focus keyphrase")
+    else:
+        y = yoast_check(article["focus_keyword"], article.get("title", ""), article.get("meta_description", ""), body)
+        article["yoast"] = y
+        if y["gaps"]:
+            hard.append("Yoast SEO: " + yoast_feedback(y))
     elif len(article["title"]) > 110:
         soft.append("title longer than 110 characters")
     if not article.get("subtitle"):

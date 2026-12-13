@@ -76,7 +76,7 @@
     "initial_backoff_seconds": 10,
     "max_backoff_seconds": 120,
     "request_spacing_seconds": 20,
-    "max_quality_attempts": 2
+    "max_quality_attempts": 3
   },
   "screenshots": {
     "enabled": true,

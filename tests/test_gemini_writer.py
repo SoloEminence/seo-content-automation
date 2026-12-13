@@ -11,17 +11,19 @@ TOOL = {"name": "Image Converter", "url": "https://denwix.com/image-converter/",
 
 
 def make_body(words=1300):
-    sections = ["Getting started", "Choosing a format", "Step by step", "Practical examples",
+    sections = ["Getting started with an image converter", "Choosing a format", "Image converter step by step",
+                "Practical examples",
                 "Frequently Asked Questions", "Conclusion"]
     per = words // len(sections)
-    parts = ["Intro paragraph about converting images.", "| Format | Use |\n|---|---|\n| WebP | web |"]
+    parts = ["Intro paragraph about using an image converter.", "| Format | Use |\n|---|---|\n| WebP | web |"]
     for s in sections:
-        parts.append(f"## {s}\n\n" + " ".join(["word"] * per))
+        parts.append(f"## {s}\n\n" + " ".join(["word"] * per) + " The image converter helps here.")
     return "\n\n".join(parts)
 
 
-def good_json(title="Converting Images Without Losing Quality"):
-    return json.dumps({"title": title, "subtitle": "A practical guide", "meta_description": "desc",
+def good_json(title="Image Converter Guide: Keep Quality"):
+    return json.dumps({"title": title, "subtitle": "A practical guide",
+                       "meta_description": "Use a free image converter to change formats in your browser, keep quality high and pick the right format for every job, step by step.",
                        "tags": ["Images", "WebP"], "focus_keyword": "image converter", "markdown": make_body()})
 
 
