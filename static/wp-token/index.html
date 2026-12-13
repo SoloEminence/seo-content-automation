@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Connect WordPress.com</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1d2327}
+h1{font-size:24px}label{display:block;margin:16px 0 4px;font-weight:600}
+input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #c3c4c7;border-radius:6px;font:inherit}
+button{margin-top:16px;padding:10px 18px;border:0;border-radius:6px;background:#2271b1;color:#fff;font:inherit;cursor:pointer}
+.box{background:#f6f7f7;border-radius:8px;padding:16px;margin:20px 0}.ok{background:#edfaef}
+code{background:#f0f0f1;padding:2px 5px;border-radius:4px}
+</style></head><body>
+<h1>Connect WordPress.com</h1>
+<p>Step 1 opens WordPress to approve the app. Step 2 sends the code straight to WordPress.com and shows your token.
+Nothing typed here is saved or sent anywhere else.</p>
+
+<div class="box" id="s1">
+<label for="cid">Client ID (from developer.wordpress.com/apps)</label>
+<input id="cid" inputmode="numeric" autocomplete="off">
+<label for="blog">Blog address</label>
+<input id="blog" value="mediawizards8.wordpress.com">
+<button id="go">1. Connect with WordPress</button>
+</div>
+
+<form class="box ok" id="s2" hidden method="post" action="https://public-api.wordpress.com/oauth2/token">
+<p><b>WordPress approved.</b> Paste the Client Secret, then press the button. The next page shows
+<code>access_token</code>: copy that value into the GitHub secret <code>WPCOM_TOKEN</code>.</p>
+<input type="hidden" name="client_id" id="f_cid">
+<input type="hidden" name="code" id="f_code">
+<input type="hidden" name="grant_type" value="authorization_code">
+<input type="hidden" name="redirect_uri" id="f_redirect">
+<label for="sec">Client Secret</label>
+<input id="sec" name="client_secret" type="password" autocomplete="off" required>
+<button type="submit">2. Get my token</button>
+</form>
+
+<script>
+var here = location.origin + location.pathname;
+var q = new URLSearchParams(location.search);
+var cid = document.getElementById('cid');
+cid.value = sessionStorage.getItem('wp_cid') || '';
+document.getElementById('go').onclick = function () {
+  var id = cid.value.trim();
+  if (!/^\d+$/.test(id)) { alert('Client ID is a number, e.g. 123456'); return; }
+  sessionStorage.setItem('wp_cid', id);
+  location.href = 'https://public-api.wordpress.com/oauth2/authorize?client_id=' + id +
+    '&redirect_uri=' + encodeURIComponent(here) + '&response_type=code&blog=' +
+    encodeURIComponent(document.getElementById('blog').value.trim());
+};
+if (q.get('code')) {
+  document.getElementById('s1').hidden = true;
+  document.getElementById('s2').hidden = false;
+  document.getElementById('f_cid').value = sessionStorage.getItem('wp_cid') || '';
+  document.getElementById('f_code').value = q.get('code');
+  document.getElementById('f_redirect').value = here;
+  history.replaceState(null, '', here);
+} else if (q.get('error')) {
+  alert('WordPress said: ' + q.get('error') + '. Try again.');
+}
+</script>
+</body></html>

@@ -200,6 +200,9 @@ def build(settings: dict | None = None, out_dir: Path = SITE_DIR) -> int:
         + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>", encoding="utf-8")
     (out_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+    static = Path(__file__).resolve().parent.parent / "static"
+    if static.is_dir():  # helper pages (not in the sitemap), e.g. wp-token/
+        shutil.copytree(static, out_dir, dirs_exist_ok=True)
     log.info("Blog built: %d posts", len(posts))
     print(f"Blog built: {len(posts)} posts")
     return len(posts)

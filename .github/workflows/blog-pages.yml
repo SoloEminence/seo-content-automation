@@ -7,7 +7,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ["articles/**", "data/history.json", "src/site_builder.py", ".github/workflows/blog-pages.yml"]
+    paths: ["articles/**", "data/history.json", "src/site_builder.py", "static/**", ".github/workflows/blog-pages.yml"]
   workflow_dispatch:
 
 permissions:
