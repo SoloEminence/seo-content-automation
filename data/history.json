@@ -208,7 +208,7 @@
           "reason": null,
           "publish_status": "public",
           "images": true,
-          "body_hash": "7615c34656e26958",
+          "body_hash": "150119c84f0d3eab",
           "checked_hash": true
         },
         "medium": {
@@ -677,7 +677,7 @@
           "publish_status": "public",
           "images": true,
           "check_ok": true,
-          "body_hash": "c136ed2317a4854e",
+          "body_hash": "6d86c94404a59ec1",
           "checked_hash": true
         }
       },
