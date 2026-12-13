@@ -224,7 +224,8 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
             else:
                 entry["status"] = "publish_unavailable"
 
-        rec = tools_db["tools"].get(tool["url"])
+        rec = next((tools_db[k][tool["url"]] for k in ("tools", "site_articles", "other_pages")
+                    if tool["url"] in tools_db.get(k, {})), None)
         if rec is not None:
             rec["last_article_date"] = entry["created_at"]
             rec["article_count"] = rec.get("article_count", 0) + 1

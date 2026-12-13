@@ -46,7 +46,7 @@ class BacklinkManager:
         self.settings = settings
         self.host = urlparse(settings["site"]["base_url"]).netloc.lower()
         self.tools = tools_db.get("tools", {})
-        self.known = {normalize_url(u) for u in self.tools} | {normalize_url(u) for u in tools_db.get("site_articles", {})}
+        self.known = {normalize_url(u) for key in ("tools", "site_articles", "other_pages") for u in tools_db.get(key, {})}
         self.verifier = verifier
         self.max_links = settings["articles"].get("max_links_per_article", 5)
 
@@ -63,7 +63,7 @@ class BacklinkManager:
             score = len(base & other_t) / len(base | other_t)
             if score > 0:
                 scored.append((score, other.get("name", ""), other))
-        scored.sort(key=lambda s: (-s[0], s[1]))
+        scored.sort(key=lambda s: (-s[0], s[1]))  # related links always point to tools
         return [s[2] for s in scored[:k]]
 
     def process(self, markdown: str, primary: dict) -> tuple[str, dict]:

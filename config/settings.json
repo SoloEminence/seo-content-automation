@@ -106,11 +106,10 @@
   },
   "publishing": {
     "destinations": [
-      "devto",
-      "medium"
+      "devto"
     ],
     "medium": {
-      "enabled": true,
+      "enabled": false,
       "publish_status": "public",
       "notify_followers": false,
       "license": "all-rights-reserved",

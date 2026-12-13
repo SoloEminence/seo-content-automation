@@ -314,7 +314,7 @@ class DenwixScanner:
                 break
             existing = db["tools"].get(url) or db["site_articles"].get(url) or db.get("other_pages", {}).get(url)
             last = parse_iso(existing.get("last_scanned")) if existing else None
-            if last and (now - last).days < rescan_days:
+            if last and (now - last).days < rescan_days and existing.get("summary"):
                 continue
             if not self.allowed(url):
                 log.info("robots.txt disallows %s; skipped", url)
@@ -332,16 +332,15 @@ class DenwixScanner:
             info["last_scanned"] = utc_now_iso()
             info["in_sitemap"] = True
             info["last_http_status"] = 200
-            if info["kind"] == "tool":
-                prev = db["tools"].get(url, {})
-                info["publication_status"] = prev.get("publication_status", "not_published")
-                info["last_article_date"] = prev.get("last_article_date")
-                info["article_count"] = prev.get("article_count", 0)
-                db["tools"][url] = info
-            elif info["kind"] == "article":
-                db["site_articles"][url] = {k: info[k] for k in ("name", "url", "title", "meta_description", "headings", "last_scanned", "in_sitemap")}
-            else:
-                db.setdefault("other_pages", {})[url] = {"url": url, "title": info["title"], "last_scanned": info["last_scanned"]}
+            bucket = {"tool": "tools", "article": "site_articles"}.get(info["kind"], "other_pages")
+            for other in ("tools", "site_articles", "other_pages"):
+                if other != bucket:
+                    db.setdefault(other, {}).pop(url, None)
+            prev = (existing or {})
+            info["publication_status"] = prev.get("publication_status", "not_published")
+            info["last_article_date"] = prev.get("last_article_date")
+            info["article_count"] = prev.get("article_count", 0)
+            db.setdefault(bucket, {})[url] = info
         db["last_scan"] = utc_now_iso()
         db.pop("last_scan_error", None)
         write_json(self.tools_path, db)

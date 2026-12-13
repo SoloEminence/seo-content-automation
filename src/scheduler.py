@@ -39,4 +39,7 @@ def plan(settings: dict, tools_db: dict, history: dict, detector: DuplicateDetec
     log.info("Articles to create this run: %d", n)
     if n == 0:
         return []
-    return detector.pick(tools_db.get("tools", {}), n, settings["articles"]["angles"], rng or random.Random())
+    pool = {}
+    for key in ("tools", "site_articles", "other_pages"):
+        pool.update(tools_db.get(key, {}))
+    return detector.pick(pool, n, settings["articles"]["angles"], rng or random.Random())

@@ -92,7 +92,8 @@ class DuplicateDetector:
         now = now or utc_now()
         eligible = [
             t for t in tools.values()
-            if t.get("kind", "tool") == "tool" and t.get("in_sitemap", True)
+            if t.get("kind", "tool") in ("tool", "article", "page") and t.get("in_sitemap", True)
+            and len(t.get("summary") or "") >= 300
             and t.get("last_http_status", 200) == 200 and not self.tool_on_cooldown(t["url"], now)
         ]
         rng.shuffle(eligible)

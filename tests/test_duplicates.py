@@ -13,7 +13,7 @@ def iso(days_ago):
 
 
 def tools(*names):
-    return {B + n + "/": {"name": n.replace("-", " ").title(), "url": B + n + "/", "kind": "tool"} for n in names}
+    return {B + n + "/": {"name": n.replace("-", " ").title(), "url": B + n + "/", "kind": "tool", "summary": "x" * 300} for n in names}
 
 
 def test_title_similarity():

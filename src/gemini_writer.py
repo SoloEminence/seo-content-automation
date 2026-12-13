@@ -38,7 +38,9 @@ class GeminiError(RuntimeError):
 def build_prompt(tool: dict, angle: str, intro_style: str, related: list[dict], settings: dict,
                  avoid_titles: list[str], feedback: str = "") -> str:
     a = settings["articles"]
+    kind = {"tool": "free online tool", "article": "blog post", "page": "page"}.get(tool.get("kind", "tool"), "page")
     facts = {
+        "page_type": kind,
         "tool_name": tool.get("name"),
         "tool_url": tool.get("url"),
         "page_title": tool.get("title"),
@@ -51,8 +53,12 @@ def build_prompt(tool: dict, angle: str, intro_style: str, related: list[dict], 
         {"name": r.get("name"), "url": r.get("url"), "role": "related tool"} for r in related
     ]
     avoid = "\n".join(f"- {t}" for t in avoid_titles[-40:]) or "- (none yet)"
-    return f"""Write one original article in {a.get('language', 'English')} about the Denwix tool below.
-
+    source_rule = ("" if tool.get("kind", "tool") == "tool" else
+                   "\nThe source is an existing Denwix " + kind + ". Do NOT copy or paraphrase its text: write a new, "
+                   "independent article on the same subject from the ANGLE below, and link to the source page as the "
+                   "place to read more or use the related tools.\n")
+    return f"""Write one original article in {a.get('language', 'English')} about the Denwix {kind} below.
+{source_rule}
 ANGLE: {angle}
 INTRODUCTION STYLE: {intro_style}
 LENGTH: {a['min_words']}-{a['max_words']} words in the markdown body (adjust to how much the topic really needs, stay in range).
