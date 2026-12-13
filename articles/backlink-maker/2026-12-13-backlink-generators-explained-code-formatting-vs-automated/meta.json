@@ -1,0 +1,57 @@
+{
+  "title": "Backlink Generators Explained: Code Formatting vs Automated Submissions",
+  "subtitle": "Understand the difference between building clean link snippets for six platforms and risky automated link submissions.",
+  "description": "Clarify common backlink generator misunderstandings. Learn how clean HTML, Markdown, and BBCode formatting works with correct rel attributes.",
+  "tags": [
+    "backlink generator",
+    "link building",
+    "markdown links",
+    "html formatting",
+    "seo basics"
+  ],
+  "tool": "Free Backlink Generator",
+  "tool_url": "https://denwix.com/backlink-maker/",
+  "angle": "frequently misunderstood points, clarified",
+  "generated_at": "2026-12-13T14:03:31+00:00",
+  "words": 1612,
+  "platform": "tumblr",
+  "variant_of": "articles/backlink-maker/2026-12-13-fixing-broken-backlink-code-a-troubleshooting-guide-for",
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Free Backlink Generator",
+        "url": "https://denwix.com/backlink-maker/"
+      },
+      {
+        "anchor": "Free Backlink Generator",
+        "url": "https://denwix.com/backlink-maker/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "text",
+        "url": "url",
+        "reason": "not a Denwix URL"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Free Backlink Generator tool interface on Denwix with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Free Backlink Generator working area on Denwix with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Free Backlink Generator guide section on Denwix with the \"Watch the Backlink Maker in Use\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Free Backlink Generator on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
