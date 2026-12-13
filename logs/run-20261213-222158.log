@@ -1,0 +1,162 @@
+2026-12-13T22:21:58Z INFO    [main] Run started (dry_run=False) log=run-20261213-222158.log
+2026-12-13T22:22:14Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T22:22:14Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-13T22:22:14Z INFO    [main] Synced dev.to post with the repo article: https://dev.to/denwix/qr-code-not-scanning-troubleshooting-steps-and-fixes-578d
+2026-12-13T22:22:15Z INFO    [main] === Own paragraph article for Audio to Base64 Converter | angle: workflow guide: where this tool fits in a bigger task
+2026-12-13T22:22:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T22:22:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-13T22:22:51Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T22:23:32Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T22:24:53Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T22:24:53Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T22:25:06Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T22:25:27Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T22:26:09Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-13T22:27:31Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T22:27:31Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-13T22:28:16Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-13T22:28:16Z WARNING [main] Draft 'Audio to Base64 Converter: Workflow Guide – Denwix' too similar to '2026-12-14-using-an-audio-to-base64-converter-in-web-workflows (a long passage repeated word for word)' (attempt 1)
+2026-12-13T22:28:16Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-13T22:28:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T22:28:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-13T22:29:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T22:30:51Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T22:30:51Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-13T22:31:02Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T22:31:23Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T22:32:04Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T22:33:25Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T22:33:25Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T22:33:36Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T22:34:40Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 3)
+2026-12-13T22:34:40Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.46%, 7 uses)
+2026-12-13T22:34:40Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T22:34:51Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T22:35:12Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T22:35:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-13T22:37:16Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T22:37:16Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T22:37:27Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T22:37:49Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-13T22:38:32Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-13T22:39:52Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T22:40:13Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-13T22:40:13Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; make the meta description 120-156 characters
+2026-12-13T22:40:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T22:40:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T22:40:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T22:41:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T22:42:50Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T22:42:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T22:43:02Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T22:43:23Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T22:44:05Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T22:45:26Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T22:45:26Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-13T22:45:36Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-13T22:46:27Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 3)
+2026-12-13T22:46:27Z WARNING [main] Draft 'Audio to Base64 Converter: Embedded Sound Workflow Guide' too similar to 'Audio to Base64 Converter Checklist: How to Encode Sound Files Cleanly' (attempt 2)
+2026-12-13T22:46:27Z ERROR   [main] Own article for paragraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 444, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 366, in unique_draft
+    raise RuntimeError("could not produce a non-duplicate article")
+RuntimeError: could not produce a non-duplicate article
+2026-12-13T22:46:47Z INFO    [main] === Own hashnode article for Audio to Base64 Converter | angle: explain the underlying concept, then show how the tool applies it
+2026-12-13T22:46:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T22:46:59Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T22:47:20Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T22:48:02Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-13T22:49:22Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T22:49:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T22:49:35Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T22:49:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-13T22:50:37Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-13T22:51:59Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T22:51:59Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T22:52:09Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T22:52:32Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T22:53:42Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 4)
+2026-12-13T22:53:42Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-13T22:53:42Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T22:53:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T22:54:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T22:54:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T22:56:16Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T22:56:17Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-13T22:56:27Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T22:56:48Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-13T22:57:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T22:58:52Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T22:58:52Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T22:59:35Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-13T22:59:35Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.43%, 6 uses)
+2026-12-13T22:59:35Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-13T22:59:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T23:00:07Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-13T23:00:50Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-13T23:02:13Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T23:02:13Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T23:02:25Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T23:02:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T23:03:29Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T23:04:51Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T23:04:51Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T23:05:03Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T23:05:57Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 3)
+2026-12-13T23:05:57Z WARNING [main] Draft 'Audio to Base64 Converter Guide: Encode MP3 and WAV' too similar to 'Audio to Base64 Converter Checklist: How to Encode Sound Files Cleanly' (attempt 1)
+2026-12-13T23:05:57Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-13T23:06:07Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-13T23:06:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T23:07:11Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-13T23:08:34Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T23:08:34Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T23:08:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-13T23:09:07Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-13T23:09:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-13T23:11:11Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T23:11:12Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T23:11:23Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T23:11:46Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T23:12:27Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-13T23:13:50Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-13T23:13:50Z WARNING [gemini] Main Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-13T23:14:41Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T23:14:41Z WARNING [main] Draft 'Audio to Base64 Converter: How It Works and How to Use It' too similar to 'Audio to Base64 Converter: Common Misconceptions Clarified' (attempt 2)
+2026-12-13T23:14:41Z ERROR   [main] Own article for hashnode failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 444, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 366, in unique_draft
+    raise RuntimeError("could not produce a non-duplicate article")
+RuntimeError: could not produce a non-duplicate article
+2026-12-13T23:15:01Z INFO    [main] === Own paragraph article for Free Backlink Generator | angle: common mistakes and how to avoid them
+2026-12-13T23:15:43Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T23:15:43Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.29%, 4 uses)
+2026-12-13T23:15:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-13T23:16:39Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-13T23:16:39Z INFO    [backlinks] Removed link URL (not a Denwix URL)
+2026-12-13T23:16:39Z INFO    [cover] Cover image saved (58 KB)
+2026-12-13T23:16:47Z ERROR   [common] Corrupt JSON in /home/runner/work/denwix-content-automation/denwix-content-automation/data/tools.json; using default
+2026-12-13T23:16:47Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T23:16:51Z WARNING [main] git commit failed: error: Committing is not possible because you have unmerged files.
+hint: Fix them up in the work tree, and then use 'git add/rm <file>'
+hint: as appropriate to mark resolution and make a commit.
+fatal: Exiting because of an unresolved conflict.
+2026-12-13T23:16:51Z WARNING [main] Own article for paragraph not published: paragraph: HTTP 403 {"success":false,"msg":"Draft with agents, preview privately, and post to X and LinkedIn on Free. Upgrade to Launch to publish your blog, website, and newsletter live."}
+2026-12-13T23:17:11Z INFO    [main] === Own hashnode article for Free Backlink Generator | angle: quick checklist for getting good results
+2026-12-13T23:17:11Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T23:18:14Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-13T23:18:14Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.2%, 3 uses)
+2026-12-13T23:18:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T23:19:05Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-13T23:19:05Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
