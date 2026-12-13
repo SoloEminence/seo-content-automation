@@ -61,9 +61,20 @@ def test_telegraph_nodes_only_allowed_tags():
 def test_platforms_enable_only_with_secrets(settings, monkeypatch):
     for n in sy.SECRET_NAMES:
         monkeypatch.delenv(n, raising=False)
-    assert sy.enabled_platforms(settings) == []
-    monkeypatch.setenv("TELEGRAPH_TOKEN", "t")
-    assert [p.name for p in sy.enabled_platforms(settings)] == ["telegraph"]
+    assert [p.name for p in sy.enabled_platforms(settings)] == ["telegraph"]  # needs no secret
+    monkeypatch.setenv("MASTODON_INSTANCE", "mastodon.social")
+    monkeypatch.setenv("MASTODON_TOKEN", "t")
+    assert [p.name for p in sy.enabled_platforms(settings)] == ["telegraph", "mastodon"]
+
+
+def test_telegraph_opens_account_without_secret(monkeypatch):
+    monkeypatch.delenv("TELEGRAPH_TOKEN", raising=False)
+    sy.Telegraph._run_token = ""
+    s = Session([FakeResponse(200, json_data={"ok": True, "result": {"access_token": "new"}}),
+                 FakeResponse(200, json_data={"ok": True, "result": {"url": "https://telegra.ph/y", "path": "y"}})])
+    res = sy.Telegraph(s).publish(post())
+    assert res.success and "createAccount" in s.calls[0][0] and s.calls[1][1]["data"]["access_token"] == "new"
+    sy.Telegraph._run_token = ""
 
 
 def test_telegraph_publish_and_syndicate_once(monkeypatch):

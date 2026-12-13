@@ -102,12 +102,28 @@ def telegraph_nodes(html: str) -> list:
 
 
 class Telegraph(Platform):
-    name, needs = "telegraph", ("TELEGRAPH_TOKEN",)
+    """Telegraph needs no sign-up: without a TELEGRAPH_TOKEN secret the run opens one author account
+    (name Denwix) through the official createAccount call and uses it for that run."""
+    name, needs = "telegraph", ()
+    _run_token = ""
+
+    def token(self) -> str:
+        if env("TELEGRAPH_TOKEN"):
+            return env("TELEGRAPH_TOKEN")
+        if not Telegraph._run_token:
+            resp = self.s.post("https://api.telegra.ph/createAccount", timeout=TIMEOUT, headers=UA, data={
+                "short_name": "Denwix", "author_name": "Denwix", "author_url": "https://denwix.com/"})
+            data = resp.json() if resp.ok else {}
+            Telegraph._run_token = (data.get("result") or {}).get("access_token", "")
+        return Telegraph._run_token
 
     def publish(self, post: dict) -> PublishResult:
+        token = self.token()
+        if not token:
+            return PublishResult(False, "failed", "telegraph: could not open an author account")
         nodes = telegraph_nodes(post["html"])
         resp = self.s.post("https://api.telegra.ph/createPage", timeout=TIMEOUT, headers=UA, data={
-            "access_token": env("TELEGRAPH_TOKEN"), "title": post["title"][:256], "author_name": "Denwix",
+            "access_token": token, "title": post["title"][:256], "author_name": "Denwix",
             "author_url": "https://denwix.com/", "content": json.dumps(nodes, ensure_ascii=False),
             "return_content": "false"})
         data = resp.json() if resp.ok else {}
