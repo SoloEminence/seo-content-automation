@@ -17,6 +17,7 @@ def settings():
     s = copy.deepcopy(_SETTINGS)
     s["site"]["crawl_delay_seconds"] = 0
     s["gemini"]["request_spacing_seconds"] = 0
+    s["publishing"]["medium"]["enabled"] = True  # module tests; production setting may be off
     return s
 
 
