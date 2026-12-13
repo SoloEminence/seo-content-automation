@@ -139,6 +139,9 @@ def build(settings: dict | None = None, out_dir: Path = SITE_DIR) -> int:
     for post in posts:
         meta, slug = post["meta"], post["slug"]
         url = f"{base}posts/{slug}/"
+        # The same text is on dev.to; point search engines at that copy so it never counts as duplicate content.
+        devto_url = ((post["entry"].get("destinations") or {}).get("devto") or {}).get("url") or ""
+        canonical = devto_url or url
         dest = out_dir / "posts" / slug
         dest.mkdir(parents=True)
         shots = post["dir"] / "screenshots"
@@ -167,7 +170,7 @@ def build(settings: dict | None = None, out_dir: Path = SITE_DIR) -> int:
 </article></main>"""
         head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
         (dest / "index.html").write_text(page(f"{meta.get('title', '')} | {blog['title']}", meta.get("description", ""),
-                                              url, body, settings, head, cover_url, "article"), encoding="utf-8")
+                                              canonical, body, settings, head, cover_url, "article"), encoding="utf-8")
         thumb = f'<a href="posts/{slug}/"><img src="posts/{slug}/screenshots/cover.png" width="1000" height="420" alt="" loading="lazy"></a>' if has_cover else "<span></span>"
         cards.append(f"""<li class="card">{thumb}<div><h2><a href="posts/{slug}/">{esc(meta.get('title', ''))}</a></h2>
 <div class="meta">{esc(post['date'])} · {esc(tool)}</div><p>{esc(meta.get('description', ''))}</p></div></li>""")

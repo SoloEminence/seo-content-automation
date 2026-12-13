@@ -77,3 +77,18 @@ def test_adjacent_markers_collapse(tmp_path):
     shots = [{"kind": k, "path": tmp_path / "screenshots" / f"{k}.png", "alt": k} for k in ("tool-interface", "tool-panel")]
     out = insert_screenshots(md, shots, "Tool", tmp_path)
     assert out.count("![") == 1
+
+
+def test_blocks_copied_text(settings, tmp_path):
+    earlier = body()
+    r = run(settings, body(), tmp_path, previous={"old-post": earlier})
+    assert any("repeats the earlier article" in e for e in r.errors)
+    page = "This free tool turns any picture into a small file that loads quickly on every page of your site today"
+    r = run(settings, body("\n\n" + page + "."), tmp_path, source_text=page)
+    assert any("copied from the Denwix page" in e for e in r.errors)
+
+
+def test_original_text_passes(settings, tmp_path):
+    other = "## Other\n\n" + " ".join(f"different{i} wording{i}" for i in range(400))
+    r = run(settings, body(), tmp_path, previous={"other": other}, source_text="Some page facts about the tool.")
+    assert r.ok, r.errors

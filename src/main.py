@@ -165,7 +165,8 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
         article = None
         for attempt in range(2):
             draft = writer.generate(tool, angle, related, detector.previous_titles())
-            dup = detector.duplicate_title(draft["title"]) or detector.duplicate_content(draft["markdown"])
+            dup = (detector.duplicate_title(draft["title"]) or detector.duplicate_content(draft["markdown"])
+                   or originality_problem(settings, draft["markdown"], tool["url"]))
             if not dup:
                 article = draft
                 break
@@ -259,7 +260,8 @@ def publish_entry(settings, entry, title, description, tags, body, article_dir: 
             report = check_article(settings=settings, title=title, description=description, tags=devto_tags(tags),
                                    body=prepare_body(body_out, image_url), article_dir=article_dir, host=host,
                                    link_ok=links.verifier.verify, image_ok=lambda u: url_ok(u, want_image=True),
-                                   cover_url=cover_url, own_titles=pub.my_titles(), disclosure=disclosure)
+                                   cover_url=cover_url, own_titles=pub.my_titles(), disclosure=disclosure,
+                                   previous=earlier_articles(article_dir), source_text=source_text_for(entry))
             meta_path = article_dir / "meta.json"
             meta = read_json(meta_path, {})
             meta["prepublish_check"] = report.as_dict()
@@ -292,6 +294,46 @@ def publish_entry(settings, entry, title, description, tags, body, article_dir: 
         entry["status"] = "publish_failed"
     else:
         entry["status"] = "publish_unavailable"
+
+
+def originality_problem(settings: dict, markdown_text: str, tool_url: str) -> str | None:
+    """Reason to regenerate a draft that copies an earlier article or the Denwix page, else None."""
+    from .prepublish_checker import copied_share, longest_shared_run, plain_words
+
+    pl = settings.get("plagiarism", {})
+    words = plain_words(markdown_text)
+    for name, text in earlier_articles(ARTICLES_DIR / "__new__").items():
+        share = copied_share(words, plain_words(text))
+        if share > pl.get("max_overlap_own", 0.08):
+            return f"{name} ({share:.0%} repeated phrases)"
+    src = plain_words(source_text_for({"tool_url": tool_url}))
+    run = longest_shared_run(words, src, pl.get("max_copied_run_words", 12)) if src else 0
+    if run >= pl.get("max_copied_run_words", 12):
+        return f"the Denwix page ({run} words copied in a row)"
+    if src and copied_share(words, src) > pl.get("max_overlap_site", 0.05):
+        return "the Denwix page (too many repeated phrases)"
+    return None
+
+
+def earlier_articles(article_dir: Path) -> dict[str, str]:
+    """Body text of every other article in the repo, for the originality check."""
+    texts = {}
+    for md in ARTICLES_DIR.glob("*/*/article.md"):
+        if md.parent.resolve() != article_dir.resolve():
+            texts[md.parent.name] = article_body_from_file(md.parent)
+    return texts
+
+
+def source_text_for(entry: dict) -> str:
+    """The scanned text of the Denwix page the article is about."""
+    db = read_json(TOOLS_PATH, {})
+    for bucket in ("tools", "site_articles", "other_pages"):
+        rec = db.get(bucket, {}).get(entry.get("tool_url", ""))
+        if rec:
+            parts = [rec.get("summary", ""), rec.get("description", ""), rec.get("meta_description", "")]
+            parts += rec.get("features", []) or []
+            return "\n".join(p for p in parts if isinstance(p, str))
+    return ""
 
 
 def article_body_from_file(article_dir: Path) -> str:

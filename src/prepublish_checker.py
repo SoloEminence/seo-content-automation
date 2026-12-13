@@ -24,18 +24,57 @@ IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)\)")
 LINK_RE = re.compile(r"(?<!!)\[([^\]\n]+)\]\(([^)\s]+)\)")
 
 
+WORD_RE = re.compile(r"[a-z0-9']+")
+
+
+def plain_words(markdown_text: str) -> list[str]:
+    """Words of the prose only: no images, URLs, code, table pipes or markdown symbols."""
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", markdown_text)
+    text = re.sub(r"```.*?```", " ", text, flags=re.S)
+    text = re.sub(r"\]\([^)]*\)", "]", text)
+    text = re.sub(r"https?://\S+", " ", text)
+    return WORD_RE.findall(text.lower())
+
+
+def shingles(words: list[str], n: int = 8) -> set[tuple]:
+    return {tuple(words[i:i + n]) for i in range(len(words) - n + 1)}
+
+
+def copied_share(words: list[str], other: list[str], n: int = 8) -> float:
+    """Share of this text's 8-word phrases that also appear in the other text."""
+    mine = shingles(words, n)
+    return len(mine & shingles(other, n)) / len(mine) if mine else 0.0
+
+
+def longest_shared_run(words: list[str], other: list[str], floor: int = 12) -> int:
+    """Length of the longest run of identical consecutive words (only runs >= floor are measured)."""
+    index = {}
+    for i in range(len(other) - floor + 1):
+        index.setdefault(tuple(other[i:i + floor]), []).append(i)
+    best = 0
+    for i in range(len(words) - floor + 1):
+        for j in index.get(tuple(words[i:i + floor]), []):
+            k = floor
+            while i + k < len(words) and j + k < len(other) and words[i + k] == other[j + k]:
+                k += 1
+            best = max(best, k)
+    return best
+
+
 @dataclass
 class CheckReport:
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     checked: list[str] = field(default_factory=list)
+    originality: dict = field(default_factory=dict)
 
     @property
     def ok(self) -> bool:
         return not self.errors
 
     def as_dict(self) -> dict:
-        return {"ok": self.ok, "errors": self.errors, "warnings": self.warnings, "checked": self.checked}
+        return {"ok": self.ok, "errors": self.errors, "warnings": self.warnings, "checked": self.checked,
+                "originality": self.originality}
 
 
 def url_ok(url: str, want_image: bool = False, session: requests.Session | None = None,
@@ -58,7 +97,8 @@ def url_ok(url: str, want_image: bool = False, session: requests.Session | None 
 def check_article(*, settings: dict, title: str, description: str, tags: list[str], body: str,
                   article_dir: Path, host: str, link_ok: Callable[[str], bool],
                   image_ok: Callable[[str], bool], cover_url: str = "", own_titles: list[str] | None = None,
-                  disclosure: str | None = None) -> CheckReport:
+                  disclosure: str | None = None, previous: dict[str, str] | None = None,
+                  source_text: str = "") -> CheckReport:
     """`body` is the exact markdown that will be sent (image URLs already absolute when hosted)."""
     a = settings["articles"]
     r = CheckReport()
@@ -101,6 +141,29 @@ def check_article(*, settings: dict, title: str, description: str, tags: list[st
         r.errors.append(f"placeholder or leftover marker: '{m.group(0)}'")
     if disclosure and disclosure not in body:
         r.errors.append("AI-assistance disclosure missing")
+
+    # Originality: no copying from our own earlier articles or from the Denwix page itself.
+    r.checked.append("originality")
+    pl = settings.get("plagiarism", {})
+    words = plain_words(body.replace(disclosure, "") if disclosure else body)
+    worst_name, worst = "", 0.0
+    for name, text in (previous or {}).items():
+        share = copied_share(words, plain_words(text))
+        if share > worst:
+            worst_name, worst = name, share
+    r.originality = {"max_overlap_with_own_articles": round(worst, 3), "closest": worst_name}
+    if worst > pl.get("max_overlap_own", 0.08):
+        r.errors.append(f"{worst:.0%} of the text repeats the earlier article '{worst_name}'")
+    if source_text:
+        src = plain_words(source_text)
+        run = longest_shared_run(words, src, pl.get("max_copied_run_words", 12))
+        r.originality["longest_run_copied_from_site"] = run
+        if run >= pl.get("max_copied_run_words", 12):
+            r.errors.append(f"{run} words in a row copied from the Denwix page text")
+        share = copied_share(words, src)
+        r.originality["overlap_with_site"] = round(share, 3)
+        if share > pl.get("max_overlap_site", 0.05):
+            r.errors.append(f"{share:.0%} of the text repeats the Denwix page text")
 
     # Images
     r.checked.append("images")

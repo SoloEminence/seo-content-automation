@@ -140,5 +140,11 @@
     "title": "Denwix Blog",
     "description": "Practical guides to the free online tools on Denwix.com: how they work, common problems and step-by-step fixes.",
     "url": "https://mediawizards.github.io/denwix-content-automation/"
+  },
+  "plagiarism": {
+    "max_overlap_own": 0.08,
+    "max_overlap_site": 0.05,
+    "max_copied_run_words": 12,
+    "note": "Pre-publish originality gate: share of 8-word phrases repeated from earlier articles / the Denwix page, and longest verbatim run from the page."
   }
 }
