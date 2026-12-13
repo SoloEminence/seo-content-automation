@@ -100,7 +100,7 @@ NOT_ACTION = "clear|reset|remove|delete|cancel|close|swap|sample|example|copy|do
 PANEL_JS = """
 ([words, notWords, maxH]) => {
   const good = new RegExp(words, 'i'), bad = new RegExp('^(' + notWords + ')\\\\b|\\\\b(' + notWords + ')$', 'i');
-  const skip = el => el.closest('header, nav, footer, aside, details, [role=search], [class*=cookie], [id*=cookie], [class*=consent]');
+  const skip = el => el.closest('header, nav, footer, aside, details, [class*=cookie], [id*=cookie], [class*=consent]');
   const main = document.querySelector('main') || document.body;
   const shown = el => { const b = el.getBoundingClientRect(); const cs = getComputedStyle(el);
                         return b.width > 0 && b.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
