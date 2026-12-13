@@ -1,0 +1,49 @@
+{
+  "title": "Hreflang Tags Clarified: Fixing Common Multi-Language Misconceptions",
+  "subtitle": "Clear up confusing rules around hreflang syntax, reciprocal links, language codes, and fallback configurations.",
+  "description": "Clarify common hreflang mistakes, from reciprocal linking and country codes to output shapes, using the free Denwix Hreflang Tag Generator.",
+  "tags": [
+    "SEO",
+    "Hreflang",
+    "International SEO",
+    "Web Development"
+  ],
+  "tool": "Hreflang Tag Generator",
+  "tool_url": "https://denwix.com/hreflang-tag-generator/",
+  "angle": "frequently misunderstood points, clarified",
+  "generated_at": "2026-12-13T11:39:06+00:00",
+  "words": 1677,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Hreflang Tag Generator",
+        "url": "https://denwix.com/hreflang-tag-generator/"
+      },
+      {
+        "anchor": "Canonical Tag Generator",
+        "url": "https://denwix.com/canonical-tag-generator/"
+      },
+      {
+        "anchor": "Hreflang Tag Generator",
+        "url": "https://denwix.com/hreflang-tag-generator/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Hreflang Tag Generator on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Hreflang Tag Generator on Denwix: close-up of the main working area and its options"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Hreflang Tag Generator on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+2026-12-13T11:37:01Z INFO    [main] Run started (dry_run=True) log=run-20261213-113701.log
+2026-12-13T11:37:17Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T11:39:05Z INFO    [scanner] Scan done: 54 pages fetched, 178 tools, 54 site articles
+2026-12-13T11:39:05Z INFO    [scheduler] Articles to create this run: 2
+2026-12-13T11:39:06Z INFO    [main] === Hreflang Tag Generator | angle: frequently misunderstood points, clarified
+2026-12-13T11:41:43Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T11:41:50Z INFO    [screenshots] Saved tool-interface.png (118 KB)
+2026-12-13T11:41:51Z INFO    [screenshots] Saved tool-panel.png (6 KB)
+2026-12-13T11:41:53Z INFO    [screenshots] Saved full-page.png (1340 KB)
+2026-12-13T11:42:13Z INFO    [main] === Meta Tag Analyzer | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-13T11:42:52Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T11:42:56Z INFO    [backlinks] Removed link https://example.com/assets/preview.png` (bare non-Denwix URL)
+2026-12-13T11:43:01Z INFO    [screenshots] Saved tool-interface.png (107 KB)
+2026-12-13T11:43:02Z INFO    [screenshots] Saved tool-panel.png (68 KB)
+2026-12-13T11:43:04Z INFO    [screenshots] Saved full-page.png (1115 KB)
+2026-12-13T11:43:04Z INFO    [main] Run finished: 2/2 articles created

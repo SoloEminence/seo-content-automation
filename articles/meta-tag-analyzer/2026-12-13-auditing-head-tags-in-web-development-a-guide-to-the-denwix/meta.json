@@ -1,0 +1,64 @@
+{
+  "title": "Auditing Head Tags in Web Development: A Guide to the Denwix Meta Tag Analyzer",
+  "subtitle": "How web developers can verify HTML head elements, catch missing social tags, and test live deployments without viewing raw source.",
+  "description": "A developer guide to auditing page titles, canonical tags, Open Graph cards, and robots instructions with the free Denwix Meta Tag Analyzer.",
+  "tags": [
+    "Web Development",
+    "Meta Tags",
+    "HTML Head",
+    "SEO Audit",
+    "Frontend Tools"
+  ],
+  "tool": "Meta Tag Analyzer",
+  "tool_url": "https://denwix.com/meta-tag-analyzer/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "generated_at": "2026-12-13T11:42:13+00:00",
+  "words": 1664,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Meta Tag Analyzer",
+        "url": "https://denwix.com/meta-tag-analyzer/"
+      },
+      {
+        "anchor": "Canonical Tag Generator",
+        "url": "https://denwix.com/canonical-tag-generator/"
+      },
+      {
+        "anchor": "H1 Checker",
+        "url": "https://denwix.com/heading-tag-analyzer/"
+      },
+      {
+        "anchor": "Meta Tag Analyzer",
+        "url": "https://denwix.com/meta-tag-analyzer/"
+      },
+      {
+        "anchor": "Meta Tag Generator",
+        "url": "https://denwix.com/meta-tag-generator/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "",
+        "url": "https://example.com/assets/preview.png`",
+        "reason": "bare non-Denwix URL"
+      }
+    ]
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Meta Tag Analyzer on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Meta Tag Analyzer on Denwix: close-up of the main working area and its options"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Meta Tag Analyzer on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
