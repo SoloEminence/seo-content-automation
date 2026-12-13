@@ -53,5 +53,23 @@
       "file": "full-page.png",
       "alt": "Free Backlink Generator on Denwix: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.001,
+      "closest": "2026-12-13-fixing-broken-backlink-code-a-troubleshooting-guide-for",
+      "longest_run_copied_from_site": 0,
+      "overlap_with_site": 0.0
+    }
+  }
 }
