@@ -106,3 +106,10 @@ def test_cover_title_never_reaches_screenshot(tmp_path):
         # The white screenshot card starts at x=586; the gap before it holds no white title pixels.
         gap = img.crop((550, 100, 584, 330)).convert("L")
         assert max(gap.getdata()) < 200
+
+
+def test_blocks_long_passage_from_own_article(settings, tmp_path):
+    passage = "this exact sentence about converting files was already written word for word in another one of our posts"
+    other = "## Old\n\n" + " ".join(f"older{i}" for i in range(300)) + " " + passage
+    r = run(settings, body("\n\n" + passage + "."), tmp_path, previous={"old": other})
+    assert any("words in a row repeat" in e for e in r.errors)

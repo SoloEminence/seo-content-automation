@@ -296,9 +296,12 @@ def originality_problem(settings: dict, markdown_text: str, tool_url: str) -> st
     pl = settings.get("plagiarism", {})
     words = plain_words(markdown_text)
     for name, text in earlier_articles(ARTICLES_DIR / "__new__").items():
-        share = copied_share(words, plain_words(text))
+        other = plain_words(text)
+        share = copied_share(words, other)
         if share > pl.get("max_overlap_own", 0.08):
             return f"{name} ({share:.0%} repeated phrases)"
+        if longest_shared_run(words, other, pl.get("max_copied_run_words_own", 15)) >= pl.get("max_copied_run_words_own", 15):
+            return f"{name} (a long passage repeated word for word)"
     src = plain_words(source_text_for({"tool_url": tool_url}))
     run = longest_shared_run(words, src, pl.get("max_copied_run_words", 12)) if src else 0
     if run >= pl.get("max_copied_run_words", 12):

@@ -29,7 +29,8 @@ WORD_RE = re.compile(r"[a-z0-9']+")
 
 def plain_words(markdown_text: str) -> list[str]:
     """Words of the prose only: no images, URLs, code, table pipes or markdown symbols."""
-    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", markdown_text)
+    text = re.sub(r"(?m)^\*Figure \d+:.*\*\s*$", " ", markdown_text)  # our own caption template
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
     text = re.sub(r"```.*?```", " ", text, flags=re.S)
     text = re.sub(r"\]\([^)]*\)", "]", text)
     text = re.sub(r"https?://\S+", " ", text)
@@ -146,11 +147,18 @@ def check_article(*, settings: dict, title: str, description: str, tags: list[st
     r.checked.append("originality")
     pl = settings.get("plagiarism", {})
     words = plain_words(body.replace(disclosure, "") if disclosure else body)
-    worst_name, worst = "", 0.0
+    worst_name, worst, run_name, run_own = "", 0.0, "", 0
+    run_floor = pl.get("max_copied_run_words_own", 15)
     for name, text in (previous or {}).items():
-        share = copied_share(words, plain_words(text))
+        other = plain_words(text)
+        share = copied_share(words, other)
         if share > worst:
             worst_name, worst = name, share
+        run = longest_shared_run(words, other, run_floor)
+        if run > run_own:
+            run_name, run_own = name, run
+    if run_own >= run_floor:
+        r.errors.append(f"{run_own} words in a row repeat the earlier article '{run_name}'")
     r.originality = {"max_overlap_with_own_articles": round(worst, 3), "closest": worst_name}
     if worst > pl.get("max_overlap_own", 0.08):
         r.errors.append(f"{worst:.0%} of the text repeats the earlier article '{worst_name}'")

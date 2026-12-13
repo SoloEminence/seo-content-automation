@@ -150,6 +150,7 @@
     "max_overlap_own": 0.08,
     "max_overlap_site": 0.05,
     "max_copied_run_words": 12,
-    "note": "Pre-publish originality gate: share of 8-word phrases repeated from earlier articles / the Denwix page, and longest verbatim run from the page."
+    "note": "Pre-publish originality gate: share of 8-word phrases repeated from earlier articles / the Denwix page, and longest verbatim run from the page.",
+    "max_copied_run_words_own": 15
   }
 }
