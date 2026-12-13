@@ -1,7 +1,7 @@
 """Cross-post published articles to other platforms through their official APIs.
 
 Each platform switches itself on when its GitHub secrets exist; nothing else to configure.
-Full articles go to Telegraph, Blogger, WordPress.com, Ghost, Tumblr, Write.as, Paragraph and Hashnode, each with an
+Full articles go to Telegraph, Blogger, WordPress.com, Ghost, Tumblr, Write.as, Paragraph, Hashnode and an own Netlify blog, each with an
 "Originally published on dev.to" line (and a canonical URL where the platform supports one).
 Mastodon and Bluesky get a short post that links to the article.
 """
@@ -428,6 +428,114 @@ class Hashnode(Platform):
         return PublishResult(True, "published", url=p.get("url"), post_id=post_id)
 
 
+# ---------------------------------------------------------------- Netlify (own static blog)
+NETLIFY_API = "https://api.netlify.com/api/v1"
+
+
+class Netlify(Platform):
+    """Own blog on Netlify: every article is saved under data/netlify/posts and the whole site is redeployed."""
+    name = "netlify"
+    site_name = "denwix-tools-blog"
+
+    @staticmethod
+    def token() -> str:
+        return env("NETLIFY_TOKEN") or env("NETLIFY_AUTH_TOKEN")
+
+    def available(self) -> bool:
+        return bool(self.token())
+
+    def headers(self) -> dict:
+        return {"Authorization": f"Bearer {self.token()}", **UA}
+
+    @staticmethod
+    def store():
+        from .common import DATA_DIR
+        d = DATA_DIR / "netlify"
+        (d / "posts").mkdir(parents=True, exist_ok=True)
+        return d
+
+    def site(self) -> dict:
+        path = self.store() / "site.json"
+        if env("NETLIFY_SITE_ID"):
+            resp = self.s.get(f"{NETLIFY_API}/sites/{env('NETLIFY_SITE_ID')}", timeout=TIMEOUT, headers=self.headers())
+            if resp.ok:
+                d = resp.json()
+                return {"id": d["id"], "url": (d.get("ssl_url") or d.get("url")).rstrip("/") + "/"}
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+        for name in (self.site_name, f"{self.site_name}-{int(time.time()) % 100000}"):
+            resp = self.s.post(f"{NETLIFY_API}/sites", timeout=TIMEOUT, headers=self.headers(), json={"name": name})
+            if resp.ok:
+                d = resp.json()
+                site = {"id": d["id"], "url": (d.get("ssl_url") or d.get("url") or f"https://{name}.netlify.app").rstrip("/") + "/"}
+                path.write_text(json.dumps(site, indent=2), encoding="utf-8")
+                return site
+        raise RuntimeError(f"netlify site create failed: HTTP {resp.status_code} {(resp.text or '')[:150]}")
+
+    def build_zip(self, site: dict) -> bytes:
+        import io
+        import zipfile
+        from .common import load_settings
+        from .site_builder import esc, page
+
+        settings = json.loads(json.dumps(load_settings()))
+        settings["blog"] = {**settings.get("blog", {}), "url": site["url"],
+                            "title": settings.get("blog", {}).get("title") or "Denwix Tools Blog"}
+        posts = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (self.store() / "posts").glob("*.json")),
+                       key=lambda x: x["date"], reverse=True)
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            items = []
+            for p in posts:
+                url = f"{site['url']}{p['slug']}/"
+                cover = f'<img src="{esc(p["cover"])}" alt="{esc(p["title"])}" style="max-width:100%;height:auto">' if p.get("cover") else ""
+                body = (f'<main class="in"><article><h1>{esc(p["title"])}</h1><p><time>{p["date"][:10]}</time></p>'
+                        f'{cover}{p["html"]}</article></main>')
+                z.writestr(f"{p['slug']}/index.html", page(p["title"], p["description"], url, body, settings,
+                                                           image=p.get("cover", ""), og_type="article"))
+                items.append(f'<li><a href="{esc(url)}">{esc(p["title"])}</a><br><small>{esc(p["description"])}</small></li>')
+            blog = settings["blog"]
+            index = f'<main class="in"><h1>{esc(blog["title"])}</h1><ul class="posts">{"".join(items)}</ul></main>'
+            z.writestr("index.html", page(blog["title"], "Guides to the free online tools on Denwix.com.",
+                                          site["url"], index, settings))
+            urls = "".join(f"<url><loc>{site['url']}{p['slug']}/</loc><lastmod>{p['date'][:10]}</lastmod></url>" for p in posts)
+            z.writestr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                      f"<url><loc>{site['url']}</loc></url>{urls}</urlset>")
+            z.writestr("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {site['url']}sitemap.xml\n")
+        return buf.getvalue()
+
+    def deploy(self, site: dict) -> requests.Response:
+        return self.s.post(f"{NETLIFY_API}/sites/{site['id']}/deploys", timeout=180, data=self.build_zip(site),
+                           headers={**self.headers(), "Content-Type": "application/zip"})
+
+    def save(self, slug: str, post: dict, date: str) -> None:
+        rec = {"slug": slug, "title": post["title"], "description": post["description"], "html": post["html"],
+               "cover": post.get("cover_url", ""), "date": date}
+        (self.store() / "posts" / f"{slug}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    def publish(self, post: dict) -> PublishResult:
+        site = self.site()
+        slug = slugify(post["title"])
+        if (self.store() / "posts" / f"{slug}.json").exists():
+            slug = f"{slug}-{int(time.time()) % 100000}"
+        self.save(slug, post, datetime.now(timezone.utc).isoformat())
+        resp = self.deploy(site)
+        if not resp.ok:
+            (self.store() / "posts" / f"{slug}.json").unlink(missing_ok=True)
+            return fail(resp, "netlify")
+        return PublishResult(True, "published", url=f"{site['url']}{slug}/", post_id=slug)
+
+    def update(self, post_id: str, post: dict) -> PublishResult:
+        f = self.store() / "posts" / f"{post_id}.json"
+        date = json.loads(f.read_text(encoding="utf-8"))["date"] if f.exists() else datetime.now(timezone.utc).isoformat()
+        self.save(post_id, post, date)
+        site = self.site()
+        resp = self.deploy(site)
+        if not resp.ok:
+            return fail(resp, "netlify edit")
+        return PublishResult(True, "published", url=f"{site['url']}{post_id}/", post_id=post_id)
+
+
 # ---------------------------------------------------------------- Mastodon (link post)
 POST_STYLE = 4  # bump to re-edit earlier social posts into a new layout
 
@@ -635,8 +743,8 @@ class Bluesky(Platform):
         return fail(resp, "bluesky edit")
 
 
-PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Paragraph, Hashnode, Mastodon, Bluesky]
-SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION", "HASHNODE_PUBLICATION_ID", "MASTODON_TOKEN", "MASTODON_API_KEY", "MASTODON_INSTANCE",
+PLATFORMS = [Telegraph, Blogger, WordPressCom, Ghost, Tumblr, WriteAs, Paragraph, Hashnode, Netlify, Mastodon, Bluesky]
+SECRET_NAMES = sorted({n for p in PLATFORMS for n in p.needs} | {"WRITEAS_COLLECTION", "HASHNODE_PUBLICATION_ID", "NETLIFY_TOKEN", "NETLIFY_AUTH_TOKEN", "NETLIFY_SITE_ID", "MASTODON_TOKEN", "MASTODON_API_KEY", "MASTODON_INSTANCE",
                                                                  "BLUESKY_HANDLE", "BLUESKY_APP_PASSWORD", "BSKY_API_KEY", "BSKY_HANDLE",
                                                                  "TUMBLR_CONSUMER_KEY", "TUMBLR_API_KEY", "OAUTH_CONSUMER_KEY"})
 

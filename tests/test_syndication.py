@@ -264,3 +264,18 @@ def test_hashnode_finds_publication_and_publishes(monkeypatch):
     bad = sy.Hashnode(Session([FakeResponse(200, json_data={"errors": [{"message": "bad tag"}]})])).publish(post())
     assert not bad.success and "bad tag" in bad.reason
     sy.Hashnode._pub_id = ""
+
+
+def test_netlify_creates_site_and_deploys_zip(monkeypatch, tmp_path):
+    import io
+    import zipfile
+    monkeypatch.setenv("NETLIFY_TOKEN", "k")
+    monkeypatch.delenv("NETLIFY_SITE_ID", raising=False)
+    monkeypatch.setattr(sy.Netlify, "store", staticmethod(lambda: (tmp_path / "posts").mkdir(exist_ok=True) or tmp_path))
+    s = Session([FakeResponse(200, json_data={"id": "s1", "ssl_url": "https://denwix-tools-blog.netlify.app"}),
+                 FakeResponse(200, json_data={"id": "d1"})])
+    res = sy.Netlify(s).publish(post())
+    assert res.success and res.url == "https://denwix-tools-blog.netlify.app/how-to-convert-images/"
+    names = zipfile.ZipFile(io.BytesIO(s.calls[1][1]["data"])).namelist()
+    assert "index.html" in names and "how-to-convert-images/index.html" in names and "sitemap.xml" in names
+    assert s.calls[1][1]["headers"]["Content-Type"] == "application/zip"
