@@ -63,42 +63,72 @@ HIGHLIGHT_JS = """
 ([el, label, dim]) => {
   const r = el.getBoundingClientRect();
   if (r.width < 4 || r.height < 4) return false;
-  const inside = r.top < 60;
   const sx = window.scrollX, sy = window.scrollY, pad = 6;
   const box = document.createElement('div');
-  box.className = 'dwx-hl';
+  box.className = 'dwx-hl dwx-box';
   Object.assign(box.style, {position: 'absolute', left: (r.left + sx - pad) + 'px', top: (r.top + sy - pad) + 'px',
     width: (r.width + 2 * pad) + 'px', height: (r.height + 2 * pad) + 'px', border: '4px solid #f59e0b',
     borderRadius: '10px', zIndex: 2147483646, pointerEvents: 'none', boxSizing: 'border-box',
     boxShadow: dim ? '0 0 0 9999px rgba(15, 23, 42, 0.22)' : '0 0 0 3px rgba(245, 158, 11, 0.35)'});
+  document.body.append(box);
   const tag = document.createElement('div');
-  tag.className = 'dwx-hl';
+  tag.className = 'dwx-hl dwx-tag';
   tag.textContent = label;
-  Object.assign(tag.style, {position: 'absolute', left: Math.max(4, r.left + sx - pad + (inside ? 12 : 0)) + 'px',
-    top: (inside ? r.top + sy + 8 : r.top + sy - pad - 36) + 'px', background: '#f59e0b', color: '#111827',
+  Object.assign(tag.style, {position: 'absolute', left: '0px', top: '0px', background: '#f59e0b', color: '#111827',
     font: '600 16px/1.2 system-ui, -apple-system, Segoe UI, sans-serif', padding: '6px 12px', borderRadius: '8px',
     zIndex: 2147483647, pointerEvents: 'none', whiteSpace: 'nowrap', boxShadow: '0 2px 6px rgba(0,0,0,.25)'});
-  document.body.append(box, tag);
+  document.body.append(tag);
+  const tw = tag.offsetWidth, th = tag.offsetHeight;
+  const others = [...document.querySelectorAll('.dwx-tag')].filter(t => t !== tag).map(t => t.getBoundingClientRect());
+  const left = r.left - pad, right = r.right + pad - tw;
+  // Candidate spots (viewport coords): above-left, above-right, below-left, inside-top-left.
+  const spots = [[left, r.top - pad - th - 6], [right, r.top - pad - th - 6], [left, r.bottom + pad + 6],
+                 [left + 12, r.top + 8]];
+  const clash = (x, y) => others.some(o => x < o.right + 6 && x + tw > o.left - 6 && y < o.bottom + 6 && y + th > o.top - 6);
+  let spot = spots.find(([x, y]) => y >= 4 && y + th <= window.innerHeight - 4 && !clash(x, y)) || spots[3];
+  tag.style.left = Math.max(4, Math.min(spot[0], window.innerWidth - tw - 4)) + sx + 'px';
+  tag.style.top = spot[1] + sy + 'px';
   return true;
 }
 """
 
+ACTION_WORDS = ("convert|generate|encode|decode|upload|check|analy|create|calculate|start|run|compress|resize|"
+                "format|minify|beautify|test|scan|extract|merge|split|translate|count|validate|preview|build|"
+                "shorten|hash|crop|optimi|download|copy|choose|select file|browse")
 
 PANEL_JS = """
-() => {
+(words) => {
+  const re = new RegExp(words, 'i');
   const skip = el => el.closest('header, nav, footer, aside, [role=search], [class*=cookie], [id*=cookie], [class*=consent]');
   const main = document.querySelector('main') || document.body;
+  const shown = el => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 &&
+                        getComputedStyle(el).visibility !== 'hidden'; };
+  const text = el => (el.innerText || el.value || '').replace(/\\s+/g, ' ').trim();
+  const isAction = el => { const t = text(el); return t.length >= 2 && t.length <= 30 && shown(el) && !skip(el); };
+  const buttonsIn = node => [...node.querySelectorAll('button, input[type=submit], input[type=button], [role=button]')]
+                             .filter(isAction);
   const sel = 'input[type=file], textarea, select, input[type=text], input[type=url], input[type=number], ' +
               'input:not([type]), canvas, [contenteditable=true]';
   for (const el of main.querySelectorAll(sel)) {
     if (skip(el)) continue;
-    let node = el;
+    let node = el.parentElement, sized = null;
     while (node && node !== main && node !== document.body) {
       const b = node.getBoundingClientRect();
-      const visible = node.offsetParent !== null || getComputedStyle(node).position === 'fixed';
-      if (visible && b.width >= 400 && b.height >= 180) return b.height <= 1600 ? node : null;
+      if (b.height > 1500) break;
+      if (b.width >= 400 && b.height >= 180) {
+        sized = sized || node;
+        const btns = buttonsIn(node);
+        if (btns.length) {
+          const best = btns.find(x => re.test(text(x))) || btns.find(x => {
+            const bg = getComputedStyle(x).backgroundColor;
+            return bg && !/rgba\\(0, 0, 0, 0\\)|transparent|rgb\\(255, 255, 255\\)/.test(bg);
+          }) || btns[0];
+          return {panel: node, button: best};
+        }
+      }
       node = node.parentElement;
     }
+    if (sized) return {panel: sized, button: null};
   }
   return null;
 }
@@ -128,23 +158,18 @@ def hide_overlays(page) -> None:
 
 
 def find_panel(page, selectors: list[str] | None = None):
-    """The container around the tool's real input (file picker, text box, select...).
-    Returns an ElementHandle, or None when the page has no such input."""
+    """(panel, action_button) for the tool's real working area: the smallest block around the first
+    input (file picker, text box, select...) that also holds the button which runs the tool.
+    Labels and plain text are never treated as buttons. (None, None) when the page has no tool input."""
     try:
-        return page.evaluate_handle(PANEL_JS).as_element()
+        handle = page.evaluate_handle(PANEL_JS, ACTION_WORDS)
+        if handle.json_value() is None:
+            return None, None
+        panel = handle.get_property("panel").as_element()
+        button = handle.get_property("button").as_element()
+        return panel, button
     except Exception:  # noqa: BLE001
-        return None
-
-
-def find_action_button(panel):
-    """The panel's first visible button that carries real text (e.g. 'Convert')."""
-    try:
-        for b in panel.query_selector_all("button, input[type=submit], input[type=button], [role=button], label[for]"):
-            if b.is_visible() and button_label(b):
-                return b
-    except Exception:  # noqa: BLE001
-        pass
-    return None
+        return None, None
 
 
 def button_label(button) -> str:
@@ -261,8 +286,7 @@ class ScreenshotCapture:
                     log.info("Saved %s (%d KB)", dest.name, dest.stat().st_size // 1024)
                     return True
 
-                panel = find_panel(page, cfg.get("panel_selectors", []))
-                button = find_action_button(panel) if panel is not None else None
+                panel, button = find_panel(page)
                 vh = cfg.get("height", 900)
 
                 # 1) Interface: the real tool on screen, outlined only when it fits fully in the shot.
@@ -284,16 +308,24 @@ class ScreenshotCapture:
                 save("tool-interface", lambda p: page.screenshot(path=str(p), full_page=False), notes)
                 clear_highlights(page)
 
-                # 2) Close-up of the tool panel with its action button marked.
+                # 2) Close-up of the tool panel (with a margin so the marks stay in frame).
                 if panel is not None:
                     panel.scroll_into_view_if_needed()
+                    page.evaluate("window.scrollBy(0, -60)")
                     page.wait_for_timeout(300)
                     notes = []
                     if button is not None:
                         label = button_label(button)
                         if label and highlight(page, button, f"Click: {label}"):
                             notes.append(f"the {label} button")
-                    save("tool-panel", lambda p, l=panel: l.screenshot(path=str(p)), notes)
+                    box = panel.bounding_box()
+                    if box:
+                        sy = page.evaluate("window.scrollY")
+                        width = page.evaluate("document.documentElement.clientWidth")
+                        x = max(0, box["x"] - 20)
+                        clip = {"x": x, "y": max(0, box["y"] + sy - 56),
+                                "width": min(width - x, box["width"] + 40), "height": box["height"] + 80}
+                        save("tool-panel", lambda p, c=clip: page.screenshot(path=str(p), full_page=True, clip=c), notes)
                     clear_highlights(page)
 
                 # 3) A later content section (guide / how-to), its heading marked.
