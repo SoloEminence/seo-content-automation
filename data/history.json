@@ -239,8 +239,8 @@
           "id": "117779190899794901",
           "reason": null,
           "tries": 1,
-          "at": "2026-12-13T13:24:20.508885+00:00",
-          "style": 3
+          "at": "2026-12-13T13:41:15.339964+00:00",
+          "style": 4
         },
         "bluesky": {
           "status": "published",
@@ -248,8 +248,8 @@
           "id": "at://did:plc:uyzj5dkigpvqgqhnoqeusd4r/app.bsky.feed.post/3n4kk42fnun2c",
           "reason": null,
           "tries": 1,
-          "at": "2026-12-13T13:36:43.412766+00:00",
-          "style": 3
+          "at": "2026-12-13T13:41:16.453742+00:00",
+          "style": 4
         }
       },
       "syndication_old": {
@@ -719,8 +719,8 @@
           "id": "117779191039761474",
           "reason": null,
           "tries": 1,
-          "at": "2026-12-13T13:24:21.399596+00:00",
-          "style": 3
+          "at": "2026-12-13T13:41:17.614777+00:00",
+          "style": 4
         },
         "bluesky": {
           "status": "published",
@@ -728,8 +728,8 @@
           "id": "at://did:plc:uyzj5dkigpvqgqhnoqeusd4r/app.bsky.feed.post/3n4kk43qgig2f",
           "reason": null,
           "tries": 1,
-          "at": "2026-12-13T13:36:44.904899+00:00",
-          "style": 3
+          "at": "2026-12-13T13:41:18.384152+00:00",
+          "style": 4
         }
       },
       "syndication_old": {
@@ -854,8 +854,8 @@
           "id": "117779191113067216",
           "reason": null,
           "tries": 1,
-          "at": "2026-12-13T13:24:22.668941+00:00",
-          "style": 3
+          "at": "2026-12-13T13:41:18.921533+00:00",
+          "style": 4
         },
         "bluesky": {
           "status": "published",
@@ -863,8 +863,8 @@
           "id": "at://did:plc:uyzj5dkigpvqgqhnoqeusd4r/app.bsky.feed.post/3n4kk455zua25",
           "reason": null,
           "tries": 1,
-          "at": "2026-12-13T13:36:46.311310+00:00",
-          "style": 3
+          "at": "2026-12-13T13:41:19.731088+00:00",
+          "style": 4
         }
       }
     },
