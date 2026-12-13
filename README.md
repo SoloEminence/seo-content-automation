@@ -37,6 +37,33 @@ If you publish a saved article by hand: open `medium.md`, paste it into a new Me
 
 Medium's rules ask for AI-assisted writing to be disclosed. Each `medium.md` ends with a short note saying so (`articles.ai_disclosure` in settings).
 
+## Article layout, screenshots and checks
+
+- **Layout:** title, subtitle, a short intro, a *Key takeaways* list, at least one table built from the tool's
+  documented facts, how-to sections, FAQ and conclusion. Every article gets a 1000x420 cover (`screenshots/cover.png`).
+- **Screenshots** are real captures of the live page, never mockups. Each one sits in its own section with a
+  numbered caption (*Figure 1: ...*), never two in a row. Highlights are drawn on the live page before capture:
+  - the tool card is outlined as **Main tool area** (only when it fits fully in the frame);
+  - the button that runs the tool (Convert, Generate, Analyse...) is marked **Click: <its real text>**;
+    Copy, Clear, Download, Swap and sample buttons are never chosen;
+  - tools that work as you type have no run button, so the input box or upload area is marked instead;
+  - the guide shot marks the section heading. Cookie banners and floating buttons are hidden, nothing is clicked.
+  Alt text and captions say exactly what is highlighted. Use the **Screenshot preview** workflow to check any page.
+- **Pre-publish checker** (`src/prepublish_checker.py`) runs before every post and blocks it on any error: title
+  length, word count, section count, H1 in body, unclosed code, leftover markers or placeholders, missing
+  disclosure, image files and hosted image/cover URLs (HTTP 200 image), alt text, back-to-back images, every link is
+  Denwix and live, at least one Denwix link, and no near-identical title already on the dev.to account. The report
+  is saved in `meta.json` (`prepublish_check`).
+
+## Self-repair
+
+- A failed article is replaced by the next topic, so the daily count is still met (spare topics are planned).
+- Each run first retries, for up to 7 days and 3 tries, any article whose publish or check failed.
+- Each run updates older dev.to posts that went out without screenshots.
+- If the main step fails, the workflow waits 2 minutes and retries with the stored site data.
+- Two catch-up runs (14:00 and 19:00 PKT) only make up articles the morning run missed.
+- Retired Gemini models are replaced automatically by the newest available flash model.
+
 ## Setup (one time)
 
 ### 1. GitHub secrets
