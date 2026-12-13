@@ -1,0 +1,67 @@
+{
+  "title": "A Blogger's Guide to Clean Backlink Code Across Formats",
+  "subtitle": "Format citations, guest post links, and forum mentions accurately using HTML, Markdown, and BBCode without syntax errors.",
+  "description": "Learn how bloggers can generate accurate backlink code in HTML, Markdown, and BBCode with proper rel attributes using Denwix's Free Backlink Generator.",
+  "tags": [
+    "blogging",
+    "seo",
+    "backlinks",
+    "markdown",
+    "html"
+  ],
+  "tool": "Free Backlink Generator",
+  "tool_url": "https://denwix.com/backlink-maker/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "generated_at": "2026-12-13T15:46:18+00:00",
+  "words": 1578,
+  "platform": "wordpress",
+  "variant_of": "articles/backlink-maker/2026-12-13-fixing-broken-backlink-code-a-troubleshooting-guide-for",
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Free Backlink Generator",
+        "url": "https://denwix.com/backlink-maker/"
+      },
+      {
+        "anchor": "Free Backlink Generator",
+        "url": "https://denwix.com/backlink-maker/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "text",
+        "url": "url",
+        "reason": "not a Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://`",
+        "reason": "bare non-Denwix URL"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Free Backlink Generator tool interface on Denwix with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Free Backlink Generator working area on Denwix with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Free Backlink Generator guide section on Denwix with the \"Watch the Backlink Maker in Use\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Free Backlink Generator on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
