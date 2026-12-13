@@ -63,6 +63,7 @@ HIGHLIGHT_JS = """
 ([el, label, dim]) => {
   const r = el.getBoundingClientRect();
   if (r.width < 4 || r.height < 4) return false;
+  const inside = r.top < 60;
   const sx = window.scrollX, sy = window.scrollY, pad = 6;
   const box = document.createElement('div');
   box.className = 'dwx-hl';
@@ -73,9 +74,8 @@ HIGHLIGHT_JS = """
   const tag = document.createElement('div');
   tag.className = 'dwx-hl';
   tag.textContent = label;
-  const above = r.top > 44;
-  Object.assign(tag.style, {position: 'absolute', left: Math.max(4, r.left + sx - pad) + 'px',
-    top: (above ? r.top + sy - pad - 36 : r.bottom + sy + pad + 6) + 'px', background: '#f59e0b', color: '#111827',
+  Object.assign(tag.style, {position: 'absolute', left: Math.max(4, r.left + sx - pad + (inside ? 12 : 0)) + 'px',
+    top: (inside ? r.top + sy + 8 : r.top + sy - pad - 36) + 'px', background: '#f59e0b', color: '#111827',
     font: '600 16px/1.2 system-ui, -apple-system, Segoe UI, sans-serif', padding: '6px 12px', borderRadius: '8px',
     zIndex: 2147483647, pointerEvents: 'none', whiteSpace: 'nowrap', boxShadow: '0 2px 6px rgba(0,0,0,.25)'});
   document.body.append(box, tag);
@@ -84,27 +84,62 @@ HIGHLIGHT_JS = """
 """
 
 
-def find_panel(page, selectors: list[str]):
-    """First visible element that looks like the tool's working area."""
-    for selector in selectors:
-        try:
-            loc = page.locator(selector).first
-            if loc.count() == 0 or not loc.is_visible():
-                continue
-            box = loc.bounding_box()
-        except Exception:  # noqa: BLE001 - selector not valid on this page
-            continue
-        if box and box["width"] >= 400 and 200 <= box["height"] <= 2000:
-            return loc
-    return None
+PANEL_JS = """
+() => {
+  const skip = el => el.closest('header, nav, footer, aside, [role=search], [class*=cookie], [id*=cookie], [class*=consent]');
+  const main = document.querySelector('main') || document.body;
+  const sel = 'input[type=file], textarea, select, input[type=text], input[type=url], input[type=number], ' +
+              'input:not([type]), canvas, [contenteditable=true]';
+  for (const el of main.querySelectorAll(sel)) {
+    if (skip(el)) continue;
+    let node = el;
+    while (node && node !== main && node !== document.body) {
+      const b = node.getBoundingClientRect();
+      const visible = node.offsetParent !== null || getComputedStyle(node).position === 'fixed';
+      if (visible && b.width >= 400 && b.height >= 180) return b.height <= 1600 ? node : null;
+      node = node.parentElement;
+    }
+  }
+  return null;
+}
+"""
+
+HIDE_OVERLAYS_JS = """
+() => {
+  for (const el of document.querySelectorAll('body *')) {
+    const cs = getComputedStyle(el);
+    if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+    const r = el.getBoundingClientRect();
+    const tag = ((el.id || '') + ' ' + (el.getAttribute('class') || '') + ' ' + (el.innerText || '').slice(0, 300));
+    const banner = /cookie|consent|gdpr/i.test(tag);
+    const floatingButton = r.width < 120 && r.height < 120 && r.top > window.innerHeight - 200;
+    if (banner || floatingButton) el.style.setProperty('display', 'none', 'important');
+  }
+}
+"""
+
+
+def hide_overlays(page) -> None:
+    """Hide cookie banners and floating buttons so they never cover the tool (nothing is clicked)."""
+    try:
+        page.evaluate(HIDE_OVERLAYS_JS)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def find_panel(page, selectors: list[str] | None = None):
+    """The container around the tool's real input (file picker, text box, select...).
+    Returns an ElementHandle, or None when the page has no such input."""
+    try:
+        return page.evaluate_handle(PANEL_JS).as_element()
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def find_action_button(panel):
-    """The panel's main visible button that carries real text (e.g. 'Convert')."""
+    """The panel's first visible button that carries real text (e.g. 'Convert')."""
     try:
-        buttons = panel.locator("button, input[type=submit], input[type=button], a[role=button]")
-        for i in range(min(buttons.count(), 12)):
-            b = buttons.nth(i)
+        for b in panel.query_selector_all("button, input[type=submit], input[type=button], [role=button], label[for]"):
             if b.is_visible() and button_label(b):
                 return b
     except Exception:  # noqa: BLE001
@@ -208,6 +243,7 @@ class ScreenshotCapture:
                 "{ window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } window.scrollTo(0, 0); }"
             )
             page.wait_for_timeout(1200)
+            hide_overlays(page)
 
             with tempfile.TemporaryDirectory() as tmp:
                 raw = Path(tmp)
@@ -229,9 +265,15 @@ class ScreenshotCapture:
                 button = find_action_button(panel) if panel is not None else None
                 vh = cfg.get("height", 900)
 
-                # 1) Interface: the main tool area outlined (only if it is really on screen) + its action button.
+                # 1) Interface: the real tool on screen, outlined only when it fits fully in the shot.
                 page.evaluate("window.scrollTo(0, 0)")
-                page.wait_for_timeout(300)
+                if panel is not None:
+                    box = panel.bounding_box()
+                    if box and box["y"] + box["height"] > vh:
+                        top = max(0, box["y"] - max(80, (vh - box["height"]) // 2))
+                        page.evaluate(f"window.scrollTo(0, {int(top)})")
+                page.wait_for_timeout(400)
+                hide_overlays(page)
                 notes = []
                 if panel is not None and in_view(panel, vh) and highlight(page, panel, "Main tool area", dim=True):
                     notes.append("main tool area")
@@ -273,10 +315,10 @@ class ScreenshotCapture:
                         continue
                     if not text or not in_view(head, vh):
                         continue
-                    short = text if len(text) <= 48 else text[:45].rsplit(" ", 1)[0] + "..."
-                    marked = highlight(page, head, short)
+                    short = text if len(text) <= 60 else text[:57].rsplit(" ", 1)[0] + "..."
+                    marked = highlight(page, head, "Guide section")
                     ok = save("page-guide", lambda p: page.screenshot(path=str(p), full_page=False),
-                              [f'the "{short}" section'] if marked else [])
+                              [f'the "{short}" heading'] if marked else [])
                     clear_highlights(page)
                     if ok:
                         break
