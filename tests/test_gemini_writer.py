@@ -1,0 +1,116 @@
+import json
+import random
+
+import pytest
+
+from src.gemini_writer import (GeminiError, GeminiWriter, build_prompt, normalize_article, parse_article_json,
+                               validate_article)
+
+TOOL = {"name": "Image Converter", "url": "https://denwix.com/image-converter/", "title": "Image Converter",
+        "meta_description": "Convert images", "features": ["Converts PNG and JPG"], "headings": [], "summary": "text"}
+
+
+def make_body(words=1300):
+    sections = ["Getting started", "Choosing a format", "Step by step", "Practical examples",
+                "Frequently Asked Questions", "Conclusion"]
+    per = words // len(sections)
+    parts = ["Intro paragraph about converting images."]
+    for s in sections:
+        parts.append(f"## {s}\n\n" + " ".join(["word"] * per))
+    return "\n\n".join(parts)
+
+
+def good_json(title="Converting Images Without Losing Quality"):
+    return json.dumps({"title": title, "subtitle": "A practical guide", "meta_description": "desc",
+                       "tags": ["Images", "WebP"], "focus_keyword": "image converter", "markdown": make_body()})
+
+
+class FakeModels:
+    def __init__(self, outcomes):
+        self.outcomes = list(outcomes)
+        self.calls = []
+
+    def generate_content(self, model, contents, config):
+        self.calls.append(model)
+        out = self.outcomes.pop(0)
+        if isinstance(out, Exception):
+            raise out
+        return type("R", (), {"text": out})()
+
+
+class FakeClient:
+    def __init__(self, outcomes):
+        self.models = FakeModels(outcomes)
+
+
+class ApiErr(Exception):
+    def __init__(self, code):
+        super().__init__(f"error {code}")
+        self.code = code
+
+
+def writer(settings, outcomes):
+    return GeminiWriter(settings, client=FakeClient(outcomes), sleep=lambda s: None, rng=random.Random(1))
+
+
+def test_generate_success(settings):
+    w = writer(settings, [good_json()])
+    art = w.generate(TOOL, "beginner tutorial", [], [])
+    assert art["title"].startswith("Converting")
+    assert not art["markdown"].startswith("# ")
+
+
+def test_retry_on_rate_limit_then_success(settings):
+    w = writer(settings, [ApiErr(429), ApiErr(503), good_json()])
+    w.generate(TOOL, "angle", [], [])
+    assert len(w.client.models.calls) == 3
+
+
+def test_auth_error_not_retried(settings):
+    w = writer(settings, [ApiErr(403)])
+    with pytest.raises(GeminiError, match="API key"):
+        w.generate(TOOL, "angle", [], [])
+
+
+def test_falls_back_to_next_model_on_404(settings):
+    w = writer(settings, [ApiErr(404), good_json()])
+    w.generate(TOOL, "angle", [], [])
+    assert w.client.models.calls == [settings["gemini"]["model"], settings["gemini"]["fallback_models"][0]]
+
+
+def test_short_draft_is_regenerated(settings):
+    short = json.dumps({"title": "T", "subtitle": "S", "markdown": "## a\n\ntoo short"})
+    w = writer(settings, [short, good_json()])
+    art = w.generate(TOOL, "angle", [], [])
+    assert art["title"].startswith("Converting")
+
+
+def test_missing_key_raises(settings, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    with pytest.raises(GeminiError, match="GEMINI_API_KEY"):
+        GeminiWriter(settings)
+
+
+def test_parse_json_with_fences():
+    data = parse_article_json("```json\n{\"title\": \"x\"}\n```")
+    assert data["title"] == "x"
+
+
+def test_normalize_strips_h1_and_limits_tags():
+    art = normalize_article({"title": "A", "markdown": "# A\n\nBody", "tags": "a,b,c,d,e,f"})
+    assert art["markdown"] == "Body"
+    assert len(art["tags"]) == 5
+
+
+def test_validate_flags_missing_sections(settings):
+    hard, soft = validate_article({"title": "x", "subtitle": "y", "markdown": "just text " * 1300}, settings)
+    assert any("sections" in h for h in hard)
+
+
+def test_prompt_contains_facts_and_rules(settings):
+    prompt = build_prompt(TOOL, "checklist", "question", [{"name": "PNG to JPG", "url": "https://denwix.com/png-to-jpg-converter/"}],
+                          settings, ["Old title"])
+    assert "Converts PNG and JPG" in prompt
+    assert "https://denwix.com/png-to-jpg-converter/" in prompt
+    assert "Old title" in prompt
+    assert "[[SCREENSHOT_INTERFACE]]" in prompt

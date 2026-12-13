@@ -1,0 +1,239 @@
+"""Article generation with the Google Gemini API (google-genai SDK)."""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import random
+import re
+import time
+from typing import Any, Callable
+
+from .common import word_count
+
+log = logging.getLogger("gemini")
+
+RETRYABLE_CODES = {408, 429, 500, 502, 503, 504}
+BANNED_PHRASES = [
+    "in today's digital", "in today's fast-paced", "game-changer", "game changer", "revolutionary",
+    "unleash", "unlock the power", "delve", "seamless", "look no further", "ultimate guide",
+    "as an ai", "cutting-edge", "supercharge",
+]
+
+SYSTEM_INSTRUCTION = """You are an experienced technical writer who writes clear, honest, practical guides.
+Rules you never break:
+- Describe ONLY functionality that is stated in the TOOL FACTS. If a capability is not in the facts, do not claim it.
+- No invented statistics, percentages, user counts, studies, quotes, testimonials or dates.
+- No comparisons with named competing products.
+- No exaggerated marketing language and no keyword stuffing.
+- Write for real readers: concrete steps, realistic examples, plain language.
+- Only use links from the ALLOWED LINKS list, as inline markdown links with natural anchor text. Never write any other URL.
+Return valid JSON only."""
+
+
+class GeminiError(RuntimeError):
+    pass
+
+
+def build_prompt(tool: dict, angle: str, intro_style: str, related: list[dict], settings: dict,
+                 avoid_titles: list[str], feedback: str = "") -> str:
+    a = settings["articles"]
+    facts = {
+        "tool_name": tool.get("name"),
+        "tool_url": tool.get("url"),
+        "page_title": tool.get("title"),
+        "meta_description": tool.get("meta_description"),
+        "features_listed_on_page": tool.get("features", [])[:15],
+        "section_headings_on_page": tool.get("headings", [])[:25],
+        "page_text_excerpt": (tool.get("summary") or "")[:3000],
+    }
+    links = [{"name": tool.get("name"), "url": tool.get("url"), "role": "primary tool"}] + [
+        {"name": r.get("name"), "url": r.get("url"), "role": "related tool"} for r in related
+    ]
+    avoid = "\n".join(f"- {t}" for t in avoid_titles[-40:]) or "- (none yet)"
+    return f"""Write one original article in {a.get('language', 'English')} about the Denwix tool below.
+
+ANGLE: {angle}
+INTRODUCTION STYLE: {intro_style}
+LENGTH: {a['min_words']}-{a['max_words']} words in the markdown body (adjust to how much the topic really needs, stay in range).
+
+TOOL FACTS (the only source of truth about the tool):
+{json.dumps(facts, ensure_ascii=False, indent=2)}
+
+ALLOWED LINKS (use the primary tool link 1-2 times; related tools only where genuinely useful; at most {a.get('max_links_per_article', 5)} links in total):
+{json.dumps(links, ensure_ascii=False, indent=2)}
+
+TITLES ALREADY USED (yours must cover a clearly different topic and angle, not a reworded copy):
+{avoid}
+
+STRUCTURE of "markdown":
+- No H1 (the title is separate). Start with the introduction paragraphs.
+- 5-8 sections with "## " headings (use "### " for sub-steps if useful).
+- Practical, realistic examples (sample inputs/outputs only if consistent with the facts).
+- Put the line [[SCREENSHOT_INTERFACE]] on its own line right after the paragraph that first describes the tool's interface or first step.
+- Optionally put [[SCREENSHOT_DETAIL]] on its own line after the paragraph that discusses the main working area/options.
+- A "## Frequently Asked Questions" section with 3-5 questions as "### " headings, answered only from the facts.
+- End with a conclusion section ("## Conclusion" or a natural equivalent such as "## Final Thoughts").
+- Avoid these phrases: {', '.join(BANNED_PHRASES)}.
+{('FIX THESE PROBLEMS FROM YOUR LAST DRAFT: ' + feedback) if feedback else ''}
+
+Return JSON with exactly these keys:
+{{"title": "SEO-friendly title, max 90 characters",
+  "subtitle": "one-sentence subtitle, max 140 characters",
+  "meta_description": "max 155 characters",
+  "tags": ["3 to 5 short topic tags, each max 25 characters"],
+  "focus_keyword": "main search phrase",
+  "markdown": "the full article body in markdown"}}"""
+
+
+def parse_article_json(text: str) -> dict[str, Any]:
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        start, end = text.find("{"), text.rfind("}")
+        if start < 0 or end <= start:
+            raise GeminiError("Gemini response was not JSON")
+        data = json.loads(text[start:end + 1])
+    if isinstance(data, list) and data:
+        data = data[0]
+    if not isinstance(data, dict):
+        raise GeminiError("Gemini JSON is not an object")
+    return data
+
+
+def normalize_article(data: dict) -> dict:
+    body = str(data.get("markdown") or data.get("body") or "").strip()
+    body = re.sub(r"^#\s+[^\n]*\n+", "", body)  # drop an H1 if the model added one
+    tags = data.get("tags") or []
+    if isinstance(tags, str):
+        tags = [t.strip() for t in tags.split(",")]
+    tags = [re.sub(r"\s+", " ", str(t)).strip()[:25] for t in tags if str(t).strip()][:5]
+    return {
+        "title": re.sub(r"\s+", " ", str(data.get("title", ""))).strip().strip('"'),
+        "subtitle": re.sub(r"\s+", " ", str(data.get("subtitle", ""))).strip(),
+        "meta_description": str(data.get("meta_description", "")).strip()[:160],
+        "tags": tags,
+        "focus_keyword": str(data.get("focus_keyword", "")).strip(),
+        "markdown": body,
+    }
+
+
+def validate_article(article: dict, settings: dict) -> tuple[list[str], list[str]]:
+    """Return (hard_problems, soft_problems). Hard problems block the article."""
+    a = settings["articles"]
+    hard: list[str] = []
+    soft: list[str] = []
+    body = article.get("markdown", "")
+    if not article.get("title"):
+        hard.append("missing title")
+    elif len(article["title"]) > 110:
+        soft.append("title longer than 110 characters")
+    if not article.get("subtitle"):
+        soft.append("missing subtitle")
+    words = word_count(body)
+    if words < a["min_words"] * 0.75:
+        hard.append(f"too short: {words} words (minimum {a['min_words']})")
+    elif words < a["min_words"] * 0.9:
+        soft.append(f"a bit short: {words} words (target {a['min_words']}-{a['max_words']})")
+    elif words > a["max_words"] * 1.2:
+        soft.append(f"too long: {words} words (maximum {a['max_words']})")
+    h2 = re.findall(r"^##\s+(.+)$", body, re.M)
+    if len(h2) < 4:
+        hard.append(f"only {len(h2)} '##' sections (need at least 4)")
+    if not any(re.search(r"faq|frequently asked|questions", h, re.I) for h in h2):
+        soft.append("no FAQ section")
+    if not any(re.search(r"conclusion|final|wrapping up|summary|bottom line|takeaway", h, re.I) for h in h2):
+        soft.append("no conclusion section")
+    low = body.lower()
+    used = [p for p in BANNED_PHRASES if p in low]
+    if used:
+        soft.append("avoid phrases: " + ", ".join(used))
+    return hard, soft
+
+
+class GeminiWriter:
+    def __init__(self, settings: dict, api_key: str | None = None, client: Any = None,
+                 sleep: Callable[[float], None] = time.sleep, rng: random.Random | None = None):
+        self.settings = settings
+        self.cfg = settings["gemini"]
+        self.sleep = sleep
+        self.rng = rng or random.Random()
+        if client is not None:
+            self.client = client
+        else:
+            key = api_key or os.environ.get("GEMINI_API_KEY")
+            if not key:
+                raise GeminiError("GEMINI_API_KEY is not set (add it as a GitHub Actions secret)")
+            from google import genai  # imported lazily so tests run without the SDK
+
+            self.client = genai.Client(api_key=key)
+
+    def _config(self):
+        try:
+            from google.genai import types
+
+            return types.GenerateContentConfig(
+                system_instruction=SYSTEM_INSTRUCTION,
+                temperature=self.cfg.get("temperature", 0.85),
+                response_mime_type="application/json",
+            )
+        except ImportError:  # test doubles
+            return {"system_instruction": SYSTEM_INSTRUCTION, "response_mime_type": "application/json"}
+
+    def _call(self, prompt: str) -> str:
+        models = [self.cfg["model"]] + list(self.cfg.get("fallback_models", []))
+        max_retries = int(self.cfg.get("max_retries", 5))
+        base = float(self.cfg.get("initial_backoff_seconds", 10))
+        cap = float(self.cfg.get("max_backoff_seconds", 120))
+        last_error: Exception | None = None
+        for model in models:
+            for attempt in range(1, max_retries + 1):
+                try:
+                    resp = self.client.models.generate_content(model=model, contents=prompt, config=self._config())
+                    text = getattr(resp, "text", None)
+                    if not text:
+                        raise GeminiError("empty response (possibly blocked by safety filters)")
+                    log.info("Gemini %s answered (attempt %d)", model, attempt)
+                    return text
+                except Exception as exc:  # noqa: BLE001 - classify below
+                    last_error = exc
+                    code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+                    name = exc.__class__.__name__
+                    transient = (code in RETRYABLE_CODES or isinstance(exc, (ConnectionError, TimeoutError))
+                                 or "Timeout" in name or "Connect" in name or isinstance(exc, GeminiError))
+                    if code == 404 or (code == 400 and "model" in str(exc).lower()):
+                        log.warning("Model %s unavailable (%s); trying next model", model, code)
+                        break
+                    if code in (401, 403):
+                        raise GeminiError(f"Gemini rejected the API key ({code}). Check the GEMINI_API_KEY secret.") from exc
+                    if not transient or attempt == max_retries:
+                        log.error("Gemini %s failed: %s %s", model, name, code)
+                        break
+                    pause = min(cap, base * 2 ** (attempt - 1)) + self.rng.uniform(0, 3)
+                    log.warning("Gemini %s transient error %s (%s); retry %d/%d in %.0fs",
+                                model, code, name, attempt, max_retries, pause)
+                    self.sleep(pause)
+        raise GeminiError(f"Gemini request failed after retries: {last_error.__class__.__name__ if last_error else 'unknown'}")
+
+    def generate(self, tool: dict, angle: str, related: list[dict], avoid_titles: list[str]) -> dict:
+        styles = self.settings["articles"].get("intro_styles") or ["open naturally"]
+        intro = self.rng.choice(styles)
+        feedback = ""
+        best: dict | None = None
+        attempts = int(self.cfg.get("max_quality_attempts", 2))
+        for attempt in range(1, attempts + 1):
+            raw = self._call(build_prompt(tool, angle, intro, related, self.settings, avoid_titles, feedback))
+            article = normalize_article(parse_article_json(raw))
+            hard, soft = validate_article(article, self.settings)
+            article["quality_warnings"] = soft
+            if not hard and not [s for s in soft if "short" in s or "long" in s or "section" in s]:
+                return article
+            if not hard:
+                best = article
+            feedback = "; ".join(hard + soft)
+            log.warning("Draft %d needs work: %s", attempt, feedback)
+        if best is not None:
+            return best
+        raise GeminiError(f"Article failed quality checks: {feedback}")
