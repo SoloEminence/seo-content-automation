@@ -221,7 +221,7 @@ def in_view(loc, viewport_height: int) -> bool:
         box = loc.bounding_box()
     except Exception:  # noqa: BLE001
         return False
-    return bool(box) and box["y"] >= 0 and box["y"] + box["height"] <= viewport_height and box["width"] > 0
+    return bool(box) and box["y"] >= 50 and box["y"] + box["height"] + 14 <= viewport_height and box["width"] > 0
 
 
 def highlight(page, loc, label: str, dim: bool = False) -> bool:
@@ -327,7 +327,7 @@ class ScreenshotCapture:
                 page.evaluate("window.scrollTo(0, 0)")
                 if panel is not None:
                     box = panel.bounding_box()
-                    if box and box["y"] + box["height"] > vh:
+                    if box and box["y"] + box["height"] + 14 > vh:
                         top = max(0, box["y"] - max(80, (vh - box["height"]) // 2))
                         page.evaluate(f"window.scrollTo(0, {int(top)})")
                 page.wait_for_timeout(400)
