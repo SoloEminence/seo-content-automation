@@ -82,8 +82,10 @@ HIGHLIGHT_JS = """
   const others = [...document.querySelectorAll('.dwx-tag')].filter(t => t !== tag).map(t => t.getBoundingClientRect());
   const left = r.left - pad, right = r.right + pad - tw;
   // Candidate spots (viewport coords): above-left, above-right, below-left, inside-top-left.
-  const spots = [[left, r.top - pad - th - 6], [right, r.top - pad - th - 6], [left, r.bottom + pad + 6],
-                 [left + 12, r.top + 8]];
+  const above = r.top - pad - th - 6;
+  // The tool box label goes top-left; a target's label goes top-right so it never hides the field's own label.
+  const spots = dim ? [[left, above], [right, above], [left, r.bottom + pad + 6], [left + 12, r.top + 8]]
+                    : [[right, above], [left, above], [right, r.bottom + pad + 6], [left + 12, r.top + 8]];
   const clash = (x, y) => others.some(o => x < o.right + 6 && x + tw > o.left - 6 && y < o.bottom + 6 && y + th > o.top - 6);
   let spot = spots.find(([x, y]) => y >= 4 && y + th <= window.innerHeight - 4 && !clash(x, y)) || spots[3];
   tag.style.left = Math.max(4, Math.min(spot[0], window.innerWidth - tw - 4)) + sx + 'px';
