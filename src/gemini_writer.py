@@ -207,7 +207,9 @@ class GeminiWriter:
                         log.warning("Model %s unavailable (%s); trying next model", model, code)
                         break
                     if code in (401, 403):
-                        raise GeminiError(f"Gemini rejected the API key ({code}). Check the GEMINI_API_KEY secret.") from exc
+                        detail = re.sub(r"\s+", " ", str(exc))[:400]
+                        raise GeminiError(f"Gemini rejected the API key ({code}). Check the GEMINI_API_KEY secret. "
+                                          f"Google said: {detail}") from exc
                     if not transient or attempt == max_retries:
                         log.error("Gemini %s failed: %s %s", model, name, code)
                         break
