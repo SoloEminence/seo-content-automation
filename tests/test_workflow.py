@@ -47,3 +47,13 @@ def test_runs_tests_and_persists_results():
     assert "playwright install" in runs
     assert "git push" in runs
     assert any("upload-artifact" in s.get("uses", "") for s in steps)
+
+
+def test_self_repair_steps():
+    wf = load()
+    crons = [c["cron"] for c in wf["on"]["schedule"]]
+    assert len(crons) >= 2  # catch-up runs
+    steps = wf["jobs"]["publish"]["steps"]
+    run = next(s for s in steps if s.get("id") == "run")
+    assert run.get("continue-on-error") is True
+    assert any("Self-repair" in s.get("name", "") and "failure" in s.get("if", "") for s in steps)

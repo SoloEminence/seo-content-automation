@@ -16,7 +16,7 @@ STOPWORDS = set(
     "a an the and or of to for in on with by from how what why when your you is are be use using guide "
     "tool tools free online denwix best way ways step steps into vs can it its this that".split()
 )
-LIVE_STATUSES = {"generated", "published", "medium_draft", "draft_created", "publish_unavailable", "publish_failed"}
+LIVE_STATUSES = {"generated", "published", "medium_draft", "draft_created", "check_failed", "publish_unavailable", "publish_failed"}
 
 
 def tokens(text: str) -> set[str]:

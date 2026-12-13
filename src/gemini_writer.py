@@ -72,12 +72,17 @@ ALLOWED LINKS (use the primary tool link 1-2 times; related tools only where gen
 TITLES ALREADY USED (yours must cover a clearly different topic and angle, not a reworded copy):
 {avoid}
 
-STRUCTURE of "markdown":
-- No H1 (the title is separate). Start with the introduction paragraphs.
-- 5-8 sections with "## " headings (use "### " for sub-steps if useful).
+STRUCTURE of "markdown" (it must read like a polished, professional publication):
+- No H1 (the title is separate). Start with a 2-3 paragraph introduction.
+- Right after the introduction add a "**Key takeaways**" line followed by 3-4 short bullet points.
+- 5-8 sections with "## " headings (use "### " for sub-steps if useful). Short paragraphs of 2-4 sentences.
+- Include at least one markdown table built only from the facts (for example: option → what it does, problem → fix, step → result, format → best use). Keep tables 2-4 columns and 3-7 rows.
+- Use numbered lists for steps, bold only for UI labels and key terms, `code` for file names or code.
 - Practical, realistic examples (sample inputs/outputs only if consistent with the facts).
-- Put the line [[SCREENSHOT_INTERFACE]] on its own line right after the paragraph that first describes the tool's interface or first step.
-- Optionally put [[SCREENSHOT_DETAIL]] on its own line after the paragraph that discusses the main working area/options.
+- Screenshot markers, each on its own line and each in a DIFFERENT section, never two in the same section:
+  [[SCREENSHOT_INTERFACE]] after the paragraph that first describes the tool/page;
+  [[SCREENSHOT_DETAIL]] after the paragraph about the main working area or options;
+  [[SCREENSHOT_GUIDE]] in a later section about tips or explanation.
 - A "## Frequently Asked Questions" section with 3-5 questions as "### " headings, answered only from the facts.
 - End with a conclusion section ("## Conclusion" or a natural equivalent such as "## Final Thoughts").
 - Avoid these phrases: {', '.join(BANNED_PHRASES)}.
@@ -148,6 +153,8 @@ def validate_article(article: dict, settings: dict) -> tuple[list[str], list[str
     h2 = re.findall(r"^##\s+(.+)$", body, re.M)
     if len(h2) < 4:
         hard.append(f"only {len(h2)} '##' sections (need at least 4)")
+    if not re.search(r"^\|.*\|\s*\n\|\s*:?-{3,}", body, re.M):
+        soft.append("no markdown table section")
     if not any(re.search(r"faq|frequently asked|questions", h, re.I) for h in h2):
         soft.append("no FAQ section")
     if not any(re.search(r"conclusion|final|wrapping up|summary|bottom line|takeaway", h, re.I) for h in h2):

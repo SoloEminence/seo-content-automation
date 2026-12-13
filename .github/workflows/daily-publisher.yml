@@ -4,6 +4,10 @@ on:
   schedule:
     # 05:00 UTC = 10:00 Asia/Karachi. Keep in sync with config/settings.json -> schedule.cron_utc
     - cron: "0 5 * * *"
+    # Self-repair catch-up runs (14:00 and 19:00 PKT): they only make up articles the morning run missed
+    # and retry any failed publish. When the day's target is already met they finish in about a minute.
+    - cron: "0 9 * * *"
+    - cron: "0 14 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -62,7 +66,8 @@ jobs:
 
       - name: Generate and publish
         id: run
-        timeout-minutes: 70
+        continue-on-error: true
+        timeout-minutes: 60
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MEDIUM_INTEGRATION_TOKEN: ${{ secrets.MEDIUM_INTEGRATION_TOKEN }}
@@ -75,6 +80,21 @@ jobs:
           args=""
           if [ "$REFRESH" = "true" ]; then args="$args --refresh-devto-images"; fi
           if [ "$SCAN_ONLY" = "true" ]; then args="$args --scan-only"; fi
+          if [ -n "$COUNT" ]; then args="$args --count $COUNT"; fi
+          python -m src.main $args
+
+      - name: Self-repair retry
+        if: steps.run.outcome == 'failure'
+        timeout-minutes: 40
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          echo "First attempt failed; waiting 2 minutes, then retrying with the stored site data"
+          sleep 120
+          args="--skip-scan"
           if [ -n "$COUNT" ]; then args="$args --count $COUNT"; fi
           python -m src.main $args
 

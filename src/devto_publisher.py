@@ -94,7 +94,7 @@ class DevtoPublisher:
         return self._checked
 
     def publish(self, title: str, body: str, tags: list[str], description: str = "",
-                canonical_url: str | None = None, image_dir_url: str = "") -> PublishResult:
+                canonical_url: str | None = None, image_dir_url: str = "", main_image: str = "") -> PublishResult:
         ok, reason = self.available()
         if not ok:
             return PublishResult(False, "unavailable", reason)
@@ -106,6 +106,8 @@ class DevtoPublisher:
         }
         if description:
             article["description"] = description[:300]
+        if main_image:
+            article["main_image"] = main_image
         canonical = canonical_url or self.cfg.get("canonical_url") or ""
         if canonical:
             article["canonical_url"] = canonical
@@ -121,6 +123,15 @@ class DevtoPublisher:
             return PublishResult(False, "failed", "dev.to returned 201 without an article URL")
         snippet = re.sub(r"\s+", " ", resp.text)[:300]
         return PublishResult(False, "failed", f"dev.to create-article returned HTTP {resp.status_code}: {snippet}")
+
+    def my_titles(self) -> list[str]:
+        """Titles of everything already on this dev.to account (published or not)."""
+        if not self.key:
+            return []
+        resp = self._request("GET", f"{API}/articles/me/all", params={"per_page": 1000})
+        if resp is None or resp.status_code != 200:
+            return []
+        return [a.get("title", "") for a in (resp.json() or []) if isinstance(a, dict)]
 
     def update_body(self, article_id: str, body: str, image_dir_url: str) -> PublishResult:
         """Replace the markdown of an existing article (used to add screenshots to older posts)."""

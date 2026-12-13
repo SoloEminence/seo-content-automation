@@ -76,4 +76,4 @@ def test_plan_respects_already_done(settings):
     from src.common import local_now
 
     assert done_today(settings, history, local_now(settings).date()) == 3
-    assert plan(settings, {"tools": tools("a-tool")}, history, DuplicateDetector(settings, history)) == []
+    assert plan(settings, {"tools": tools("a-tool")}, history, DuplicateDetector(settings, history)) == (0, [])

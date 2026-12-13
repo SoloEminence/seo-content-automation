@@ -6,10 +6,11 @@ and photographs what any visitor sees.
 from __future__ import annotations
 
 import logging
+import re
 import tempfile
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageStat
 
 log = logging.getLogger("screenshots")
 
@@ -17,11 +18,15 @@ ALT_TEMPLATES = {
     "tool-interface": "{name} on Denwix: the tool interface as it appears when the page opens",
     "tool-panel": "{name} on Denwix: close-up of the main working area and its options",
     "full-page": "{name} on Denwix: full page view including the tool and its guide",
+    "page-guide": "{name} on Denwix: the guide and explanation section of the page",
 }
 
 
-def alt_text(tool_name: str, kind: str) -> str:
+def alt_text(tool_name: str, kind: str, highlights: list[str] | None = None) -> str:
     text = ALT_TEMPLATES.get(kind, "{name} on Denwix").format(name=tool_name.strip())
+    if highlights:
+        part = {"tool-interface": "tool interface", "tool-panel": "working area", "page-guide": "guide section"}.get(kind, "page")
+        text = f"{tool_name.strip()} {part} on Denwix with " + " and ".join(highlights) + " highlighted"
     if len(text) > 125:
         text = text[:122].rsplit(" ", 1)[0] + "..."
     return text
@@ -43,6 +48,101 @@ def optimize_image(src: Path, dest: Path, fmt: str = "png", quality: int = 85, m
             img = img.convert("RGB")
             img.save(dest, "PNG", optimize=True)
     return dest
+
+
+def looks_blank(path: Path) -> bool:
+    """True for near-empty captures (a white box, a spinner, a tiny strip)."""
+    with Image.open(path) as img:
+        if img.width < 300 or img.height < 150:
+            return True
+        stat = ImageStat.Stat(img.convert("L"))
+        return stat.stddev[0] < 12
+
+
+HIGHLIGHT_JS = """
+([el, label, dim]) => {
+  const r = el.getBoundingClientRect();
+  if (r.width < 4 || r.height < 4) return false;
+  const sx = window.scrollX, sy = window.scrollY, pad = 6;
+  const box = document.createElement('div');
+  box.className = 'dwx-hl';
+  Object.assign(box.style, {position: 'absolute', left: (r.left + sx - pad) + 'px', top: (r.top + sy - pad) + 'px',
+    width: (r.width + 2 * pad) + 'px', height: (r.height + 2 * pad) + 'px', border: '4px solid #f59e0b',
+    borderRadius: '10px', zIndex: 2147483646, pointerEvents: 'none', boxSizing: 'border-box',
+    boxShadow: dim ? '0 0 0 9999px rgba(15, 23, 42, 0.22)' : '0 0 0 3px rgba(245, 158, 11, 0.35)'});
+  const tag = document.createElement('div');
+  tag.className = 'dwx-hl';
+  tag.textContent = label;
+  const above = r.top > 44;
+  Object.assign(tag.style, {position: 'absolute', left: Math.max(4, r.left + sx - pad) + 'px',
+    top: (above ? r.top + sy - pad - 36 : r.bottom + sy + pad + 6) + 'px', background: '#f59e0b', color: '#111827',
+    font: '600 16px/1.2 system-ui, -apple-system, Segoe UI, sans-serif', padding: '6px 12px', borderRadius: '8px',
+    zIndex: 2147483647, pointerEvents: 'none', whiteSpace: 'nowrap', boxShadow: '0 2px 6px rgba(0,0,0,.25)'});
+  document.body.append(box, tag);
+  return true;
+}
+"""
+
+
+def find_panel(page, selectors: list[str]):
+    """First visible element that looks like the tool's working area."""
+    for selector in selectors:
+        try:
+            loc = page.locator(selector).first
+            if loc.count() == 0 or not loc.is_visible():
+                continue
+            box = loc.bounding_box()
+        except Exception:  # noqa: BLE001 - selector not valid on this page
+            continue
+        if box and box["width"] >= 400 and 200 <= box["height"] <= 2000:
+            return loc
+    return None
+
+
+def find_action_button(panel):
+    """The panel's main visible button that carries real text (e.g. 'Convert')."""
+    try:
+        buttons = panel.locator("button, input[type=submit], input[type=button], a[role=button]")
+        for i in range(min(buttons.count(), 12)):
+            b = buttons.nth(i)
+            if b.is_visible() and button_label(b):
+                return b
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def button_label(button) -> str:
+    try:
+        text = button.inner_text() or button.get_attribute("value") or ""
+    except Exception:  # noqa: BLE001
+        return ""
+    text = re.sub(r"\s+", " ", text).strip()
+    return text if 2 <= len(text) <= 30 else ""
+
+
+def in_view(loc, viewport_height: int) -> bool:
+    """Element fully inside the current viewport, so the box drawn around it is in the shot."""
+    try:
+        box = loc.bounding_box()
+    except Exception:  # noqa: BLE001
+        return False
+    return bool(box) and box["y"] >= 0 and box["y"] + box["height"] <= viewport_height and box["width"] > 0
+
+
+def highlight(page, loc, label: str, dim: bool = False) -> bool:
+    try:
+        return bool(loc.evaluate("(el, args) => (" + HIGHLIGHT_JS + ")([el, args[0], args[1]])", [label, dim]))
+    except Exception as exc:  # noqa: BLE001
+        log.info("Highlight skipped: %s", exc.__class__.__name__)
+        return False
+
+
+def clear_highlights(page) -> None:
+    try:
+        page.evaluate("document.querySelectorAll('.dwx-hl').forEach(e => e.remove())")
+    except Exception:  # noqa: BLE001
+        pass
 
 
 class ScreenshotError(RuntimeError):
@@ -112,28 +212,75 @@ class ScreenshotCapture:
             with tempfile.TemporaryDirectory() as tmp:
                 raw = Path(tmp)
 
-                def save(kind: str, shoot) -> None:
+                def save(kind: str, shoot, notes: list[str] | None = None) -> bool:
                     tmp_file = raw / f"{kind}.png"
                     shoot(tmp_file)
+                    if kind in ("tool-panel", "page-guide") and looks_blank(tmp_file):
+                        log.info("Skipped %s: capture looks blank", kind)
+                        return False
                     dest = shots_dir / f"{base_name_prefix}{kind}.{ext}"
                     optimize_image(tmp_file, dest, fmt, cfg.get("quality", 85), cfg.get("max_width", 1600))
-                    results.append({"kind": kind, "path": dest, "alt": alt_text(tool_name, kind)})
+                    results.append({"kind": kind, "path": dest, "alt": alt_text(tool_name, kind, notes),
+                                    "highlights": notes or []})
                     log.info("Saved %s (%d KB)", dest.name, dest.stat().st_size // 1024)
+                    return True
 
-                save("tool-interface", lambda p: page.screenshot(path=str(p), full_page=False))
+                panel = find_panel(page, cfg.get("panel_selectors", []))
+                button = find_action_button(panel) if panel is not None else None
+                vh = cfg.get("height", 900)
 
-                for selector in cfg.get("panel_selectors", []):
-                    loc = page.locator(selector).first
+                # 1) Interface: the main tool area outlined (only if it is really on screen) + its action button.
+                page.evaluate("window.scrollTo(0, 0)")
+                page.wait_for_timeout(300)
+                notes = []
+                if panel is not None and in_view(panel, vh) and highlight(page, panel, "Main tool area", dim=True):
+                    notes.append("main tool area")
+                    if button is not None and in_view(button, vh):
+                        label = button_label(button)
+                        if label and highlight(page, button, f"Click: {label}"):
+                            notes.append(f"the {label} button")
+                save("tool-interface", lambda p: page.screenshot(path=str(p), full_page=False), notes)
+                clear_highlights(page)
+
+                # 2) Close-up of the tool panel with its action button marked.
+                if panel is not None:
+                    panel.scroll_into_view_if_needed()
+                    page.wait_for_timeout(300)
+                    notes = []
+                    if button is not None:
+                        label = button_label(button)
+                        if label and highlight(page, button, f"Click: {label}"):
+                            notes.append(f"the {label} button")
+                    save("tool-panel", lambda p, l=panel: l.screenshot(path=str(p)), notes)
+                    clear_highlights(page)
+
+                # 3) A later content section (guide / how-to), its heading marked.
+                heads = page.locator("main h2")
+                try:
+                    count = heads.count()
+                except Exception:  # noqa: BLE001
+                    count = 0
+                for idx in range(1, min(count, 4)):
+                    head = heads.nth(idx)
                     try:
-                        if loc.count() == 0 or not loc.is_visible():
+                        if not head.is_visible():
                             continue
-                        box = loc.bounding_box()
-                    except Exception:  # noqa: BLE001 - invalid selector on this page
+                        head.scroll_into_view_if_needed()
+                        page.evaluate("window.scrollBy(0, -80)")
+                        page.wait_for_timeout(400)
+                        text = re.sub(r"\s+", " ", head.inner_text()).strip()
+                    except Exception:  # noqa: BLE001
                         continue
-                    if box and box["width"] >= 300 and 150 <= box["height"] <= 4000:
-                        loc.scroll_into_view_if_needed()
-                        save("tool-panel", lambda p, l=loc: l.screenshot(path=str(p)))
+                    if not text or not in_view(head, vh):
+                        continue
+                    short = text if len(text) <= 48 else text[:45].rsplit(" ", 1)[0] + "..."
+                    marked = highlight(page, head, short)
+                    ok = save("page-guide", lambda p: page.screenshot(path=str(p), full_page=False),
+                              [f'the "{short}" section'] if marked else [])
+                    clear_highlights(page)
+                    if ok:
                         break
+                page.evaluate("window.scrollTo(0, 0)")
 
                 if cfg.get("full_page", True):
                     height = page.evaluate("document.documentElement.scrollHeight")

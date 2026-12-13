@@ -5,42 +5,90 @@ import json
 import re
 from pathlib import Path
 
-MARKERS = {"[[SCREENSHOT_INTERFACE]]": "tool-interface", "[[SCREENSHOT_DETAIL]]": "tool-panel"}
-CAPTIONS = {
-    "tool-interface": "The {name} as it opens on Denwix.",
-    "tool-panel": "The main working area of the {name}.",
-    "full-page": "Full page view of the {name}.",
+MARKERS = {
+    "[[SCREENSHOT_INTERFACE]]": "tool-interface",
+    "[[SCREENSHOT_DETAIL]]": "tool-panel",
+    "[[SCREENSHOT_GUIDE]]": "page-guide",
 }
+CAPTIONS = {
+    "tool-interface": "The {name} on Denwix, as it looks when the page opens",
+    "tool-panel": "The main working area of the {name}",
+    "page-guide": "The guide section on the {name} page",
+    "full-page": "Full page view of the {name}",
+}
+ORDER = ["tool-interface", "tool-panel", "page-guide"]
 
 
-def image_block(shot: dict, tool_name: str, article_dir: Path) -> str:
+def image_block(shot: dict, tool_name: str, article_dir: Path, number: int) -> str:
     rel = Path(shot["path"]).relative_to(article_dir).as_posix()
     caption = CAPTIONS.get(shot["kind"], "{name}").format(name=tool_name)
-    return f"![{shot['alt']}]({rel})\n*{caption}*"
+    if shot.get("highlights"):
+        caption += " (highlighted: " + ", ".join(shot["highlights"]) + ")"
+    return f"![{shot['alt']}]({rel})\n*Figure {number}: {caption}.*"
 
 
-def insert_screenshots(markdown: str, shots: list[dict], tool_name: str, article_dir: Path, embed_full_page: bool = False) -> str:
-    """Place each screenshot where the text talks about it (markers), never stacked at the end."""
+def _section_spans(markdown: str) -> list[tuple[int, int]]:
+    """(start, end) of every '## ' section."""
+    heads = [m.start() for m in re.finditer(r"^## ", markdown, re.M)]
+    return [(s, heads[i + 1] if i + 1 < len(heads) else len(markdown)) for i, s in enumerate(heads)]
+
+
+def _after_first_paragraph(markdown: str, start: int, end: int) -> int | None:
+    m = re.compile(r"^##[^\n]*\n+([^\n#!|>*-].*?\n)(?=\n|\Z)", re.M | re.S).search(markdown, start, end)
+    return m.end(1) if m else None
+
+
+def insert_screenshots(markdown: str, shots: list[dict], tool_name: str, article_dir: Path,
+                       embed_full_page: bool = False) -> str:
+    """Spread screenshots through the article: at the writer's markers, otherwise one per
+    section (first, middle, later) and never two in a row."""
     by_kind = {s["kind"]: s for s in shots}
-    if "tool-panel" not in by_kind and embed_full_page and "full-page" in by_kind:
-        by_kind["tool-panel"] = by_kind["full-page"]
-    used: set[str] = set()
+    if embed_full_page and "full-page" in by_kind and "page-guide" not in by_kind:
+        by_kind["page-guide"] = by_kind["full-page"]
+    pending = [k for k in ORDER if k in by_kind]
+    placed: list[str] = []
 
+    # 1) markers chosen by the writer, kept only when the shot exists
     for marker, kind in MARKERS.items():
-        shot = by_kind.get(kind)
-        if marker in markdown and shot and kind not in used:
-            markdown = markdown.replace(marker, image_block(shot, tool_name, article_dir), 1)
-            used.add(kind)
+        if marker in markdown and kind in pending:
+            markdown = markdown.replace(marker, f"@@IMG:{kind}@@", 1)
+            pending.remove(kind)
+            placed.append(kind)
         markdown = markdown.replace(marker, "")
 
-    if "tool-interface" in by_kind and "tool-interface" not in used:
-        # No marker: put it after the first paragraph of the first section.
-        m = re.search(r"^##[^\n]*\n+([^\n#!].*?\n)(?=\n|\Z)", markdown, re.M | re.S)
-        block = image_block(by_kind["tool-interface"], tool_name, article_dir)
-        if m:
-            markdown = markdown[: m.end(1)] + "\n" + block + "\n" + markdown[m.end(1):]
-        else:
-            markdown = block + "\n\n" + markdown
+    # 2) the rest: spread over sections that do not already hold an image
+    if pending:
+        spans = [s for s in _section_spans(markdown) if "@@IMG:" not in markdown[s[0]:s[1]]
+                 and not re.search(r"faq|frequently|conclusion|final|summary", markdown[s[0]:s[0] + 80], re.I)]
+        if spans:
+            step = max(1, len(spans) // (len(pending) + 1))
+            targets = [spans[min(len(spans) - 1, step * (i + 1) - 1 if i else 0)] for i in range(len(pending))]
+            used: set[tuple[int, int]] = set()
+            pairs = []
+            for kind, span in zip(pending, targets):
+                if span not in used:  # one image per section, so two never sit together
+                    used.add(span)
+                    pairs.append((kind, span))
+            for kind, (start, end) in sorted(pairs, key=lambda t: -t[1][0]):
+                pos = _after_first_paragraph(markdown, start, end)
+                if pos is None:
+                    pos = end
+                markdown = markdown[:pos].rstrip("\n") + f"\n\n@@IMG:{kind}@@\n\n" + markdown[pos:].lstrip("\n")
+                placed.append(kind)
+
+    # never two images back to back: keep the first of any adjacent pair
+    while re.search(r"@@IMG:[a-z-]+@@\s*\n+@@IMG:[a-z-]+@@", markdown):
+        markdown = re.sub(r"(@@IMG:[a-z-]+@@)\s*\n+@@IMG:[a-z-]+@@", r"\1", markdown, count=1)
+
+    # 3) number figures in reading order
+    number = 0
+
+    def render(m: re.Match) -> str:
+        nonlocal number
+        number += 1
+        return image_block(by_kind[m.group(1)], tool_name, article_dir, number)
+
+    markdown = re.sub(r"@@IMG:([a-z-]+)@@", render, markdown)
     return re.sub(r"\n{3,}", "\n\n", markdown).strip() + "\n"
 
 
@@ -77,7 +125,7 @@ def check_article_format(text: str) -> list[str]:
     problems = []
     if text.count("\n# ") + (1 if text.startswith("# ") else 0) > 1:
         problems.append("more than one H1")
-    if "[[SCREENSHOT" in text:
+    if "[[SCREENSHOT" in text or "@@IMG:" in text:
         problems.append("unreplaced screenshot marker")
     for m in re.finditer(r"!\[([^\]]*)\]\(([^)]+)\)", text):
         if not m.group(1).strip():
@@ -86,4 +134,6 @@ def check_article_format(text: str) -> list[str]:
             problems.append(f"alt text over 125 characters: {m.group(2)}")
     if text.count("```") % 2:
         problems.append("unclosed code block")
+    if re.search(r"!\[[^\]]*\]\([^)]*\)\s*\n\*[^\n]*\*\s*\n+!\[", text):
+        problems.append("two screenshots in a row")
     return problems

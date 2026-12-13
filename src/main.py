@@ -23,11 +23,13 @@ from urllib.parse import urlparse
 
 from . import article_builder as ab
 from .backlink_manager import BacklinkManager, LinkVerifier
-from .common import (ARTICLES_DIR, HISTORY_PATH, LOGS_DIR, TOOLS_PATH, load_settings, local_now, read_json,
+from .common import (ARTICLES_DIR, HISTORY_PATH, LOGS_DIR, TOOLS_PATH, load_settings, local_now, parse_iso, read_json,
                      setup_logging, slugify, utc_now_iso, word_count, write_json)
 from .duplicate_detector import DuplicateDetector, minhash
 from .gemini_writer import GeminiError, GeminiWriter
-from .devto_publisher import DevtoPublisher
+from .devto_publisher import DevtoPublisher, devto_tags, prepare_body
+from .prepublish_checker import check_article, url_ok
+from .medium_publisher import PublishResult
 from .medium_publisher import MediumPublisher
 from .scanner import DenwixScanner, Fetcher
 from .scheduler import plan
@@ -78,11 +80,25 @@ def run(argv=None) -> int:
         log.error("No tools in data/tools.json; cannot write articles (website unreachable or blocked?)")
         return 2
 
+    if not dry_run and "devto" in settings["publishing"].get("destinations", []):
+        try:
+            refresh_devto_images(settings)  # self-repair: older posts that went out without screenshots
+        except Exception:  # noqa: BLE001
+            log.exception("Image refresh failed")
     history = read_json(HISTORY_PATH, {"articles": []})
     history.setdefault("articles", [])
     site_titles = [a.get("title", "") for a in tools_db.get("site_articles", {}).values()]
     detector = DuplicateDetector(settings, history, site_titles)
-    jobs = plan(settings, tools_db, history, detector, args.count, random.Random())
+    host = urlparse(settings["site"]["base_url"]).netloc.lower()
+    links = BacklinkManager(settings, tools_db, LinkVerifier(fetcher, host))
+    destinations = settings["publishing"].get("destinations", [])
+    factories = {"medium": MediumPublisher, "devto": DevtoPublisher}
+    publishers = {} if dry_run else {d: factories[d](settings) for d in destinations if d in factories}
+    if publishers:
+        retry_unpublished(settings, history, publishers, links)
+        write_json(HISTORY_PATH, history)
+
+    target, jobs = plan(settings, tools_db, history, detector, args.count, random.Random())
     if not jobs:
         log.info("Nothing to do this run")
         step_summary(["### Denwix content run", "", "Nothing to do (daily target reached or all tools on cooldown)."])
@@ -95,11 +111,6 @@ def run(argv=None) -> int:
         step_summary(["### Denwix content run", "", f"**Failed:** {exc}"])
         return 3
 
-    host = urlparse(settings["site"]["base_url"]).netloc.lower()
-    links = BacklinkManager(settings, tools_db, LinkVerifier(fetcher, host))
-    destinations = settings["publishing"].get("destinations", [])
-    factories = {"medium": MediumPublisher, "devto": DevtoPublisher}
-    publishers = {} if dry_run else {d: factories[d](settings) for d in destinations if d in factories}
     shots_enabled = settings["screenshots"].get("enabled", True) and not args.no_screenshots
 
     summary = ["### Denwix content run", "", f"dry run: `{dry_run}`", "",
@@ -116,6 +127,8 @@ def run(argv=None) -> int:
 
     try:
         for index, (tool, angle) in enumerate(jobs):
+            if created >= target:
+                break
             if index:
                 time.sleep(settings["gemini"].get("request_spacing_seconds", 20))
             entry = process_one(settings, tool, angle, writer, links, detector, capture_ctx, publishers,
@@ -125,7 +138,7 @@ def run(argv=None) -> int:
                 summary.append(f"| {tool['name']} | {entry['title']} | {entry['words']} | {entry['screenshots']} | "
                                f"{entry['status']} {' '.join(u for u in entry.get('urls', {}).values())} |")
             else:
-                summary.append(f"| {tool['name']} | — | — | — | failed (see log) |")
+                summary.append(f"| {tool['name']} | — | — | — | failed, replaced by next topic |")
     finally:
         if capture_ctx is not None:
             capture_ctx.__exit__(None, None, None)
@@ -136,7 +149,7 @@ def run(argv=None) -> int:
     if reasons:
         summary += ["", "**Publishing notes:**"] + [f"- {r}" for r in reasons]
     step_summary(summary)
-    log.info("Run finished: %d/%d articles created", created, len(jobs))
+    log.info("Run finished: %d/%d articles created", created, target)
     return 0 if created else 4
 
 
@@ -175,6 +188,13 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
             except Exception as exc:  # noqa: BLE001
                 log.error("Screenshot capture failed for %s: %s", tool["url"], exc)
         body = ab.insert_screenshots(body, shots, name, article_dir, settings["screenshots"].get("embed_full_page", False))
+        try:
+            from .cover_image import make_cover
+
+            first = next((Path(s["path"]) for s in shots if s["kind"] == "tool-interface"), None)
+            make_cover(article["title"], name, first, article_dir / "screenshots" / "cover.png")
+        except Exception:  # noqa: BLE001
+            log.exception("Cover image failed; publishing without a cover")
 
         meta = {"title": article["title"], "subtitle": article["subtitle"], "description": article["meta_description"],
                 "tags": article["tags"], "tool": name, "tool_url": tool["url"], "angle": angle,
@@ -195,45 +215,13 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
                       "words": meta["words"], "screenshots": len(shots), "status": "generated",
                       "minhash": minhash(article["markdown"]), "tags": article["tags"]})
 
-        disclosure = a.get("ai_disclosure_text") if a.get("ai_disclosure", True) else None
         if dry_run:
             entry["publish_reason"] = "dry run: publishing skipped"
         elif not publishers:
             entry["publish_reason"] = "no publishing destination enabled in settings"
         else:
-            results, reasons, urls = {}, [], {}
-            for dest, pub in publishers.items():
-                if dest == "medium":
-                    res = pub.publish(article["title"], medium_md, article["tags"], article_dir)
-                else:
-                    body_out = body.strip() + (f"\n\n---\n\n*{disclosure}*\n" if disclosure else "\n")
-                    image_url = image_dir_url(settings, article_dir) if shots and push_files(article_dir) else ""
-                    res = pub.publish(article["title"], body_out, article["tags"], article["meta_description"],
-                                      image_dir_url=image_url)
-                    results_extra = {"images": bool(image_url)}
-                results[dest] = {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None,
-                                 "publish_status": res.details.get("publishStatus")}
-                if dest == "devto":
-                    results[dest].update(results_extra)
-                if res.success:
-                    urls[dest] = res.url
-                else:
-                    reasons.append(f"{dest}: {res.reason}")
-                    log.warning("Not published to %s: %s", dest, res.reason)
-            entry["destinations"] = results
-            entry["urls"] = urls
-            entry["publish_reason"] = "; ".join(reasons) or None
-            public = [d for d, r in results.items() if r["status"] == "published" and r["publish_status"] in ("public", "unlisted")]
-            if public:
-                entry.update({"status": "published", "published_at": utc_now_iso()})
-                if "medium" in urls:
-                    entry["medium_url"] = urls["medium"]
-            elif urls:
-                entry["status"] = "draft_created"
-            elif any(r["status"] == "failed" for r in results.values()):
-                entry["status"] = "publish_failed"
-            else:
-                entry["status"] = "publish_unavailable"
+            publish_entry(settings, entry, article["title"], article["meta_description"], article["tags"], body,
+                          article_dir, publishers, links)
 
         rec = next((tools_db[k][tool["url"]] for k in ("tools", "site_articles", "other_pages")
                     if tool["url"] in tools_db.get(k, {})), None)
@@ -250,6 +238,88 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
         return None
     finally:
         history["articles"].append(entry)
+
+
+def publish_entry(settings, entry, title, description, tags, body, article_dir: Path, publishers, links) -> None:
+    """Verify with the pre-publish checker, then publish; updates `entry` in place."""
+    a = settings["articles"]
+    disclosure = a.get("ai_disclosure_text") if a.get("ai_disclosure", True) else None
+    host = urlparse(settings["site"]["base_url"]).netloc.lower()
+    results, reasons, urls = {}, [], {}
+    for dest, pub in publishers.items():
+        extra: dict = {}
+        if dest == "medium":
+            res = pub.publish(title, (article_dir / "medium.md").read_text(encoding="utf-8"), tags, article_dir)
+        else:
+            body_out = body.strip() + (f"\n\n---\n\n*{disclosure}*\n" if disclosure else "\n")
+            shots_dir = article_dir / "screenshots"
+            has_images = shots_dir.exists() and any(shots_dir.iterdir())
+            image_url = image_dir_url(settings, article_dir) if has_images and push_files(article_dir) else ""
+            cover_url = f"{image_url}/screenshots/cover.png" if image_url and (shots_dir / "cover.png").exists() else ""
+            report = check_article(settings=settings, title=title, description=description, tags=devto_tags(tags),
+                                   body=prepare_body(body_out, image_url), article_dir=article_dir, host=host,
+                                   link_ok=links.verifier.verify, image_ok=lambda u: url_ok(u, want_image=True),
+                                   cover_url=cover_url, own_titles=pub.my_titles(), disclosure=disclosure)
+            meta_path = article_dir / "meta.json"
+            meta = read_json(meta_path, {})
+            meta["prepublish_check"] = report.as_dict()
+            write_json(meta_path, meta)
+            if report.ok:
+                res = pub.publish(title, body_out, tags, description, image_dir_url=image_url, main_image=cover_url)
+            else:
+                res = PublishResult(False, "check_failed", "pre-publish check failed: " + "; ".join(report.errors[:5]))
+            extra = {"images": bool(image_url), "check_ok": report.ok}
+        results[dest] = {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None,
+                         "publish_status": res.details.get("publishStatus"), **extra}
+        if res.success:
+            urls[dest] = res.url
+        else:
+            reasons.append(f"{dest}: {res.reason}")
+            log.warning("Not published to %s: %s", dest, res.reason)
+    entry["destinations"] = results
+    entry["urls"] = urls
+    entry["publish_reason"] = "; ".join(reasons) or None
+    statuses = {r["status"] for r in results.values()}
+    if any(r["status"] == "published" and r["publish_status"] in ("public", "unlisted") for r in results.values()):
+        entry.update({"status": "published", "published_at": utc_now_iso()})
+        if "medium" in urls:
+            entry["medium_url"] = urls["medium"]
+    elif urls:
+        entry["status"] = "draft_created"
+    elif "check_failed" in statuses:
+        entry["status"] = "check_failed"
+    elif "failed" in statuses:
+        entry["status"] = "publish_failed"
+    else:
+        entry["status"] = "publish_unavailable"
+
+
+def article_body_from_file(article_dir: Path) -> str:
+    text = (article_dir / "article.md").read_text(encoding="utf-8").split("---", 2)[2]
+    return re.sub(r"^\s*# [^\n]*\n+\*[^\n]*\*\n+", "", text.lstrip(), count=1)
+
+
+def retry_unpublished(settings, history, publishers, links, max_retries: int = 3) -> None:
+    """Self-repair: publish recent articles whose earlier publish or check failed."""
+    now = local_now(settings)
+    for entry in history.get("articles", []):
+        if entry.get("status") not in ("publish_failed", "check_failed", "publish_unavailable") or entry.get("dry_run"):
+            continue
+        created = parse_iso(entry.get("created_at"))
+        if not created or (now - created).days > 7 or entry.get("retries", 0) >= max_retries or not entry.get("path"):
+            continue
+        article_dir = ARTICLES_DIR.parent / entry["path"]
+        if not (article_dir / "article.md").exists():
+            continue
+        entry["retries"] = entry.get("retries", 0) + 1
+        meta = read_json(article_dir / "meta.json", {})
+        log.info("Self-repair: retrying publish of '%s' (attempt %d)", entry.get("title"), entry["retries"])
+        try:
+            publish_entry(settings, entry, meta.get("title", entry.get("title", "")), meta.get("description", ""),
+                          meta.get("tags", entry.get("tags", [])), article_body_from_file(article_dir), article_dir,
+                          publishers, links)
+        except Exception:  # noqa: BLE001
+            log.exception("Retry failed")
 
 
 def image_dir_url(settings: dict, article_dir: Path) -> str:
@@ -296,9 +366,7 @@ def refresh_devto_images(settings: dict) -> int:
         md_file = article_dir / "article.md"
         if not md_file.exists() or not (article_dir / "screenshots").exists():
             continue
-        text = md_file.read_text(encoding="utf-8").split("---", 2)[2]
-        body = re.sub(r"^\s*# [^\n]*\n+\*[^\n]*\*\n+", "", text.lstrip(), count=1)
-        body = body.strip() + (f"\n\n---\n\n*{disclosure}*\n" if disclosure else "\n")
+        body = article_body_from_file(article_dir).strip() + (f"\n\n---\n\n*{disclosure}*\n" if disclosure else "\n")
         res = pub.update_body(dev["id"], body, image_dir_url(settings, article_dir))
         if res.success:
             dev["images"] = True

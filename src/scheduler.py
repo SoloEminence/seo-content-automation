@@ -30,7 +30,8 @@ def done_today(settings: dict, history: dict, today: date) -> int:
 
 
 def plan(settings: dict, tools_db: dict, history: dict, detector: DuplicateDetector, requested: int | None = None,
-         rng: random.Random | None = None) -> list[tuple[dict, str]]:
+         rng: random.Random | None = None, spares: int = 4) -> tuple[int, list[tuple[dict, str]]]:
+    """Return (articles needed, candidates). Spare candidates replace any article that fails."""
     today = local_now(settings).date()
     if requested is not None:
         n = requested
@@ -38,8 +39,8 @@ def plan(settings: dict, tools_db: dict, history: dict, detector: DuplicateDetec
         n = max(0, daily_target(settings, today) - done_today(settings, history, today))
     log.info("Articles to create this run: %d", n)
     if n == 0:
-        return []
+        return 0, []
     pool = {}
     for key in ("tools", "site_articles", "other_pages"):
         pool.update(tools_db.get(key, {}))
-    return detector.pick(pool, n, settings["articles"]["angles"], rng or random.Random())
+    return n, detector.pick(pool, n + spares, settings["articles"]["angles"], rng or random.Random())
