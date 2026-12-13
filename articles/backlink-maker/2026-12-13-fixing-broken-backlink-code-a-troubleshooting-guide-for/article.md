@@ -40,7 +40,7 @@ Automated placement is not just a technical misconception; it carries operationa
 
 ## Problem 2: Raw Code Is Displayed to the Reader
 
-If you paste a link snippet into an editor and the published page displays strings like `<a href=...>` or `[url=...]` instead of clickable text, the destination platform cannot parse the format you supplied. The raw code is displayed to the reader when the links are broken, which undermines the quality of your publication.
+If you paste a link snippet into an editor and the published page displays strings like `<a href=...>` or `[url=...]` instead of clickable text, the destination platform cannot parse the format you supplied. Readers then see markup where a working link should be, and the post looks unfinished.
 
 Platforms are selective about syntax:
 

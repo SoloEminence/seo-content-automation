@@ -9,6 +9,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import logging
 import os
 import random
@@ -402,18 +403,23 @@ def refresh_devto_images(settings: dict) -> int:
     fixed = 0
     for entry in history.get("articles", []):
         dev = (entry.get("destinations") or {}).get("devto") or {}
-        if dev.get("status") != "published" or dev.get("images") or not dev.get("id") or not entry.get("path"):
+        if dev.get("status") != "published" or not dev.get("id") or not entry.get("path"):
             continue
         article_dir = ARTICLES_DIR.parent / entry["path"]
         md_file = article_dir / "article.md"
         if not md_file.exists() or not (article_dir / "screenshots").exists():
             continue
         body = article_body_from_file(article_dir).strip() + (f"\n\n---\n\n*{disclosure}*\n" if disclosure else "\n")
+        digest = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+        if dev.get("images") and dev.get("body_hash", digest if dev.get("checked_hash") else "") == digest:
+            continue  # live post already matches the article in the repo
         res = pub.update_body(dev["id"], body, image_dir_url(settings, article_dir))
         if res.success:
             dev["images"] = True
+            dev["body_hash"] = digest
+            dev["checked_hash"] = True
             fixed += 1
-            log.info("Added screenshots to %s", res.url)
+            log.info("Synced dev.to post with the repo article: %s", res.url)
         else:
             log.error("Could not update %s: %s", dev.get("url"), res.reason)
     write_json(HISTORY_PATH, history)
