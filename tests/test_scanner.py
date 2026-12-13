@@ -19,6 +19,14 @@ def test_extract_blog_page(blog_html):
     assert info["kind"] == "article"
 
 
+def test_h1_tagline_not_part_of_name():
+    html = ("<html><head><title>Something else</title></head><body><main><h1>PNG to JPG Converter "
+            "<span>Lighter Files, With the Background You Pick</span></h1><textarea></textarea></main></body></html>")
+    assert extract_page(BASE + "png-to-jpg-converter/", html)["name"] == "PNG to JPG Converter"
+    html2 = "<html><body><main><h1><span>Image Converter</span> <small>Every Format</small></h1></main></body></html>"
+    assert extract_page(BASE + "image-converter/", html2)["name"] == "Image Converter"
+
+
 def test_clean_tool_name():
     assert clean_tool_name("PNG to JPG Converter - Free | Denwix") == "PNG to JPG Converter"
 

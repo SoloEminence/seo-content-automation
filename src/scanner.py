@@ -81,6 +81,24 @@ def _text(node) -> str:
     return re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
 
 
+def tool_name_from(h1, title: str) -> str:
+    """H1s often carry a tagline in a child element ("PNG to JPG Converter <span>Lighter files</span>"):
+    prefer the H1's own text, then the cleaned <title>, then the whole H1."""
+    title_name = clean_tool_name(title)
+    if h1 is None:
+        return title_name
+    full = _text(h1)
+    if title_name and full.lower().startswith(title_name.lower()):
+        return title_name
+    own = re.sub(r"\s+", " ", " ".join(s for s in h1.find_all(string=True, recursive=False))).strip()
+    if len(own) >= 3:
+        return clean_tool_name(own)
+    first_child = h1.find(True)
+    if first_child is not None and len(_text(first_child)) >= 3:
+        return clean_tool_name(_text(first_child))
+    return clean_tool_name(full) or title_name
+
+
 def extract_page(url: str, html: str, blog_patterns: list[str] | None = None) -> dict[str, Any]:
     """Pull the facts we are allowed to write about out of one page."""
     soup = BeautifulSoup(html, "html.parser")
@@ -96,7 +114,7 @@ def extract_page(url: str, html: str, blog_patterns: list[str] | None = None) ->
         tag.decompose()
 
     h1 = main.find("h1") or soup.find("h1")
-    name = clean_tool_name(_text(h1) if h1 else title)
+    name = tool_name_from(h1, title)
 
     interactive = [
         el for el in main.select(INTERACTIVE_SELECTOR)

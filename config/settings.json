@@ -5,7 +5,7 @@
     "crawl_delay_seconds": 2.0,
     "request_timeout": 25,
     "max_retries": 3,
-    "max_pages_per_run": 60,
+    "max_pages_per_run": 150,
     "rescan_after_days": 7,
     "exclude_language_prefixes": ["es", "de", "fr", "ar", "hi", "ur", "pt", "it", "ru", "ja", "zh", "tr", "id", "nl", "pl", "ko", "bn"],
     "exclude_path_patterns": [
