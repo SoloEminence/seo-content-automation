@@ -1,0 +1,56 @@
+{
+  "title": "Fixing Broken Backlink Code: A Troubleshooting Guide for Link Formats",
+  "subtitle": "Solve raw markup errors, choose the right format, and fix rel attribute issues across platforms.",
+  "description": "Fix broken link code, raw markup errors, and incorrect rel attributes with this troubleshooting guide for HTML, Markdown, BBCode, and plain text links.",
+  "tags": [
+    "Backlinks",
+    "HTML Links",
+    "Markdown",
+    "BBCode",
+    "Link Building"
+  ],
+  "tool": "Free Backlink Generator",
+  "tool_url": "https://denwix.com/backlink-maker/",
+  "angle": "troubleshooting guide for typical problems",
+  "generated_at": "2026-12-13T12:16:38+00:00",
+  "words": 1749,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Free Backlink Generator",
+        "url": "https://denwix.com/backlink-maker/"
+      },
+      {
+        "anchor": "Free Backlink Generator",
+        "url": "https://denwix.com/backlink-maker/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "Anchor",
+        "url": "URL",
+        "reason": "not a Denwix URL"
+      }
+    ]
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Free Backlink Generator tool interface on Denwix with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Free Backlink Generator working area on Denwix with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Free Backlink Generator guide section on Denwix with the \"Watch the Backlink Maker in Use\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Free Backlink Generator on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
