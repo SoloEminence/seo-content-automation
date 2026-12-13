@@ -1,0 +1,147 @@
+2026-12-13T21:35:56Z INFO    [main] Run started (dry_run=False) log=run-20261213-213556.log
+2026-12-13T21:36:13Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-13T21:36:13Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-13T21:36:13Z INFO    [main] Synced dev.to post with the repo article: https://dev.to/denwix/qr-code-not-scanning-troubleshooting-steps-and-fixes-578d
+2026-12-13T21:36:14Z INFO    [main] === Own paragraph article for Audio to Base64 Converter | angle: workflow guide: where this tool fits in a bigger task
+2026-12-13T21:37:25Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T21:37:25Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-13T21:37:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T21:38:42Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-13T21:38:44Z INFO    [cover] Cover image saved (61 KB)
+2026-12-13T21:38:51Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T21:39:01Z WARNING [main] Own article for paragraph not published: paragraph: HTTP 403 {"success":false,"msg":"Draft with agents, preview privately, and post to X and LinkedIn on Free. Upgrade to Launch to publish your blog, website, and newsletter live."}
+2026-12-13T21:39:21Z INFO    [main] === Own paragraph article for Free Backlink Generator | angle: quick checklist for getting good results
+2026-12-13T21:39:24Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-13T21:40:30Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-13T21:40:30Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.48%, 7 uses)
+2026-12-13T21:40:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-13T21:41:43Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-13T21:41:43Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-13T21:41:43Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-13T21:42:36Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-13T21:42:36Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; avoid phrases: seamless
+2026-12-13T21:42:36Z ERROR   [main] Own article for paragraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 444, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 360, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/gemini_writer.py", line 321, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; avoid phrases: seamless
+2026-12-13T21:42:56Z INFO    [main] === Own paragraph article for WebP to JPG Converter | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-13T21:42:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T21:43:09Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T21:43:32Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T21:45:33Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-13T21:45:33Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-13T21:45:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T21:45:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T21:46:53Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-13T21:46:53Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-13T21:46:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T21:47:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-13T21:47:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-13T21:48:52Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-13T21:48:52Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses)
+2026-12-13T21:48:52Z ERROR   [main] Own article for paragraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 444, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 360, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/gemini_writer.py", line 321, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses)
+2026-12-13T21:49:12Z INFO    [main] === Own telegraph article for QR Code Not Scanning? 6 Causes and How to Sort Them Out | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-13T21:49:12Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T21:49:24Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T21:49:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T21:51:43Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-13T21:51:43Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.16%, 3 uses)
+2026-12-13T21:51:43Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T21:51:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-13T21:52:16Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-13T21:52:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-13T21:54:17Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T21:54:17Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T21:54:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-13T21:54:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T21:55:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-13T21:56:53Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T21:57:52Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-13T21:57:52Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-13T21:57:52Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T21:58:03Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T21:58:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T21:59:07Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T22:00:28Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T22:00:28Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T22:00:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-13T22:01:01Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T22:01:42Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T22:04:09Z INFO    [gemini] Gemini gemini-3.7-flash answered (attempt 5)
+2026-12-13T22:04:13Z INFO    [backlinks] Removed link https://example.com/campaign/spring?utm_source=brochure&utm_medium=print&utm_campaign=regional_fair_2026_q2_track (bare non-Denwix URL)
+2026-12-13T22:04:13Z INFO    [backlinks] Removed link https://example.com/spring (bare non-Denwix URL)
+2026-12-13T22:04:13Z INFO    [cover] Cover image saved (77 KB)
+2026-12-13T22:04:20Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T22:04:27Z INFO    [main] Own article on telegraph: https://telegra.ph/Fixing-a-QR-Code-Not-Scanning-A-Guide-for-Designers-12-13
+2026-12-13T22:04:47Z INFO    [main] === Own tumblr article for QR Code Not Scanning? 6 Causes and How to Sort Them Out | angle: workflow guide: where this tool fits in a bigger task
+2026-12-13T22:04:48Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-13T22:04:58Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-13T22:05:20Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T22:07:23Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-13T22:07:23Z WARNING [main] Draft 'Fix a QR Code Not Scanning: Pre-Print Workflow Guide' too similar to 'Fixing a QR Code Not Scanning: A Guide for Designers' (attempt 1)
+2026-12-13T22:08:21Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-13T22:08:21Z WARNING [main] Draft 'Fixing a QR Code Not Scanning: Pre-Print Workflow' too similar to 'Fixing a QR Code Not Scanning: A Guide for Designers' (attempt 2)
+2026-12-13T22:08:21Z ERROR   [main] Own article for tumblr failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 444, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 366, in unique_draft
+    raise RuntimeError("could not produce a non-duplicate article")
+RuntimeError: could not produce a non-duplicate article
+2026-12-13T22:08:41Z INFO    [main] === Own paragraph article for QR Code Not Scanning? 6 Causes and How to Sort Them Out | angle: step-by-step beginner tutorial
+2026-12-13T22:08:42Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T22:08:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-13T22:09:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-13T22:09:57Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-13T22:11:20Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T22:11:20Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T22:11:33Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-13T22:11:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-13T22:12:37Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-13T22:13:58Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T22:13:58Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-13T22:14:43Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-13T22:14:44Z INFO    [cover] Cover image saved (76 KB)
+2026-12-13T22:14:51Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-13T22:14:59Z WARNING [main] Own article for paragraph not published: paragraph: HTTP 403 {"success":false,"msg":"Draft with agents, preview privately, and post to X and LinkedIn on Free. Upgrade to Launch to publish your blog, website, and newsletter live."}
+2026-12-13T22:15:19Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-13T22:15:32Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-13T22:15:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T22:16:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-13T22:17:56Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-13T22:17:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-13T22:18:07Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-13T22:18:28Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-13T22:19:09Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-13T22:20:31Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-13T22:20:49Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-13T22:20:51Z INFO    [promo] Daily tool post on Mastodon: AES Encryption and Decryption -> https://mastodon.social/@denwix/117781328729279334
+2026-12-13T22:20:51Z INFO    [scheduler] Articles to create this run: 0
+2026-12-13T22:20:51Z INFO    [main] Nothing to do this run
