@@ -59,5 +59,44 @@
       "file": "full-page.png",
       "alt": "QR Code Not Scanning? 6 Causes and How to Sort Them Out on Denwix: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": false,
+    "errors": [
+      "Yoast SEO: density ok"
+    ],
+    "warnings": [],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for 'QR code scanning errors': density 0.19%, 3 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.005,
+      "closest": "2026-12-13-qr-code-not-scanning-troubleshooting-steps-and-fixes",
+      "longest_run_copied_from_site": 0,
+      "overlap_with_site": 0.0
+    },
+    "yoast": {
+      "ok": false,
+      "focus_keyphrase": "QR code scanning errors",
+      "density": 0.19,
+      "uses": 3,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": false,
+        "meta_length_ok": true
+      },
+      "gaps": [
+        "density_ok"
+      ],
+      "warnings": []
+    }
+  }
 }
