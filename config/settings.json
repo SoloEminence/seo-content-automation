@@ -135,7 +135,7 @@
   "schedule": {
     "timezone": "Asia/Karachi",
     "daily_time": "10:00",
-    "cron_utc": "0 5 * * *",
+    "cron_utc": "7 5 * * *",
     "note": "GitHub cron runs in UTC. 10:00 Asia/Karachi (UTC+5) = 05:00 UTC. If you change daily_time, also change the cron line in .github/workflows/daily-publisher.yml."
   },
   "logging": {
