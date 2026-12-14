@@ -1,0 +1,66 @@
+{
+  "title": "How to Test Webcam and Mic in Your Browser",
+  "subtitle": "Clear up common hardware testing myths, verify your feed, and resolve setup issues before your next meeting.",
+  "description": "Learn how to test webcam and mic hardware before any call. Verify your camera feed, check audio levels, and fix common device issues.",
+  "tags": [
+    "Webcam Test",
+    "Microphone Test",
+    "Hardware Troubleshooting",
+    "Browser Tools"
+  ],
+  "tool": "Webcam and Mic Test",
+  "tool_url": "https://denwix.com/webcam-mic-test/",
+  "angle": "frequently misunderstood points, clarified",
+  "focus_keyword": "test webcam and mic",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "test webcam and mic",
+    "density": 0.22,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-14T22:38:31+00:00",
+  "words": 1510,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Webcam and Mic Test",
+        "url": "https://denwix.com/webcam-mic-test/"
+      },
+      {
+        "anchor": "Speaker Test",
+        "url": "https://denwix.com/speaker-test/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Webcam and Mic Test on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Webcam and Mic Test working area on Denwix with the Start the test button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Webcam and Mic Test guide section on Denwix with the \"A Quick Walkthrough of the Webcam and Mic Test\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Webcam and Mic Test on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
