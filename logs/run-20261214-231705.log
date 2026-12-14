@@ -1,0 +1,104 @@
+2026-12-14T23:17:05Z INFO    [main] Run started (dry_run=False) log=run-20261214-231705.log
+2026-12-14T23:17:06Z INFO    [main] Synced dev.to post with the repo article: https://dev.to/denwix/using-an-online-decibel-meter-6-mistakes-to-avoid-53h9
+2026-12-14T23:17:06Z INFO    [main] Synced dev.to post with the repo article: https://dev.to/denwix/how-to-use-301-and-302-redirects-in-website-workflows-3hn3
+2026-12-14T23:17:06Z WARNING [devto] dev.to PUT -> 429, waiting 1s
+2026-12-14T23:17:07Z INFO    [main] Synced dev.to post with the repo article: https://dev.to/denwix/how-to-test-webcam-and-mic-in-your-browser-14m
+2026-12-14T23:17:09Z INFO    [syndication] Cross-posted to mastodon: https://mastodon.social/@denwix/117787070605592396
+2026-12-14T23:17:11Z INFO    [syndication] Cross-posted to bluesky: https://bsky.app/profile/denwix.bsky.social/post/3n4o2ywn6gl2j
+2026-12-14T23:17:11Z INFO    [main] === Own telegraph article for Decibel Meter | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-14T23:17:11Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-14T23:17:24Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-14T23:17:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-14T23:18:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T23:19:48Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T23:19:48Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T23:20:00Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-14T23:20:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T23:21:02Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-14T23:22:22Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T23:22:22Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 13s
+2026-12-14T23:22:35Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-14T23:23:38Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 3)
+2026-12-14T23:23:38Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.4%, 5 uses)
+2026-12-14T23:23:38Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-14T23:23:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-14T23:24:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T23:24:51Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T23:26:13Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T23:26:13Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-14T23:26:24Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T23:26:45Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T23:27:26Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T23:28:47Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T23:29:44Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T23:29:44Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-14T23:29:44Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-14T23:29:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-14T23:30:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-14T23:31:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T23:32:22Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T23:32:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-14T23:32:35Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T23:32:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-14T23:33:37Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T23:34:58Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T23:35:51Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T23:35:51Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.4%, 5 uses)
+2026-12-14T23:35:51Z ERROR   [main] Own article for telegraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 444, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 360, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/gemini_writer.py", line 326, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.4%, 5 uses)
+2026-12-14T23:36:11Z INFO    [main] === Own wordpress article for Decibel Meter | angle: step-by-step beginner tutorial
+2026-12-14T23:36:12Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-14T23:36:24Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T23:36:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T23:37:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T23:38:47Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T23:38:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T23:38:59Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-14T23:39:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-14T23:40:04Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T23:41:25Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T23:41:25Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-14T23:42:15Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-14T23:42:15Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.29%, 4 uses)
+2026-12-14T23:42:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T23:42:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-14T23:42:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-14T23:43:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T23:44:52Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T23:44:52Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-14T23:45:05Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-14T23:45:28Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-14T23:46:08Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T23:47:31Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T23:47:31Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 13s
+2026-12-14T23:48:25Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-14T23:48:26Z INFO    [cover] Cover image saved (40 KB)
+2026-12-14T23:48:34Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-14T23:48:50Z INFO    [main] Own article on wordpress: https://mediawizards8.wordpress.com/2026/12/15/how-to-use-a-browser-decibel-meter-online-denwix/
+2026-12-14T23:49:10Z INFO    [main] === Own tumblr article for Decibel Meter | angle: workflow guide: where this tool fits in a bigger task
+2026-12-14T23:49:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T23:49:22Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-14T23:49:44Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-14T23:50:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-14T23:51:48Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T23:51:48Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T23:52:00Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-14T23:52:20Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-14T23:53:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T23:54:24Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T23:54:27Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-14T23:55:20Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-14T23:55:20Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.23%, 3 uses)
+2026-12-14T23:55:20Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
