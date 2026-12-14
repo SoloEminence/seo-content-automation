@@ -1,0 +1,72 @@
+{
+  "title": "How to Convert Audio to Base64 Online",
+  "subtitle": "Convert MP3, WAV, OGG, and M4A files into Base64 strings or Data URIs entirely inside your browser.",
+  "description": "Learn how to convert audio to base64 strings or data URIs in your browser without uploading files or creating an account.",
+  "tags": [
+    "Audio Converter",
+    "Base64 Encoding",
+    "Web Development",
+    "Data URI",
+    "Developer Tools"
+  ],
+  "tool": "Audio to Base64 Converter",
+  "tool_url": "https://denwix.com/audio-to-base64-converter/",
+  "angle": "step-by-step beginner tutorial",
+  "focus_keyword": "convert audio to base64",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "convert audio to base64",
+    "density": 0.23,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-14T02:34:18+00:00",
+  "words": 1398,
+  "platform": "netlify",
+  "variant_of": "articles/audio-to-base64-converter/2026-12-13-audio-base64-encoding-issues-common-errors-and-how-to-fix",
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Audio to Base64 Converter",
+        "url": "https://denwix.com/audio-to-base64-converter/"
+      },
+      {
+        "anchor": "Image To Base64 Converter",
+        "url": "https://denwix.com/image-to-base64-converter/"
+      },
+      {
+        "anchor": "Audio to Base64 Converter",
+        "url": "https://denwix.com/audio-to-base64-converter/"
+      },
+      {
+        "anchor": "Case Converter",
+        "url": "https://denwix.com/case-converter/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Audio to Base64 Converter on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Audio to Base64 Converter on Denwix: close-up of the main working area and its options"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Audio to Base64 Converter on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
