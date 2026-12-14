@@ -65,5 +65,44 @@
       "file": "full-page.png",
       "alt": "QR Code Not Scanning? 6 Causes and How to Sort Them Out on Denwix: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "title is 62 characters (Yoast prefers 60 or fewer)"
+    ],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for 'test a qr code': density 0.53%, 9 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.005,
+      "closest": "2026-12-14-fixing-a-qr-code-not-scanning-a-guide-for-designers",
+      "longest_run_copied_from_site": 0,
+      "overlap_with_site": 0.001
+    },
+    "yoast": {
+      "ok": true,
+      "focus_keyphrase": "test a qr code",
+      "density": 0.53,
+      "uses": 9,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": true,
+        "meta_length_ok": true
+      },
+      "gaps": [],
+      "warnings": [
+        "title is 62 characters (Yoast prefers 60 or fewer)"
+      ]
+    }
+  }
 }
