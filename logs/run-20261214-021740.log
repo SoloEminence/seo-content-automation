@@ -1,0 +1,164 @@
+2026-12-14T02:17:40Z INFO    [main] Run started (dry_run=False) log=run-20261214-021740.log
+2026-12-14T02:17:57Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-14T02:20:41Z INFO    [scanner] Scan done: 82 pages fetched, 178 tools, 54 site articles
+2026-12-14T02:20:41Z INFO    [main] === Own netlify article for Audio to Base64 Converter | angle: step-by-step beginner tutorial
+2026-12-14T02:20:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T02:20:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T02:21:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-14T02:21:57Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-14T02:23:21Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T02:23:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T02:23:33Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-14T02:23:55Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T02:24:36Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T02:25:58Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T02:25:59Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-14T02:26:10Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T02:26:31Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T02:27:12Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T02:28:34Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-14T02:28:34Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-14T02:28:34Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-14T02:28:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T02:29:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-14T02:29:50Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T02:31:12Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T02:31:12Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-14T02:31:23Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-14T02:31:43Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T02:32:25Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T02:33:46Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T02:34:14Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T02:34:18Z INFO    [cover] Cover image saved (56 KB)
+2026-12-14T02:34:26Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-14T02:34:33Z INFO    [main] Own article on netlify: https://denwix-tools-blog.netlify.app/how-to-convert-audio-to-base64-online/
+2026-12-14T02:34:53Z INFO    [main] === Own netlify article for WebP to JPG Converter | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-14T02:34:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T02:35:05Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T02:35:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T02:36:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T02:37:29Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T02:37:29Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-14T02:37:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-14T02:38:01Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-14T02:38:43Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T02:40:04Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T02:40:19Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T02:40:19Z WARNING [gemini] Draft 1 needs work: a bit short: 1032 words (target 1200-1800)
+2026-12-14T02:40:19Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-14T02:40:32Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T02:40:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-14T02:41:35Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-14T02:42:58Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T02:42:58Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-14T02:43:09Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T02:43:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T02:44:10Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T02:45:32Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T02:46:13Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T02:46:13Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses); avoid phrases: seamless
+2026-12-14T02:46:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-14T02:46:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T02:46:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-14T02:47:29Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T02:48:50Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T02:48:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-14T02:49:02Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-14T02:49:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-14T02:50:04Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T02:51:26Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T02:52:07Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T02:52:07Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-14T02:52:11Z INFO    [cover] Cover image saved (77 KB)
+2026-12-14T02:52:19Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-14T02:52:26Z INFO    [main] Own article on netlify: https://denwix-tools-blog.netlify.app/convert-webp-to-jpg-for-business-use-a-plain-english-guide/
+2026-12-14T02:52:46Z INFO    [main] === Own tumblr article for QR Code Not Scanning? 6 Causes and How to Sort Them Out | angle: frequently misunderstood points, clarified
+2026-12-14T02:52:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T02:52:58Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-14T02:53:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T02:54:03Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T02:55:24Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T02:55:24Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-14T02:55:37Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T02:55:58Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-14T02:56:38Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T02:58:00Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T02:58:44Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T02:58:44Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-14T02:58:44Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-14T02:58:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-14T02:59:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-14T03:00:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T03:01:22Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T03:01:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T03:01:34Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-14T03:01:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-14T03:02:39Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T03:04:01Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T03:04:35Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T03:04:40Z INFO    [cover] Cover image saved (79 KB)
+2026-12-14T03:04:47Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-14T03:04:54Z INFO    [main] Own article on tumblr: https://denwix.tumblr.com/post/835943124734984192
+2026-12-14T03:05:14Z INFO    [main] === Own netlify article for QR Code Not Scanning? 6 Causes and How to Sort Them Out | angle: quick checklist for getting good results
+2026-12-14T03:05:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-14T03:05:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T03:05:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-14T03:06:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-14T03:07:48Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T03:07:48Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T03:08:00Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-14T03:08:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-14T03:09:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T03:10:23Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T03:11:03Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T03:11:03Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.35%, 6 uses)
+2026-12-14T03:11:03Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T03:11:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-14T03:11:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-14T03:12:19Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T03:13:40Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T03:13:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T03:13:52Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-14T03:14:15Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-14T03:14:58Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T03:16:19Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T03:17:13Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T03:17:13Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-14T03:17:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-14T03:17:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-14T03:17:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-14T03:18:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T03:19:51Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T03:19:51Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-14T03:20:01Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-14T03:20:24Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-14T03:21:06Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-14T03:22:27Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T03:22:27Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-14T03:23:41Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-14T03:23:41Z WARNING [main] Draft 'Fix a QR Code Not Scanning: Quick Checklist for Results' too similar to 'Fixing a QR Code Not Scanning: A Guide for Designers' (attempt 1)
+2026-12-14T03:23:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-14T03:23:52Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-14T03:24:12Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-14T03:24:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T03:26:16Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-14T03:26:16Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-14T03:26:27Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-14T03:26:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-14T03:27:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-14T03:28:52Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-14T03:29:40Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-14T03:29:40Z WARNING [main] Draft 'Fix a QR Code Not Scanning: Pre-Print Checklist' too similar to 'Fixing a QR Code Not Scanning: A Guide for Designers' (attempt 2)
+2026-12-14T03:29:40Z ERROR   [main] Own article for netlify failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 444, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 366, in unique_draft
+    raise RuntimeError("could not produce a non-duplicate article")
+RuntimeError: could not produce a non-duplicate article
+2026-12-14T03:30:00Z INFO    [scheduler] Articles to create this run: 0
+2026-12-14T03:30:00Z INFO    [main] Nothing to do this run
