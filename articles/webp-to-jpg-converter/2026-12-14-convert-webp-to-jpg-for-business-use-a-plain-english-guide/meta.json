@@ -1,0 +1,75 @@
+{
+  "title": "Convert WebP to JPG for Business Use: A Plain-English Guide",
+  "subtitle": "Keep your product photos and receipts accessible across older email clients, print systems, and desktop software.",
+  "description": "Learn how to convert WebP to JPG right in your browser. Protect privacy, handle transparent pixels, and batch process up to 100 images.",
+  "tags": [
+    "small business",
+    "image converter",
+    "file formats",
+    "productivity"
+  ],
+  "tool": "WebP to JPG Converter",
+  "tool_url": "https://denwix.com/webp-to-jpg-converter/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "focus_keyword": "convert WebP to JPG",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "convert WebP to JPG",
+    "density": 0.31,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-14T02:52:11+00:00",
+  "words": 1060,
+  "platform": "netlify",
+  "variant_of": "articles/webp-to-jpg-converter/2026-12-13-how-to-convert-webp-to-jpg-a-complete-beginner-walkthrough",
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "WebP to JPG Converter",
+        "url": "https://denwix.com/webp-to-jpg-converter/"
+      },
+      {
+        "anchor": "WebP to JPG Converter",
+        "url": "https://denwix.com/webp-to-jpg-converter/"
+      },
+      {
+        "anchor": "JPG to WebP Converter",
+        "url": "https://denwix.com/jpg-to-webp-converter/"
+      },
+      {
+        "anchor": "JPG to PNG Converter",
+        "url": "https://denwix.com/jpg-to-png-converter/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "WebP to JPG Converter tool interface on Denwix with main tool area and the Convert to JPG button highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "WebP to JPG Converter working area on Denwix with the Convert to JPG button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "WebP to JPG Converter guide section on Denwix with the \"When A WebP To JPG Converter Is Right\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "WebP to JPG Converter on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
