@@ -77,5 +77,44 @@
       "file": "full-page.png",
       "alt": "WebP to JPG Converter on Denwix: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "title is 66 characters (Yoast prefers 60 or fewer)"
+    ],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for 'convert WebP to JPG': density 0.22%, 4 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.003,
+      "closest": "2026-12-13-how-to-convert-webp-to-jpg-a-complete-beginner-walkthrough",
+      "longest_run_copied_from_site": 0,
+      "overlap_with_site": 0.0
+    },
+    "yoast": {
+      "ok": true,
+      "focus_keyphrase": "convert WebP to JPG",
+      "density": 0.22,
+      "uses": 4,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": true,
+        "meta_length_ok": true
+      },
+      "gaps": [],
+      "warnings": [
+        "title is 66 characters (Yoast prefers 60 or fewer)"
+      ]
+    }
+  }
 }

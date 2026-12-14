@@ -277,6 +277,18 @@
           "path": "articles/audio-to-base64-converter/2026-12-14-using-an-audio-to-base64-converter-in-web-workflows",
           "tries": 1,
           "at": "2026-12-13T21:39:01+00:00"
+        },
+        "hashnode": {
+          "status": "failed",
+          "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 1,
+          "at": "2026-12-14T00:37:41+00:00"
+        },
+        "netlify": {
+          "status": "failed",
+          "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 1,
+          "at": "2026-12-14T00:38:01+00:00"
         }
       },
       "syndication_old": {
@@ -781,6 +793,21 @@
           "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; avoid phrases: seamless",
           "tries": 1,
           "at": "2026-12-13T21:42:36+00:00"
+        },
+        "hashnode": {
+          "status": "failed",
+          "reason": "JSONDecodeError: Expecting ',' delimiter: line 13 column 5626 (char 6174)",
+          "tries": 1,
+          "at": "2026-12-14T00:44:12+00:00"
+        },
+        "netlify": {
+          "status": "published",
+          "url": "https://denwix-tools-blog.netlify.app/avoiding-common-backlink-generator-mistakes/",
+          "id": "avoiding-common-backlink-generator-mistakes",
+          "reason": null,
+          "path": "articles/backlink-maker/2026-12-14-avoiding-common-backlink-generator-mistakes",
+          "tries": 1,
+          "at": "2026-12-14T01:04:06+00:00"
         }
       },
       "syndication_old": {
@@ -940,6 +967,18 @@
           "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses)",
           "tries": 1,
           "at": "2026-12-13T21:48:52+00:00"
+        },
+        "hashnode": {
+          "status": "failed",
+          "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+          "tries": 1,
+          "at": "2026-12-14T01:10:28+00:00"
+        },
+        "netlify": {
+          "status": "failed",
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph",
+          "tries": 1,
+          "at": "2026-12-14T01:28:18+00:00"
         }
       }
     },
@@ -2397,6 +2436,107 @@
         }
       },
       "urls": {}
+    },
+    {
+      "id": "5d6f4ec1c9ae",
+      "tool_url": "https://denwix.com/backlink-maker/",
+      "tool_name": "Free Backlink Generator",
+      "angle": "common mistakes and how to avoid them",
+      "created_at": "2026-12-14T01:03:59+00:00",
+      "published_at": "2026-12-14T01:03:59+00:00",
+      "status": "published",
+      "dry_run": false,
+      "title": "Avoiding Common Backlink Generator Mistakes",
+      "path": "articles/backlink-maker/2026-12-14-avoiding-common-backlink-generator-mistakes",
+      "words": 1494,
+      "screenshots": 4,
+      "tags": [
+        "backlinks",
+        "link building",
+        "html formatting",
+        "seo syntax",
+        "web development"
+      ],
+      "minhash": [
+        11405538826355815,
+        2917943469722084,
+        13875681507863868,
+        2453104685000186,
+        969204433978376,
+        8740102460379029,
+        8461752210112590,
+        9056037981461934,
+        8704474230634356,
+        7544380380508339,
+        5991761200312164,
+        12788886529185642,
+        8320441977501895,
+        661334612564120,
+        522190939086317,
+        5918055419912422,
+        47706397785998519,
+        4263147037338843,
+        725155473380095,
+        3630747594067151,
+        21658466230353068,
+        27083603017930746,
+        6659420514036267,
+        6154355513286986,
+        3068267640097457,
+        7336907964013847,
+        7547619647011987,
+        2746661665418487,
+        4255108972149232,
+        7291478988452054,
+        6471376793063448,
+        6611743889031439,
+        32582567175934469,
+        13518143355159747,
+        13952769413802580,
+        48984122272446447,
+        270738862906478,
+        1284249367090096,
+        4779720561884914,
+        10481308524172796,
+        10561777146559462,
+        6063603418621320,
+        4240846016054082,
+        16705801427333157,
+        10728511992677103,
+        7112211838775106,
+        16261982736007942,
+        2618649074000269,
+        5847841185225180,
+        7921870765528585,
+        14803242598468174,
+        5502860259003770,
+        1321782146376952,
+        9859181927944752,
+        9751615691577928,
+        7494613380725478,
+        7331398963036376,
+        6384335143737336,
+        14350752019873326,
+        4771397234050309,
+        6515848833230945,
+        8929450804060976,
+        9794240617366522,
+        5967585991111653
+      ],
+      "variant_of": "de14b087c16c",
+      "platform": "netlify",
+      "destinations": {
+        "netlify": {
+          "status": "published",
+          "url": "https://denwix-tools-blog.netlify.app/avoiding-common-backlink-generator-mistakes/",
+          "id": "avoiding-common-backlink-generator-mistakes",
+          "reason": null,
+          "style": 2
+        }
+      },
+      "urls": {
+        "netlify": "https://denwix-tools-blog.netlify.app/avoiding-common-backlink-generator-mistakes/"
+      }
     }
   ],
   "daily_promos": [
