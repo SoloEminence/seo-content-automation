@@ -68,5 +68,40 @@
       "file": "full-page.png",
       "alt": "Audio to Base64 Converter on Denwix: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for 'convert audio to base64': density 0.22%, 3 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.004,
+      "closest": "2026-12-13-audio-base64-encoding-issues-common-errors-and-how-to-fix",
+      "longest_run_copied_from_site": 0,
+      "overlap_with_site": 0.0
+    },
+    "yoast": {
+      "ok": true,
+      "focus_keyphrase": "convert audio to base64",
+      "density": 0.22,
+      "uses": 3,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": true,
+        "meta_length_ok": true
+      },
+      "gaps": [],
+      "warnings": []
+    }
+  }
 }
