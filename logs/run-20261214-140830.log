@@ -1,0 +1,5 @@
+2026-12-14T14:08:30Z INFO    [main] Run started (dry_run=False) log=run-20261214-140830.log
+2026-12-14T14:08:46Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-14T14:08:46Z INFO    [scanner] Scan done: 0 pages fetched, 178 tools, 54 site articles
+2026-12-14T14:08:46Z INFO    [scheduler] Articles to create this run: 0
+2026-12-14T14:08:46Z INFO    [main] Nothing to do this run
