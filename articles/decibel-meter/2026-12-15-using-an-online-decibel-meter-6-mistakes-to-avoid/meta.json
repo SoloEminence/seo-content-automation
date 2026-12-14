@@ -1,0 +1,66 @@
+{
+  "title": "Using an Online Decibel Meter: 6 Mistakes to Avoid",
+  "subtitle": "Learn how to test room noise properly with an online decibel meter and avoid inaccurate readings from your laptop or phone microphone.",
+  "description": "Test room sound accurately with an online decibel meter. Avoid common mic setup errors, misread gauges, and false expectations about noise data.",
+  "tags": [
+    "decibel meter",
+    "noise level",
+    "audio testing",
+    "microphone guide"
+  ],
+  "tool": "Decibel Meter",
+  "tool_url": "https://denwix.com/decibel-meter/",
+  "angle": "common mistakes and how to avoid them",
+  "focus_keyword": "online decibel meter",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "online decibel meter",
+    "density": 0.64,
+    "uses": 8,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-14T22:23:49+00:00",
+  "words": 1387,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "online decibel meter",
+        "url": "https://denwix.com/decibel-meter/"
+      },
+      {
+        "anchor": "Decibel Meter",
+        "url": "https://denwix.com/decibel-meter/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Decibel Meter on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Decibel Meter working area on Denwix with the Start the meter button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Decibel Meter guide section on Denwix with the \"Watch the Decibel Meter in Use\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Decibel Meter on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
