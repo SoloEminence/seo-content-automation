@@ -126,8 +126,8 @@
       "note": "dev.to cannot upload images; each article folder is pushed to this public repo first and screenshots are linked from image_base_url. Empty = posts without screenshots."
     },
     "syndication": {
-      "disabled": ["paragraph"],
-      "disabled_note": "paragraph: free plan returns 403 on publish (needs paid Launch plan).",
+      "disabled": ["paragraph", "hashnode"],
+      "disabled_note": "paragraph: free plan returns 403 on publish (needs paid Launch plan). hashnode: API answers 'Publication does not have an active Pro plan' and gql.hashnode.com returns non-JSON.",
       "max_new_articles_per_run": 6,
       "note": "Full-article platforms each get their own Gemini-written article (different angle) that passes the originality and pre-publish checks; Mastodon/Bluesky get a link post to the dev.to article."
     }
