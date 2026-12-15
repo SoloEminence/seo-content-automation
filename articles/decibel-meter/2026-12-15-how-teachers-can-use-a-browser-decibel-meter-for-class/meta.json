@@ -1,0 +1,67 @@
+{
+  "title": "How Teachers Can Use a Browser Decibel Meter for Class",
+  "subtitle": "Track classroom sound levels, test your microphone before online lessons, and manage study spaces directly in your web browser.",
+  "description": "Learn how to use a browser decibel meter to check room noise level, monitor student group work, and test your microphone before online classes.",
+  "tags": [
+    "decibel meter",
+    "classroom management",
+    "audio tools",
+    "teacher resources"
+  ],
+  "tool": "Decibel Meter",
+  "tool_url": "https://denwix.com/decibel-meter/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "focus_keyword": "browser decibel meter",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "browser decibel meter",
+    "density": 0.53,
+    "uses": 7,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-15T06:14:47+00:00",
+  "words": 1460,
+  "platform": "netlify",
+  "variant_of": "articles/decibel-meter/2026-12-15-using-an-online-decibel-meter-6-mistakes-to-avoid",
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "browser decibel meter",
+        "url": "https://denwix.com/decibel-meter/"
+      },
+      {
+        "anchor": "Decibel Meter",
+        "url": "https://denwix.com/decibel-meter/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Decibel Meter on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Decibel Meter working area on Denwix with the Start the meter button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Decibel Meter guide section on Denwix with the \"Watch the Decibel Meter in Use\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Decibel Meter on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
