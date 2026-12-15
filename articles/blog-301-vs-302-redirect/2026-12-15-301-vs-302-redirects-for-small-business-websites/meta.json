@@ -1,0 +1,127 @@
+{
+  "title": "301 vs 302 Redirects for Small Business Websites",
+  "subtitle": "Learn when small business owners should choose permanent or temporary redirects for sales, page updates, and domain changes.",
+  "description": "Understand 301 vs 302 redirects for your website. Learn when to use permanent or temporary redirects for site maintenance and product updates.",
+  "tags": [
+    "301 redirect",
+    "302 redirect",
+    "SEO",
+    "website management",
+    "small business"
+  ],
+  "tool": "301 vs. 302 Redirects",
+  "tool_url": "https://denwix.com/blog/301-vs-302-redirect/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "focus_keyword": "301 vs 302 redirects",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "301 vs 302 redirects",
+    "density": 0.24,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-15T08:01:19+00:00",
+  "words": 1784,
+  "platform": "telegraph",
+  "variant_of": "articles/blog-301-vs-302-redirect/2026-12-15-how-to-use-301-and-302-redirects-in-website-workflows",
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Denwix guide on 301 vs 302 redirects",
+        "url": "https://denwix.com/blog/301-vs-302-redirect/"
+      },
+      {
+        "anchor": "Denwix .htaccess Redirect Generator",
+        "url": "https://denwix.com/htaccess-redirect-generator/"
+      },
+      {
+        "anchor": "Denwix Redirect www To Non www tool",
+        "url": "https://denwix.com/www-redirect-generator/"
+      },
+      {
+        "anchor": "Denwix Redirect Checker",
+        "url": "https://denwix.com/redirect-chain-checker/"
+      },
+      {
+        "anchor": "301 vs. 302 Redirects guide",
+        "url": "https://denwix.com/blog/301-vs-302-redirect/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "",
+        "url": "https://example.com/blog/seo-tips`,",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com/seo-tips`.",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com/alternative-product`",
+        "reason": "bare non-Denwix URL"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "301 vs. 302 Redirects on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "301 vs. 302 Redirects guide section on Denwix with the \"301 and 302 Redirects Side by Side\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "301 vs. 302 Redirects on Denwix: full page view including the tool and its guide"
+    }
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for '301 vs 302 redirects': density 0.24%, 4 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.002,
+      "closest": "2026-12-15-how-to-set-up-http-redirects-a-step-by-step-guide"
+    },
+    "yoast": {
+      "ok": true,
+      "focus_keyphrase": "301 vs 302 redirects",
+      "density": 0.24,
+      "uses": 4,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": true,
+        "meta_length_ok": true
+      },
+      "gaps": [],
+      "warnings": []
+    }
+  }
+}
