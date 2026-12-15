@@ -1,0 +1,68 @@
+{
+  "title": "Browser Decibel Meter: How It Works and What It Measures",
+  "subtitle": "Clear up common misunderstandings about browser audio measuring, privacy, and uncalibrated microphone accuracy.",
+  "description": "Use a free browser decibel meter to monitor sound levels live. Learn what the readings mean and clear up common misconceptions.",
+  "tags": [
+    "decibel meter",
+    "audio testing",
+    "browser tools",
+    "microphone test",
+    "noise measurement"
+  ],
+  "tool": "Decibel Meter",
+  "tool_url": "https://denwix.com/decibel-meter/",
+  "angle": "frequently misunderstood points, clarified",
+  "focus_keyword": "browser decibel meter",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "browser decibel meter",
+    "density": 0.75,
+    "uses": 10,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-15T06:17:10+00:00",
+  "words": 1437,
+  "platform": "telegraph",
+  "variant_of": "articles/decibel-meter/2026-12-15-using-an-online-decibel-meter-6-mistakes-to-avoid",
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "browser decibel meter",
+        "url": "https://denwix.com/decibel-meter/"
+      },
+      {
+        "anchor": "Decibel Meter",
+        "url": "https://denwix.com/decibel-meter/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Decibel Meter on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Decibel Meter working area on Denwix with the Start the meter button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Decibel Meter guide section on Denwix with the \"Watch the Decibel Meter in Use\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Decibel Meter on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
