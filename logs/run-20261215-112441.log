@@ -1,0 +1,38 @@
+2026-12-15T11:24:41Z INFO    [main] Run started (dry_run=False) log=run-20261215-112441.log
+2026-12-15T11:24:58Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-15T11:27:42Z INFO    [scanner] Scan done: 82 pages fetched, 178 tools, 54 site articles
+2026-12-15T11:27:42Z INFO    [main] === Own telegraph article for Decibel Meter | angle: explain the underlying concept, then show how the tool applies it
+2026-12-15T11:33:28Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-15T11:33:28Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.34%, 5 uses)
+2026-12-15T11:38:19Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-15T11:38:20Z INFO    [cover] Cover image saved (39 KB)
+2026-12-15T11:38:27Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-15T11:38:35Z INFO    [main] Own article on telegraph: https://telegra.ph/How-to-Measure-Noise-Level-in-Your-Browser--Denwix-12-15
+2026-12-15T11:38:55Z INFO    [main] === Own wordpress article for Decibel Meter | angle: workflow guide: where this tool fits in a bigger task
+2026-12-15T11:39:03Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 13s
+2026-12-15T11:44:20Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-15T11:44:20Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.26%, 4 uses)
+2026-12-15T11:49:18Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-15T11:49:18Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.37%, 6 uses)
+2026-12-15T11:52:13Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-15T11:52:13Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.44%, 7 uses)
+2026-12-15T11:52:13Z ERROR   [main] Own article for wordpress failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 444, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 360, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/gemini_writer.py", line 326, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.44%, 7 uses)
+2026-12-15T11:52:33Z INFO    [main] === Own netlify article for Decibel Meter | angle: quick checklist for getting good results
+2026-12-15T11:52:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-15T11:55:28Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-15T11:55:28Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.24%, 4 uses)
+2026-12-15T11:59:27Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-15T11:59:27Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
