@@ -1,0 +1,56 @@
+2026-12-15T09:08:22Z INFO    [main] Run started (dry_run=False) log=run-20261215-090822.log
+2026-12-15T09:08:22Z ERROR   [common] Corrupt JSON in /home/runner/work/denwix-content-automation/denwix-content-automation/data/tools.json; using default
+2026-12-15T09:08:38Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-15T09:13:38Z INFO    [scanner] Scan done: 150 pages fetched, 148 tools, 2 site articles
+2026-12-15T09:13:38Z ERROR   [main] Own article for telegraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-15T09:13:58Z ERROR   [main] Own article for wordpress failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-15T09:14:18Z ERROR   [main] Own article for netlify failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-15T09:14:39Z ERROR   [main] Own article for tumblr failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-15T09:14:59Z ERROR   [main] Own article for netlify failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-15T09:15:20Z INFO    [syndication] Cross-posted to mastodon: https://mastodon.social/@denwix/117789564621506507
+2026-12-15T09:15:22Z INFO    [syndication] Cross-posted to bluesky: https://bsky.app/profile/denwix.bsky.social/post/3n4p4gkwwvn2y
+2026-12-15T09:15:22Z ERROR   [main] Own article for telegraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-15T09:15:42Z INFO    [scheduler] Articles to create this run: 0
+2026-12-15T09:15:42Z INFO    [main] Nothing to do this run

@@ -3090,15 +3090,15 @@
         },
         "telegraph": {
           "status": "failed",
-          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.44%, 7 uses)",
-          "tries": 1,
-          "at": "2026-12-15T06:49:35+00:00"
+          "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 2,
+          "at": "2026-12-15T09:13:38+00:00"
         },
         "wordpress": {
           "status": "failed",
-          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.45%, 8 uses)",
-          "tries": 1,
-          "at": "2026-12-15T07:20:50+00:00"
+          "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 2,
+          "at": "2026-12-15T09:13:58+00:00"
         },
         "tumblr": {
           "status": "published",
@@ -3111,9 +3111,9 @@
         },
         "netlify": {
           "status": "failed",
-          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.23%, 3 uses)",
-          "tries": 1,
-          "at": "2026-12-15T07:49:47+00:00"
+          "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 2,
+          "at": "2026-12-15T09:14:18+00:00"
         }
       }
     },
@@ -3275,6 +3275,18 @@
           "path": "articles/blog-301-vs-302-redirect/2026-12-15-redirect-checklist-choosing-between-301-and-302-responses",
           "tries": 1,
           "at": "2026-12-15T08:10:40+00:00"
+        },
+        "tumblr": {
+          "status": "failed",
+          "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 1,
+          "at": "2026-12-15T09:14:39+00:00"
+        },
+        "netlify": {
+          "status": "failed",
+          "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 1,
+          "at": "2026-12-15T09:14:59+00:00"
         }
       }
     },
@@ -3389,7 +3401,33 @@
         "devto": "https://dev.to/denwix/how-to-test-webcam-and-mic-in-your-browser-14m"
       },
       "publish_reason": null,
-      "published_at": "2026-12-14T22:41:03+00:00"
+      "published_at": "2026-12-14T22:41:03+00:00",
+      "syndication": {
+        "mastodon": {
+          "status": "published",
+          "url": "https://mastodon.social/@denwix/117789564621506507",
+          "id": "117789564621506507",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-15T09:15:20.571296+00:00",
+          "style": 4
+        },
+        "bluesky": {
+          "status": "published",
+          "url": "https://bsky.app/profile/denwix.bsky.social/post/3n4p4gkwwvn2y",
+          "id": "at://did:plc:uyzj5dkigpvqgqhnoqeusd4r/app.bsky.feed.post/3n4p4gkwwvn2y",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-15T09:15:22.836988+00:00",
+          "style": 4
+        },
+        "telegraph": {
+          "status": "failed",
+          "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 1,
+          "at": "2026-12-15T09:15:22+00:00"
+        }
+      }
     },
     {
       "id": "c0ceb3038536",
