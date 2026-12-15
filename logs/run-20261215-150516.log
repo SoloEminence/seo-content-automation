@@ -1,0 +1,24 @@
+2026-12-15T15:05:16Z INFO    [main] Run started (dry_run=False) log=run-20261215-150516.log
+2026-12-15T15:05:17Z INFO    [main] === Own telegraph article for Decibel Meter | angle: step-by-step beginner tutorial
+2026-12-15T15:05:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-15T15:05:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-15T15:06:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 43s
+2026-12-15T15:07:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-15T15:08:26Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-15T15:08:26Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-15T15:08:38Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-15T15:09:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-15T15:09:46Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-15T15:11:06Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-15T15:27:32Z ERROR   [gemini] Gemini gemini-3.5-flash failed: RemoteProtocolError None
+2026-12-15T15:27:32Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-15T15:27:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 13s
+2026-12-15T15:27:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-15T15:28:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-15T15:28:51Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-15T15:30:13Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-15T15:36:20Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-15T15:36:32Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-15T15:36:54Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-15T15:37:36Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-15T15:38:58Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
