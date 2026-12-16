@@ -1,0 +1,63 @@
+2026-12-16T16:53:01Z INFO    [main] Run started (dry_run=False) log=run-20261216-165301.log
+2026-12-16T16:53:01Z INFO    [main] === Own wordpress article for Webcam and Mic Test | angle: troubleshooting guide for typical problems
+2026-12-16T16:53:02Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-16T16:53:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-16T16:53:37Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-16T16:54:19Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-16T16:55:39Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-16T16:55:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-16T16:55:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-16T16:56:11Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-16T16:56:53Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-16T16:58:14Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-16T16:58:14Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-16T16:58:27Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-16T16:58:50Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-16T16:59:32Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-16T17:00:54Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-16T17:00:54Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-16T17:00:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-16T17:01:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-16T17:01:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-16T17:02:07Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-16T17:03:29Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-16T17:03:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-16T17:03:41Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-16T17:04:01Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-16T17:04:43Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-16T17:06:05Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-16T17:09:25Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-16T17:09:27Z INFO    [backlinks] Removed link https://denwix.com/speaker-test/ (repeated link)
+2026-12-16T17:09:27Z INFO    [cover] Cover image saved (45 KB)
+2026-12-16T17:09:35Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-16T17:09:50Z INFO    [main] Own article on wordpress: https://mediawizards8.wordpress.com/2026/12/16/troubleshooting-calls-with-a-webcam-and-mic-test/
+2026-12-16T17:10:10Z INFO    [main] === Own tumblr article for Webcam and Mic Test | angle: quick checklist for getting good results
+2026-12-16T17:10:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-16T17:10:20Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-16T17:10:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-16T17:11:24Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-16T17:12:46Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-16T17:12:46Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-16T17:12:59Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-16T17:13:20Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-16T17:14:01Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-16T17:15:22Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-16T17:15:22Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-16T17:15:35Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-16T17:15:58Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-16T17:16:38Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-16T17:18:00Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-16T17:18:00Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_3
+2026-12-16T17:21:48Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-16T17:21:48Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-16T17:24:45Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-16T17:24:46Z INFO    [cover] Cover image saved (43 KB)
+2026-12-16T17:24:53Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-16T17:25:01Z INFO    [main] Own article on tumblr: https://denwix.tumblr.com/post/836178431614009344
+2026-12-16T17:25:21Z INFO    [main] === Own netlify article for Webcam and Mic Test | angle: step-by-step beginner tutorial
+2026-12-16T17:25:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-16T17:25:37Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-16T17:30:17Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-16T17:30:17Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-16T17:30:19Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-16T17:30:31Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 22s
