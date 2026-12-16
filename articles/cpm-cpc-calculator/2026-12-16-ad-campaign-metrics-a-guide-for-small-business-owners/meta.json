@@ -1,0 +1,70 @@
+{
+  "title": "Ad Campaign Metrics: A Guide for Small Business Owners",
+  "subtitle": "Learn how to calculate and interpret CPM, CPC, CTR, and ROAS to evaluate advertising costs with confidence.",
+  "description": "Analyze your ad campaign metrics with the free Denwix calculator. Evaluate CPM, CPC, CTR, ROAS, and profit to verify actual costs before spending.",
+  "tags": [
+    "ad campaign metrics",
+    "CPM calculator",
+    "small business marketing",
+    "advertising budget"
+  ],
+  "tool": "CPM Calculator",
+  "tool_url": "https://denwix.com/cpm-cpc-calculator/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "focus_keyword": "ad campaign metrics",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "ad campaign metrics",
+    "density": 0.56,
+    "uses": 7,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-16T09:37:55+00:00",
+  "words": 1378,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "CPM Calculator",
+        "url": "https://denwix.com/cpm-cpc-calculator/"
+      },
+      {
+        "anchor": "Conversion Rate Calculator",
+        "url": "https://denwix.com/conversion-rate-calculator/"
+      },
+      {
+        "anchor": "CPM Calculator",
+        "url": "https://denwix.com/cpm-cpc-calculator/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "CPM Calculator tool interface on Denwix with main tool area and the Calculate button highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "CPM Calculator working area on Denwix with the Calculate button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "CPM Calculator guide section on Denwix with the \"See the CPM and CPC Calculator at Work, Start to Finish\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "CPM Calculator on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
