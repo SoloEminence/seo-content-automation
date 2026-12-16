@@ -1,0 +1,72 @@
+{
+  "title": "How to Check Camera and Mic Before Online Classes",
+  "subtitle": "A practical walkthrough for teachers to test webcams, check audio levels, and resolve hardware issues before live lessons.",
+  "description": "Learn how to check camera and mic hardware online before teaching a live lesson. Test video lighting, audio levels, and input devices for free.",
+  "tags": [
+    "teaching",
+    "webcam test",
+    "mic test",
+    "remote work",
+    "hardware diagnostic"
+  ],
+  "tool": "Webcam and Mic Test",
+  "tool_url": "https://denwix.com/webcam-mic-test/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "focus_keyword": "check camera and mic",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "check camera and mic",
+    "density": 0.24,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-16T16:45:08+00:00",
+  "words": 1371,
+  "platform": "netlify",
+  "variant_of": "articles/webcam-mic-test/2026-12-15-how-to-test-webcam-and-mic-in-your-browser",
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Webcam and Mic Test",
+        "url": "https://denwix.com/webcam-mic-test/"
+      },
+      {
+        "anchor": "Webcam and Mic Test",
+        "url": "https://denwix.com/webcam-mic-test/"
+      },
+      {
+        "anchor": "Speaker Test",
+        "url": "https://denwix.com/speaker-test/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Webcam and Mic Test on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Webcam and Mic Test working area on Denwix with the Start the test button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Webcam and Mic Test guide section on Denwix with the \"A Quick Walkthrough of the Webcam and Mic Test\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Webcam and Mic Test on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
