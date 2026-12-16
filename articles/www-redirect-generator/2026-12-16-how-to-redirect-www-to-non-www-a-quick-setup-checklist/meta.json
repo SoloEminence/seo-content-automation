@@ -1,0 +1,182 @@
+{
+  "title": "How to Redirect www to Non www: A Quick Setup Checklist",
+  "subtitle": "A step-by-step checklist to consolidate website URLs and force HTTPS in a single server redirect.",
+  "description": "Learn how to redirect www to non www cleanly. Follow this practical checklist to configure single-hop server rules for Apache and Nginx.",
+  "tags": [
+    "web development",
+    "redirects",
+    "apache",
+    "nginx",
+    "seo"
+  ],
+  "tool": "Redirect www To Non www",
+  "tool_url": "https://denwix.com/www-redirect-generator/",
+  "angle": "quick checklist for getting good results",
+  "focus_keyword": "redirect www to non www",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "redirect www to non www",
+    "density": 0.36,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-16T10:00:48+00:00",
+  "words": 1488,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Redirect www To Non www",
+        "url": "https://denwix.com/www-redirect-generator/"
+      },
+      {
+        "anchor": ".htaccess Redirect Generator",
+        "url": "https://denwix.com/htaccess-redirect-generator/"
+      },
+      {
+        "anchor": "Redirect www To Non www",
+        "url": "https://denwix.com/www-redirect-generator/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "",
+        "url": "http://example.com`,",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`,",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://www.example.com`,",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://www.example.com`.",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://www.example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`,",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://www.example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://www.example.com`.",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`.",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://`,",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://www.example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://www.example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://www.example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://www.example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`",
+        "reason": "bare non-Denwix URL"
+      }
+    ]
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Redirect www To Non www tool interface on Denwix with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Redirect www To Non www working area on Denwix with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Redirect www To Non www guide section on Denwix with the \"How the www and Non-www Redirect Generator Works, Step...\"..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Redirect www To Non www on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
