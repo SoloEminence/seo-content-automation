@@ -3860,7 +3860,9 @@
           "reason": null,
           "publish_status": "public",
           "images": true,
-          "check_ok": true
+          "check_ok": true,
+          "body_hash": "be55166e8bc50bba",
+          "checked_hash": true
         }
       },
       "urls": {
@@ -3992,7 +3994,9 @@
           "reason": null,
           "publish_status": "public",
           "images": true,
-          "check_ok": true
+          "check_ok": true,
+          "body_hash": "9510e34b00263cae",
+          "checked_hash": true
         }
       },
       "urls": {
@@ -4093,7 +4097,9 @@
           "reason": null,
           "publish_status": "public",
           "images": true,
-          "check_ok": true
+          "check_ok": true,
+          "body_hash": "1fa40b3671cdcdde",
+          "checked_hash": true
         }
       },
       "urls": {
