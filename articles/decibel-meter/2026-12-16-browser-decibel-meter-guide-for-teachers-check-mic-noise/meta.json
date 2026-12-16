@@ -64,5 +64,44 @@
       "file": "full-page.png",
       "alt": "Decibel Meter on Denwix: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "Yoast SEO: density 0.49% after screenshots were added"
+    ],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for 'browser decibel meter': density 0.49%, 6 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.008,
+      "closest": "2026-12-15-how-teachers-can-use-a-browser-decibel-meter-for-class",
+      "longest_run_copied_from_site": 0,
+      "overlap_with_site": 0.0
+    },
+    "yoast": {
+      "ok": false,
+      "focus_keyphrase": "browser decibel meter",
+      "density": 0.49,
+      "uses": 6,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": false,
+        "meta_length_ok": true
+      },
+      "gaps": [
+        "density_ok"
+      ],
+      "warnings": []
+    }
+  }
 }
