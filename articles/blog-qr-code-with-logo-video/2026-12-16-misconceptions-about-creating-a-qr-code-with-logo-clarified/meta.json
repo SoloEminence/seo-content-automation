@@ -1,0 +1,66 @@
+{
+  "title": "Misconceptions About Creating a QR Code with Logo Clarified",
+  "subtitle": "Learn how error correction, contrast settings, and logo proportions impact mobile readability before printing.",
+  "description": "Clarify common mistakes when designing a QR code with logo. Learn proper logo sizing, error correction levels, and print file formats.",
+  "tags": [
+    "QR Codes",
+    "Graphic Design",
+    "Branding",
+    "Print Preparation"
+  ],
+  "tool": "QR Code with Logo: Full Video Tutorial",
+  "tool_url": "https://denwix.com/blog/qr-code-with-logo-video/",
+  "angle": "frequently misunderstood points, clarified",
+  "focus_keyword": "QR code with logo",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "QR code with logo",
+    "density": 0.43,
+    "uses": 6,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-16T10:07:44+00:00",
+  "words": 1583,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "QR Code with Logo: Full Video Tutorial",
+        "url": "https://denwix.com/blog/qr-code-with-logo-video/"
+      },
+      {
+        "anchor": "QR Code Generator",
+        "url": "https://denwix.com/qr-code-generator/"
+      },
+      {
+        "anchor": "QR Code with Logo: Full Video Tutorial",
+        "url": "https://denwix.com/blog/qr-code-with-logo-video/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "QR Code with Logo: Full Video Tutorial on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "QR Code with Logo: Full Video Tutorial guide section on Denwix with the \"About the QR Code with Logo Tutorial\" heading..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "QR Code with Logo: Full Video Tutorial on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
