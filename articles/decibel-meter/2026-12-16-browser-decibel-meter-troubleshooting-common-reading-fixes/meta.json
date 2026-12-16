@@ -1,0 +1,67 @@
+{
+  "title": "Browser Decibel Meter Troubleshooting: Common Reading Fixes",
+  "subtitle": "Solve microphone permission blocks, unstable values, and calibration offsets when checking room volume.",
+  "description": "Learn how to fix issues with a browser decibel meter. Troubleshoot mic access, frozen needles, and calibration for quick noise level checks.",
+  "tags": [
+    "decibel meter",
+    "microphone troubleshootin",
+    "audio testing",
+    "noise level"
+  ],
+  "tool": "Decibel Meter",
+  "tool_url": "https://denwix.com/decibel-meter/",
+  "angle": "troubleshooting guide for typical problems",
+  "focus_keyword": "browser decibel meter",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "browser decibel meter",
+    "density": 0.63,
+    "uses": 10,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-16T08:13:20+00:00",
+  "words": 1739,
+  "platform": "wordpress",
+  "variant_of": "articles/decibel-meter/2026-12-15-using-an-online-decibel-meter-6-mistakes-to-avoid",
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Decibel Meter",
+        "url": "https://denwix.com/decibel-meter/"
+      },
+      {
+        "anchor": "Decibel Meter",
+        "url": "https://denwix.com/decibel-meter/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Decibel Meter on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Decibel Meter working area on Denwix with the Start the meter button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Decibel Meter guide section on Denwix with the \"Watch the Decibel Meter in Use\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Decibel Meter on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
