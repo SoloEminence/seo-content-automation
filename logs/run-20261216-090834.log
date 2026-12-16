@@ -1,0 +1,283 @@
+2026-12-16T09:08:34Z INFO    [main] Run started (dry_run=False) log=run-20261216-090834.log
+2026-12-16T09:08:34Z ERROR   [common] Corrupt JSON in /home/runner/work/denwix-content-automation/denwix-content-automation/data/tools.json; using default
+2026-12-16T09:08:50Z INFO    [scanner] Discovered 232 relevant URLs
+2026-12-16T09:13:50Z INFO    [scanner] Scan done: 150 pages fetched, 148 tools, 2 site articles
+2026-12-16T09:13:51Z ERROR   [main] Own article for telegraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T09:14:11Z ERROR   [main] Own article for wordpress failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T09:14:31Z ERROR   [main] Own article for netlify failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T09:14:51Z ERROR   [main] Own article for tumblr failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T09:15:11Z ERROR   [main] Own article for netlify failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T09:15:31Z ERROR   [main] Own article for telegraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T09:17:23Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-16T09:17:25Z INFO    [promo] Daily tool post on Mastodon: AVIF to JPG Converter -> https://mastodon.social/@denwix/117795235070246777
+2026-12-16T09:17:25Z INFO    [scheduler] Articles to create this run: 3
+2026-12-16T09:17:25Z INFO    [main] === Base64 Decode and Encode | angle: troubleshooting guide for typical problems
+2026-12-16T09:19:50Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-16T09:19:50Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.25%, 4 uses)
+2026-12-16T09:24:44Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-16T09:24:44Z WARNING [gemini] Draft 2 needs work: Yoast SEO: make the meta description 120-156 characters
+2026-12-16T09:24:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 13s
+2026-12-16T09:25:07Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 23s
+2026-12-16T09:25:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-16T09:26:16Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 4/5 in 80s
+2026-12-16T09:30:25Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 5)
+2026-12-16T09:30:25Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.41%, 6 uses); avoid phrases: seamless
+2026-12-16T09:30:25Z ERROR   [main] Article for Base64 Decode and Encode failed: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.41%, 6 uses); avoid phrases: seamless
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 175, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 360, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/gemini_writer.py", line 326, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.41%, 6 uses); avoid phrases: seamless
+2026-12-16T09:30:45Z INFO    [main] === Screen Resolution Checker | angle: step-by-step beginner tutorial
+2026-12-16T09:30:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-16T09:32:26Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-16T09:32:26Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.44%, 6 uses)
+2026-12-16T09:33:32Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-16T09:33:32Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.37%, 6 uses)
+2026-12-16T09:33:35Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-16T09:37:35Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-16T09:37:35Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.47%, 7 uses)
+2026-12-16T09:37:35Z ERROR   [main] Article for Screen Resolution Checker failed: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.47%, 7 uses)
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 175, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 360, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/gemini_writer.py", line 326, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.47%, 7 uses)
+2026-12-16T09:37:55Z INFO    [main] === CPM Calculator | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-16T09:38:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-16T09:40:51Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-16T09:40:51Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses); avoid phrases: delve
+2026-12-16T09:40:52Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-16T09:41:36Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-16T09:41:36Z WARNING [main] Draft 'Small Business CPM CPC Calculator Guide for Ad Campaigns' too similar to 'the Denwix page (26 words copied in a row)' (attempt 1)
+2026-12-16T09:42:20Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-16T09:42:20Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase (or all its words) in at least two '## ' headings; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.14%, 2 uses)
+2026-12-16T09:42:55Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-16T09:42:55Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.39%, 5 uses)
+2026-12-16T09:43:29Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-16T09:43:37Z INFO    [screenshots] Tool area: button target (Calculate)
+2026-12-16T09:43:38Z INFO    [screenshots] Saved tool-interface.png (109 KB)
+2026-12-16T09:43:38Z INFO    [screenshots] Saved tool-panel.png (90 KB)
+2026-12-16T09:43:39Z INFO    [screenshots] Saved page-guide.png (184 KB)
+2026-12-16T09:43:41Z INFO    [screenshots] Saved full-page.png (1139 KB)
+2026-12-16T09:43:41Z INFO    [cover] Cover image saved (60 KB)
+2026-12-16T09:43:50Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-16T09:43:50Z INFO    [devto] dev.to confirmed article 5281538 (public)
+2026-12-16T09:44:10Z INFO    [main] === Gmail Dot Trick Generator | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-16T09:44:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-16T09:44:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-16T09:44:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-16T09:47:17Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-16T09:47:17Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-16T09:47:18Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-16T09:47:29Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-16T09:47:51Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-16T09:48:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-16T09:49:56Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-16T09:49:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-16T09:50:11Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 2/5 in 20s
+2026-12-16T09:50:34Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 3/5 in 43s
+2026-12-16T09:51:16Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-16T09:52:39Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-16T09:52:40Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-16T09:54:10Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-16T09:54:10Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.37%, 5 uses)
+2026-12-16T09:54:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-16T09:54:23Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-16T09:54:44Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-16T09:55:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-16T09:56:46Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-16T09:56:46Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-16T09:56:57Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-16T09:57:18Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-16T09:57:59Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-16T09:59:20Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-16T09:59:20Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-16T10:00:27Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-16T10:00:28Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-16T10:00:28Z ERROR   [main] Article for Gmail Dot Trick Generator failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 175, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 360, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/gemini_writer.py", line 326, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-16T10:00:48Z INFO    [main] === Redirect www To Non www | angle: quick checklist for getting good results
+2026-12-16T10:00:48Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-16T10:00:59Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-16T10:01:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-16T10:02:01Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-16T10:03:22Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-16T10:03:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-16T10:03:34Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-16T10:03:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-16T10:04:37Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-16T10:05:59Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-16T10:07:04Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link http://example.com`, (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://example.com`, (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link http://www.example.com`, (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://www.example.com`. (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link http://www.example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://example.com`, (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link http://www.example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://www.example.com`. (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://example.com`. (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://`, (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link http://example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link http://www.example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://www.example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link http://example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link http://www.example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://www.example.com` (bare non-Denwix URL)
+2026-12-16T10:07:06Z INFO    [backlinks] Removed link https://example.com` (bare non-Denwix URL)
+2026-12-16T10:07:11Z INFO    [screenshots] Tool area: input target (-)
+2026-12-16T10:07:12Z INFO    [screenshots] Saved tool-interface.png (113 KB)
+2026-12-16T10:07:12Z INFO    [screenshots] Saved tool-panel.png (85 KB)
+2026-12-16T10:07:13Z INFO    [screenshots] Saved page-guide.png (194 KB)
+2026-12-16T10:07:15Z INFO    [screenshots] Saved full-page.png (1288 KB)
+2026-12-16T10:07:15Z INFO    [cover] Cover image saved (61 KB)
+2026-12-16T10:07:24Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-16T10:07:24Z INFO    [devto] dev.to confirmed article 5281759 (public)
+2026-12-16T10:07:44Z INFO    [main] === QR Code with Logo: Full Video Tutorial | angle: frequently misunderstood points, clarified
+2026-12-16T10:07:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-16T10:07:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-16T10:08:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-16T10:09:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-16T10:10:21Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-16T10:10:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-16T10:10:32Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-16T10:10:53Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-16T10:11:35Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-16T10:12:57Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-16T10:15:42Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-16T10:15:42Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-16T10:15:42Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-16T10:15:52Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-16T10:16:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-16T10:16:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-16T10:18:14Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-16T10:18:14Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-16T10:18:26Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-16T10:18:48Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-16T10:19:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-16T10:20:52Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-16T10:23:53Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-16T10:24:04Z INFO    [screenshots] Saved tool-interface.png (177 KB)
+2026-12-16T10:24:05Z INFO    [screenshots] Saved page-guide.png (250 KB)
+2026-12-16T10:24:06Z INFO    [screenshots] Saved full-page.png (1080 KB)
+2026-12-16T10:24:07Z INFO    [cover] Cover image saved (74 KB)
+2026-12-16T10:24:15Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-16T10:24:16Z INFO    [devto] dev.to confirmed article 5281943 (public)
+2026-12-16T10:24:16Z ERROR   [main] Own article for tumblr failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T10:24:36Z ERROR   [main] Own article for netlify failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T10:24:56Z ERROR   [main] Own article for telegraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T10:25:16Z ERROR   [main] Own article for wordpress failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T10:25:36Z ERROR   [main] Own article for tumblr failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T10:25:56Z ERROR   [main] Own article for netlify failed
+Traceback (most recent call last):
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 423, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/denwix-content-automation/denwix-content-automation/src/main.py", line 439, in publish_variant
+    raise RuntimeError("tool no longer in the site scan")
+RuntimeError: tool no longer in the site scan
+2026-12-16T10:26:18Z INFO    [syndication] Cross-posted to mastodon: https://mastodon.social/@denwix/117795505939537814
+2026-12-16T10:26:20Z INFO    [syndication] Cross-posted to bluesky: https://bsky.app/profile/denwix.bsky.social/post/3n4rquehuas2i
+2026-12-16T10:26:20Z INFO    [main] Run finished: 3/3 articles created

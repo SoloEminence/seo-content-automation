@@ -3091,14 +3091,14 @@
         "telegraph": {
           "status": "failed",
           "reason": "RuntimeError: tool no longer in the site scan",
-          "tries": 2,
-          "at": "2026-12-15T09:13:38+00:00"
+          "tries": 3,
+          "at": "2026-12-16T09:13:51+00:00"
         },
         "wordpress": {
           "status": "failed",
           "reason": "RuntimeError: tool no longer in the site scan",
-          "tries": 2,
-          "at": "2026-12-15T09:13:58+00:00"
+          "tries": 3,
+          "at": "2026-12-16T09:14:11+00:00"
         },
         "tumblr": {
           "status": "published",
@@ -3112,8 +3112,8 @@
         "netlify": {
           "status": "failed",
           "reason": "RuntimeError: tool no longer in the site scan",
-          "tries": 2,
-          "at": "2026-12-15T09:14:18+00:00"
+          "tries": 3,
+          "at": "2026-12-16T09:14:31+00:00"
         }
       }
     },
@@ -3279,14 +3279,14 @@
         "tumblr": {
           "status": "failed",
           "reason": "RuntimeError: tool no longer in the site scan",
-          "tries": 1,
-          "at": "2026-12-15T09:14:39+00:00"
+          "tries": 3,
+          "at": "2026-12-16T10:24:16+00:00"
         },
         "netlify": {
           "status": "failed",
           "reason": "RuntimeError: tool no longer in the site scan",
-          "tries": 1,
-          "at": "2026-12-15T09:14:59+00:00"
+          "tries": 3,
+          "at": "2026-12-16T10:24:36+00:00"
         }
       }
     },
@@ -3424,8 +3424,26 @@
         "telegraph": {
           "status": "failed",
           "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 3,
+          "at": "2026-12-16T10:24:56+00:00"
+        },
+        "wordpress": {
+          "status": "failed",
+          "reason": "RuntimeError: tool no longer in the site scan",
           "tries": 1,
-          "at": "2026-12-15T09:15:22+00:00"
+          "at": "2026-12-16T10:25:16+00:00"
+        },
+        "tumblr": {
+          "status": "failed",
+          "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 1,
+          "at": "2026-12-16T10:25:36+00:00"
+        },
+        "netlify": {
+          "status": "failed",
+          "reason": "RuntimeError: tool no longer in the site scan",
+          "tries": 1,
+          "at": "2026-12-16T10:25:56+00:00"
         }
       }
     },
@@ -3729,6 +3747,360 @@
       "urls": {
         "wordpress": "https://mediawizards8.wordpress.com/2026/12/15/redirect-checklist-choosing-between-301-and-302-responses/"
       }
+    },
+    {
+      "id": "fa645bf9acdf",
+      "tool_url": "https://denwix.com/base64-encode-decode/",
+      "tool_name": "Base64 Decode and Encode",
+      "angle": "troubleshooting guide for typical problems",
+      "created_at": "2026-12-16T09:17:25+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.41%, 6 uses); avoid phrases: seamless"
+    },
+    {
+      "id": "63121640f5ab",
+      "tool_url": "https://denwix.com/screen-resolution-checker/",
+      "tool_name": "Screen Resolution Checker",
+      "angle": "step-by-step beginner tutorial",
+      "created_at": "2026-12-16T09:30:45+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.47%, 7 uses)"
+    },
+    {
+      "id": "581109c3cb6c",
+      "tool_url": "https://denwix.com/cpm-cpc-calculator/",
+      "tool_name": "CPM Calculator",
+      "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+      "created_at": "2026-12-16T09:37:55+00:00",
+      "status": "published",
+      "dry_run": false,
+      "title": "Ad Campaign Metrics: A Guide for Small Business Owners",
+      "path": "articles/cpm-cpc-calculator/2026-12-16-ad-campaign-metrics-a-guide-for-small-business-owners",
+      "words": 1378,
+      "screenshots": 4,
+      "minhash": [
+        3478168114580423,
+        4918869707314021,
+        5769235331890011,
+        7010481068040542,
+        26462688169514471,
+        16219793549284198,
+        465854636383655,
+        2291373393479476,
+        35592237354699699,
+        14799800780158882,
+        1126023200325750,
+        9248797251281423,
+        16412203626787348,
+        7356606146322585,
+        1271209068901651,
+        32882083222485469,
+        3917396249199122,
+        23383503058222002,
+        22050324513366693,
+        14501292195553703,
+        2442181706558166,
+        1753249056842057,
+        24092851913545279,
+        6917730219517659,
+        3752314685328039,
+        19995182157774523,
+        32319753888512550,
+        3225436349500094,
+        2894619893876355,
+        7608104645059589,
+        5712153012031571,
+        18889510693611908,
+        6455117907369088,
+        16067168320649597,
+        5279780455803634,
+        23278178770702780,
+        26784599971111517,
+        13160290185551492,
+        21597851015953569,
+        12444822303176405,
+        11048364401226203,
+        12953435874422918,
+        10681153290475604,
+        16200481378881967,
+        5373785015853231,
+        30260656148480435,
+        20892738558441607,
+        9379436253302575,
+        1786957016351203,
+        6735672643439693,
+        7242905408682405,
+        1613665830688245,
+        322080220388928,
+        7825958005739305,
+        19460868266749878,
+        30207687314166353,
+        14510499321431584,
+        2226938622709703,
+        33667667402726913,
+        37855260145023934,
+        16326937049878766,
+        2829577148862342,
+        26273221321723919,
+        2256619986612085
+      ],
+      "tags": [
+        "ad campaign metrics",
+        "CPM calculator",
+        "small business marketing",
+        "advertising budget"
+      ],
+      "destinations": {
+        "devto": {
+          "status": "published",
+          "url": "https://dev.to/denwix/ad-campaign-metrics-a-guide-for-small-business-owners-5eji",
+          "id": "5281538",
+          "reason": null,
+          "publish_status": "public",
+          "images": true,
+          "check_ok": true
+        }
+      },
+      "urls": {
+        "devto": "https://dev.to/denwix/ad-campaign-metrics-a-guide-for-small-business-owners-5eji"
+      },
+      "publish_reason": null,
+      "published_at": "2026-12-16T09:43:50+00:00",
+      "syndication": {
+        "mastodon": {
+          "status": "published",
+          "url": "https://mastodon.social/@denwix/117795505939537814",
+          "id": "117795505939537814",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-16T10:26:18.006458+00:00",
+          "style": 4
+        },
+        "bluesky": {
+          "status": "published",
+          "url": "https://bsky.app/profile/denwix.bsky.social/post/3n4rquehuas2i",
+          "id": "at://did:plc:uyzj5dkigpvqgqhnoqeusd4r/app.bsky.feed.post/3n4rquehuas2i",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-16T10:26:20.060953+00:00",
+          "style": 4
+        }
+      }
+    },
+    {
+      "id": "260bd2f429c1",
+      "tool_url": "https://denwix.com/gmail-variations-generator/",
+      "tool_name": "Gmail Dot Trick Generator",
+      "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+      "created_at": "2026-12-16T09:44:10+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph"
+    },
+    {
+      "id": "78fd7ce11cdd",
+      "tool_url": "https://denwix.com/www-redirect-generator/",
+      "tool_name": "Redirect www To Non www",
+      "angle": "quick checklist for getting good results",
+      "created_at": "2026-12-16T10:00:48+00:00",
+      "status": "published",
+      "dry_run": false,
+      "title": "How to Redirect www to Non www: A Quick Setup Checklist",
+      "path": "articles/www-redirect-generator/2026-12-16-how-to-redirect-www-to-non-www-a-quick-setup-checklist",
+      "words": 1488,
+      "screenshots": 4,
+      "minhash": [
+        17540410217545199,
+        3366959950589649,
+        1696999144638624,
+        1559839404334519,
+        6865324571661653,
+        2853698982958175,
+        36429192074162100,
+        12769092375088131,
+        15997149176290360,
+        26355513179899171,
+        4707436045535211,
+        7151998077080397,
+        128997091791509,
+        821525342351945,
+        3069030254071207,
+        9915551530425858,
+        17790669724521998,
+        5902420091478658,
+        67144049408095480,
+        6569357758376860,
+        4948516548416543,
+        10019335928035479,
+        76783178448986750,
+        15709096309851437,
+        2550396888653833,
+        16066204791061252,
+        1174655274182621,
+        14073038160153890,
+        7005978826070684,
+        9883734399007560,
+        45103155259209688,
+        11105184717792559,
+        24243146864710164,
+        554396131607752,
+        21901494467100113,
+        39584654863876224,
+        1258037381495320,
+        19818946630468243,
+        313601845279800,
+        1425636149357729,
+        880181807134795,
+        1067781433412560,
+        19612219017160713,
+        328042110607571,
+        9168211835294232,
+        18738919905446196,
+        19729696934335541,
+        15805446932551066,
+        14928206382347278,
+        16520165287232160,
+        1278106828098914,
+        9006977571615007,
+        2415791467713271,
+        247248018481539,
+        2726342102991201,
+        5862103071139329,
+        14293638991100640,
+        9675089962778948,
+        9554299383757236,
+        131878036955611,
+        8771896612590034,
+        7292708648686531,
+        6267512177732108,
+        18156526266318462
+      ],
+      "tags": [
+        "web development",
+        "redirects",
+        "apache",
+        "nginx",
+        "seo"
+      ],
+      "destinations": {
+        "devto": {
+          "status": "published",
+          "url": "https://dev.to/denwix/how-to-redirect-www-to-non-www-a-quick-setup-checklist-38dj",
+          "id": "5281759",
+          "reason": null,
+          "publish_status": "public",
+          "images": true,
+          "check_ok": true
+        }
+      },
+      "urls": {
+        "devto": "https://dev.to/denwix/how-to-redirect-www-to-non-www-a-quick-setup-checklist-38dj"
+      },
+      "publish_reason": null,
+      "published_at": "2026-12-16T10:07:24+00:00"
+    },
+    {
+      "id": "d2095279442c",
+      "tool_url": "https://denwix.com/blog/qr-code-with-logo-video/",
+      "tool_name": "QR Code with Logo: Full Video Tutorial",
+      "angle": "frequently misunderstood points, clarified",
+      "created_at": "2026-12-16T10:07:44+00:00",
+      "status": "published",
+      "dry_run": false,
+      "title": "Misconceptions About Creating a QR Code with Logo Clarified",
+      "path": "articles/blog-qr-code-with-logo-video/2026-12-16-misconceptions-about-creating-a-qr-code-with-logo-clarified",
+      "words": 1583,
+      "screenshots": 3,
+      "minhash": [
+        8092260599343101,
+        10107311955419487,
+        6263150559939993,
+        2170839209900145,
+        10895149042608693,
+        9908372346026456,
+        14394450061542087,
+        37488531599318764,
+        3091246438257752,
+        177111629659184,
+        793605567556098,
+        57174112933201397,
+        58760270221057730,
+        12381451274302399,
+        4430656196086307,
+        3677513911225561,
+        1728546185430106,
+        11633759517884526,
+        10140704238515921,
+        7770022472133489,
+        30293015256721455,
+        1622027172852843,
+        2459433381861439,
+        1585590510531066,
+        522402637741395,
+        7493670856712186,
+        4955386494593814,
+        6684088674645530,
+        33252016080764805,
+        8045959874071348,
+        1444965760794354,
+        6213924168040681,
+        22585264964032219,
+        1177263943086835,
+        7512056487077679,
+        7537108242860274,
+        2555626988153111,
+        6099310620582441,
+        14358869445227291,
+        4448457991191283,
+        23218967826546195,
+        106804047463558982,
+        32744126868294322,
+        36953441002894649,
+        1204071734140065,
+        8080981255766943,
+        25284583000434200,
+        50594396615980927,
+        8758233181249306,
+        5652178004496712,
+        3238642325293140,
+        3255470848553389,
+        3633162244697518,
+        2147331376186039,
+        8881966100957510,
+        1232921491793096,
+        6681108373643481,
+        10279895594965333,
+        36650517816778194,
+        3631903127055361,
+        4641541443469809,
+        6048842963135562,
+        10680225494163047,
+        30378082966933272
+      ],
+      "tags": [
+        "QR Codes",
+        "Graphic Design",
+        "Branding",
+        "Print Preparation"
+      ],
+      "destinations": {
+        "devto": {
+          "status": "published",
+          "url": "https://dev.to/denwix/misconceptions-about-creating-a-qr-code-with-logo-clarified-424p",
+          "id": "5281943",
+          "reason": null,
+          "publish_status": "public",
+          "images": true,
+          "check_ok": true
+        }
+      },
+      "urls": {
+        "devto": "https://dev.to/denwix/misconceptions-about-creating-a-qr-code-with-logo-clarified-424p"
+      },
+      "publish_reason": null,
+      "published_at": "2026-12-16T10:24:16+00:00"
     }
   ],
   "daily_promos": [
@@ -3764,6 +4136,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-14T22:20:46+00:00"
+    },
+    {
+      "date": "2026-12-16",
+      "url": "https://denwix.com/avif-to-jpg-converter/",
+      "name": "AVIF to JPG Converter",
+      "status": "published",
+      "id": "117795235070246777",
+      "post_url": "https://mastodon.social/@denwix/117795235070246777",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-16T09:17:25+00:00"
     }
   ]
 }
