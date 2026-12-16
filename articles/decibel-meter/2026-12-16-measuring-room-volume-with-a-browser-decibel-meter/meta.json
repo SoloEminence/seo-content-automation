@@ -1,0 +1,102 @@
+{
+  "title": "Measuring Room Volume with a Browser Decibel Meter",
+  "subtitle": "Understand how web-based audio analysis works and how to monitor ambient noise using your microphone.",
+  "description": "Learn how to use a browser decibel meter to check sound levels in your room using your mic without uploading any audio or signing up.",
+  "tags": [
+    "decibel meter",
+    "sound measurement",
+    "audio testing",
+    "browser tools"
+  ],
+  "tool": "Decibel Meter",
+  "tool_url": "https://denwix.com/decibel-meter/",
+  "angle": "explain the underlying concept, then show how the tool applies it",
+  "focus_keyword": "browser decibel meter",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "browser decibel meter",
+    "density": 0.58,
+    "uses": 8,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-16T07:06:25+00:00",
+  "words": 1535,
+  "platform": "netlify",
+  "variant_of": "articles/decibel-meter/2026-12-15-using-an-online-decibel-meter-6-mistakes-to-avoid",
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Decibel Meter",
+        "url": "https://denwix.com/decibel-meter/"
+      },
+      {
+        "anchor": "Decibel Meter",
+        "url": "https://denwix.com/decibel-meter/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Decibel Meter on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Decibel Meter working area on Denwix with the Start the meter button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Decibel Meter guide section on Denwix with the \"Watch the Decibel Meter in Use\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Decibel Meter on Denwix: full page view including the tool and its guide"
+    }
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for 'browser decibel meter': density 0.57%, 8 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.005,
+      "closest": "2026-12-16-browser-decibel-meter-guide-for-teachers-check-mic-noise"
+    },
+    "yoast": {
+      "ok": true,
+      "focus_keyphrase": "browser decibel meter",
+      "density": 0.57,
+      "uses": 8,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": true,
+        "meta_length_ok": true
+      },
+      "gaps": [],
+      "warnings": []
+    }
+  }
+}
