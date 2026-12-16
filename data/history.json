@@ -3429,21 +3429,24 @@
         },
         "wordpress": {
           "status": "failed",
-          "reason": "RuntimeError: tool no longer in the site scan",
-          "tries": 1,
-          "at": "2026-12-16T10:25:16+00:00"
+          "reason": "RuntimeError: could not produce a non-duplicate article",
+          "tries": 2,
+          "at": "2026-12-16T19:35:56+00:00"
         },
         "tumblr": {
           "status": "failed",
-          "reason": "RuntimeError: tool no longer in the site scan",
-          "tries": 1,
-          "at": "2026-12-16T10:25:36+00:00"
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph",
+          "tries": 2,
+          "at": "2026-12-16T19:48:29+00:00"
         },
         "netlify": {
-          "status": "failed",
-          "reason": "RuntimeError: tool no longer in the site scan",
-          "tries": 1,
-          "at": "2026-12-16T10:25:56+00:00"
+          "status": "published",
+          "url": "https://denwix-tools-blog.netlify.app/webcam-and-mic-test-quick-checklist-for-clear-calls/",
+          "id": "webcam-and-mic-test-quick-checklist-for-clear-calls",
+          "reason": null,
+          "path": "articles/webcam-mic-test/2026-12-17-webcam-and-mic-test-quick-checklist-for-clear-calls",
+          "tries": 2,
+          "at": "2026-12-16T20:03:35+00:00"
         }
       }
     },
@@ -3888,6 +3891,24 @@
           "tries": 1,
           "at": "2026-12-16T10:26:20.060953+00:00",
           "style": 4
+        },
+        "telegraph": {
+          "status": "failed",
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph",
+          "tries": 1,
+          "at": "2026-12-16T20:26:15+00:00"
+        },
+        "wordpress": {
+          "status": "failed",
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.4%, 6 uses)",
+          "tries": 1,
+          "at": "2026-12-16T20:36:28+00:00"
+        },
+        "tumblr": {
+          "status": "failed",
+          "reason": "JSONDecodeError: Expecting ',' delimiter: line 12 column 7996 (char 8485)",
+          "tries": 1,
+          "at": "2026-12-16T20:42:59+00:00"
         }
       }
     },
@@ -4107,6 +4128,106 @@
       },
       "publish_reason": null,
       "published_at": "2026-12-16T10:24:16+00:00"
+    },
+    {
+      "id": "912abeabb61a",
+      "tool_url": "https://denwix.com/webcam-mic-test/",
+      "tool_name": "Webcam and Mic Test",
+      "angle": "quick checklist for getting good results",
+      "created_at": "2026-12-16T20:03:28+00:00",
+      "published_at": "2026-12-16T20:03:28+00:00",
+      "status": "published",
+      "dry_run": false,
+      "title": "Webcam and Mic Test: Quick Checklist for Clear Calls",
+      "path": "articles/webcam-mic-test/2026-12-17-webcam-and-mic-test-quick-checklist-for-clear-calls",
+      "words": 1551,
+      "screenshots": 4,
+      "tags": [
+        "webcam test",
+        "mic test",
+        "hardware check",
+        "browser tools"
+      ],
+      "minhash": [
+        7901993424319310,
+        9250815397154797,
+        10659321148713365,
+        11231765474722705,
+        1932554728474439,
+        6106343206242266,
+        10488943696704256,
+        5133270725097021,
+        39831254581180417,
+        39011293928332631,
+        5802991038696715,
+        20384451109379864,
+        8620800306361030,
+        1740060141806842,
+        574471352127709,
+        21640562335073946,
+        49787605666646,
+        1980009828430680,
+        1937176765046478,
+        7360757597207793,
+        36619524291628575,
+        8248250382130753,
+        7194839276699897,
+        6500706550655664,
+        1236923741727237,
+        25656199056905083,
+        2517162337970095,
+        7998237484117046,
+        20766830819768,
+        36436231848574984,
+        38148909123033357,
+        23861244772808717,
+        14034823701708403,
+        13637842201883296,
+        23552491564533067,
+        795489129015714,
+        7066588846126068,
+        4795822453570242,
+        10471492724957450,
+        16752054699820499,
+        6385604406139608,
+        8456759241937860,
+        1183553469102472,
+        5763883373409201,
+        1196081824536187,
+        4257371450271260,
+        8550307349288917,
+        4973467540577122,
+        15185602014895573,
+        1723176909281873,
+        7519710744256119,
+        3613451199145563,
+        2282648610146160,
+        54662174645001942,
+        1042735512170637,
+        10107970597219160,
+        26611483832568783,
+        6648605886714482,
+        13648361264438684,
+        30069528240153421,
+        9773465606847375,
+        6036503855923436,
+        18155800538513110,
+        31942819119103377
+      ],
+      "variant_of": "9a8ea5139172",
+      "platform": "netlify",
+      "destinations": {
+        "netlify": {
+          "status": "published",
+          "url": "https://denwix-tools-blog.netlify.app/webcam-and-mic-test-quick-checklist-for-clear-calls/",
+          "id": "webcam-and-mic-test-quick-checklist-for-clear-calls",
+          "reason": null,
+          "style": 2
+        }
+      },
+      "urls": {
+        "netlify": "https://denwix-tools-blog.netlify.app/webcam-and-mic-test-quick-checklist-for-clear-calls/"
+      }
     }
   ],
   "daily_promos": [
@@ -4153,6 +4274,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-16T09:17:25+00:00"
+    },
+    {
+      "date": "2026-12-17",
+      "url": "https://denwix.com/avif-to-png-converter/",
+      "name": "AVIF to PNG Converter",
+      "status": "published",
+      "id": "117797959281380705",
+      "post_url": "https://mastodon.social/@denwix/117797959281380705",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-16T20:50:13+00:00"
     }
   ]
 }
