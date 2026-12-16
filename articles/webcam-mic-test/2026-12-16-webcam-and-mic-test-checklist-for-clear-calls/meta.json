@@ -1,0 +1,67 @@
+{
+  "title": "Webcam and Mic Test Checklist for Clear Calls",
+  "subtitle": "A quick pre-call checklist to verify your camera feed, microphone input levels, and device settings before your meeting.",
+  "description": "Run this quick webcam and mic test checklist before your next call to verify your video feed, mic input level, and browser hardware permissions.",
+  "tags": [
+    "webcam test",
+    "microphone test",
+    "video calls",
+    "hardware checklist"
+  ],
+  "tool": "Webcam and Mic Test",
+  "tool_url": "https://denwix.com/webcam-mic-test/",
+  "angle": "quick checklist for getting good results",
+  "focus_keyword": "webcam and mic test",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "webcam and mic test",
+    "density": 0.26,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-16T17:24:46+00:00",
+  "words": 1666,
+  "platform": "tumblr",
+  "variant_of": "articles/webcam-mic-test/2026-12-15-how-to-test-webcam-and-mic-in-your-browser",
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Webcam and Mic Test",
+        "url": "https://denwix.com/webcam-mic-test/"
+      },
+      {
+        "anchor": "Speaker Test",
+        "url": "https://denwix.com/speaker-test/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Webcam and Mic Test on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Webcam and Mic Test working area on Denwix with the Start the test button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Webcam and Mic Test guide section on Denwix with the \"A Quick Walkthrough of the Webcam and Mic Test\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Webcam and Mic Test on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
