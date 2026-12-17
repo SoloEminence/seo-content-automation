@@ -1,0 +1,80 @@
+{
+  "title": "On Page SEO Checker Misconceptions: How Technical Audits Work",
+  "subtitle": "Clarifying how single-page technical analysis, scoring models, and server checks operate without confusing metrics.",
+  "description": "Learn how an on page SEO checker analyzes single URLs, builds grades across six groups, and handles technical issues without backlink metrics.",
+  "tags": [
+    "SEO Audit",
+    "On Page SEO",
+    "Technical SEO",
+    "Web Development"
+  ],
+  "tool": "SEO Checker",
+  "tool_url": "https://denwix.com/seo-checker/",
+  "angle": "frequently misunderstood points, clarified",
+  "focus_keyword": "on page SEO checker",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "on page SEO checker",
+    "density": 0.21,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": [
+      "title is 61 characters (Yoast prefers 60 or fewer)"
+    ]
+  },
+  "generated_at": "2026-12-17T10:11:20+00:00",
+  "words": 1637,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "SEO Checker",
+        "url": "https://denwix.com/seo-checker/"
+      },
+      {
+        "anchor": "SEO Checker",
+        "url": "https://denwix.com/seo-checker/"
+      },
+      {
+        "anchor": "H1 Checker",
+        "url": "https://denwix.com/heading-tag-analyzer/"
+      },
+      {
+        "anchor": "Redirect Checker",
+        "url": "https://denwix.com/redirect-chain-checker/"
+      },
+      {
+        "anchor": "Keyword Density Checker",
+        "url": "https://denwix.com/keyword-density-checker/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "SEO Checker tool interface on Denwix with main tool area and the Check this page button highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "SEO Checker working area on Denwix with the Check this page button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "SEO Checker guide section on Denwix with the \"The SEO Checker in Action\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "SEO Checker on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
