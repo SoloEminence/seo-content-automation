@@ -3893,28 +3893,31 @@
           "style": 4
         },
         "telegraph": {
-          "status": "failed",
-          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph",
-          "tries": 2,
-          "at": "2026-12-17T09:35:27+00:00"
+          "status": "published",
+          "url": "https://telegra.ph/Ad-Campaign-Math-How-to-Use-a-CPM-Calculator-12-17",
+          "id": "Ad-Campaign-Math-How-to-Use-a-CPM-Calculator-12-17",
+          "reason": null,
+          "path": "articles/cpm-cpc-calculator/2026-12-17-ad-campaign-math-how-to-use-a-cpm-calculator",
+          "tries": 3,
+          "at": "2026-12-17T11:43:05+00:00"
         },
         "wordpress": {
           "status": "failed",
-          "reason": "RuntimeError: could not produce a non-duplicate article",
-          "tries": 2,
-          "at": "2026-12-17T09:51:03+00:00"
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.4%, 6 uses)",
+          "tries": 3,
+          "at": "2026-12-17T11:48:50+00:00"
         },
         "tumblr": {
           "status": "failed",
-          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase (or all its words) in at least two '## ' headings; use the focus keyphrase naturally 3",
-          "tries": 2,
-          "at": "2026-12-17T09:59:30+00:00"
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.21%, 3 uses)",
+          "tries": 3,
+          "at": "2026-12-17T12:06:27+00:00"
         },
         "netlify": {
           "status": "failed",
-          "reason": "GeminiError: Gemini response was not JSON",
-          "tries": 1,
-          "at": "2026-12-17T10:10:55+00:00"
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph",
+          "tries": 2,
+          "at": "2026-12-17T12:29:47+00:00"
         }
       }
     },
@@ -4049,6 +4052,18 @@
           "tries": 1,
           "at": "2026-12-17T10:11:20.225672+00:00",
           "style": 4
+        },
+        "telegraph": {
+          "status": "failed",
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph",
+          "tries": 1,
+          "at": "2026-12-17T12:44:54+00:00"
+        },
+        "wordpress": {
+          "status": "failed",
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph",
+          "tries": 1,
+          "at": "2026-12-17T13:08:12+00:00"
         }
       }
     },
@@ -4253,6 +4268,107 @@
       },
       "urls": {
         "netlify": "https://denwix-tools-blog.netlify.app/webcam-and-mic-test-quick-checklist-for-clear-calls/"
+      }
+    },
+    {
+      "id": "45a278a588f0",
+      "tool_url": "https://denwix.com/cpm-cpc-calculator/",
+      "tool_name": "CPM Calculator",
+      "angle": "frequently misunderstood points, clarified",
+      "created_at": "2026-12-17T11:42:59+00:00",
+      "published_at": "2026-12-17T11:42:59+00:00",
+      "status": "published",
+      "dry_run": false,
+      "title": "Ad Campaign Math: How to Use a CPM Calculator",
+      "path": "articles/cpm-cpc-calculator/2026-12-17-ad-campaign-math-how-to-use-a-cpm-calculator",
+      "words": 1591,
+      "screenshots": 4,
+      "tags": [
+        "CPM Calculator",
+        "Ad Metrics",
+        "CPC",
+        "Marketing Math",
+        "ROAS"
+      ],
+      "minhash": [
+        1095032405849283,
+        532816433362620,
+        2340638685944916,
+        3615205105772724,
+        58484334042791903,
+        11391029278425851,
+        7885310325531641,
+        7015013840426545,
+        19154270491157146,
+        27172673826134297,
+        2820085020075448,
+        8478533818524648,
+        5660978271928691,
+        36161208294917896,
+        8184688060784202,
+        13304732955440109,
+        2774627222596458,
+        56826897998240603,
+        1965114017914303,
+        773562228444512,
+        2212264272472512,
+        2520764227342780,
+        608466114518034,
+        20159561989142805,
+        1014471980872778,
+        2071310419525751,
+        12863029506694135,
+        49985269677677341,
+        3381286627411825,
+        31080936009467,
+        5921592500227739,
+        555422825817867,
+        14738429347011250,
+        8360653072688860,
+        34699326197117721,
+        11311857613392095,
+        9639867675538751,
+        10246407506119087,
+        107837493270922,
+        17239818543875905,
+        24681620035269933,
+        1384031675651034,
+        23706383967911768,
+        2619374529116830,
+        6227102184042448,
+        12241007372207311,
+        19531209070564995,
+        17791493839176077,
+        4717305134601150,
+        3951119090289041,
+        26043556323479803,
+        316656023653791,
+        5263222042629697,
+        8333650739215931,
+        30113228633054999,
+        765925130661491,
+        13351333612992536,
+        18638756197515318,
+        1363979020956354,
+        23511347857644824,
+        4896047699488958,
+        1712215796439092,
+        14912067954892435,
+        49316301518855502
+      ],
+      "variant_of": "581109c3cb6c",
+      "platform": "telegraph",
+      "destinations": {
+        "telegraph": {
+          "status": "published",
+          "url": "https://telegra.ph/Ad-Campaign-Math-How-to-Use-a-CPM-Calculator-12-17",
+          "id": "Ad-Campaign-Math-How-to-Use-a-CPM-Calculator-12-17",
+          "reason": null,
+          "style": 2
+        }
+      },
+      "urls": {
+        "telegraph": "https://telegra.ph/Ad-Campaign-Math-How-to-Use-a-CPM-Calculator-12-17"
       }
     }
   ],
