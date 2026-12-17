@@ -3429,15 +3429,15 @@
         },
         "wordpress": {
           "status": "failed",
-          "reason": "RuntimeError: could not produce a non-duplicate article",
-          "tries": 2,
-          "at": "2026-12-16T19:35:56+00:00"
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph",
+          "tries": 3,
+          "at": "2026-12-17T09:23:41+00:00"
         },
         "tumblr": {
           "status": "failed",
-          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph",
-          "tries": 2,
-          "at": "2026-12-16T19:48:29+00:00"
+          "reason": "ValueError: Primary tool URL is not reachable: https://denwix.com/webcam-mic-test/",
+          "tries": 3,
+          "at": "2026-12-17T09:28:33+00:00"
         },
         "netlify": {
           "status": "published",
@@ -3895,20 +3895,26 @@
         "telegraph": {
           "status": "failed",
           "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph",
-          "tries": 1,
-          "at": "2026-12-16T20:26:15+00:00"
+          "tries": 2,
+          "at": "2026-12-17T09:35:27+00:00"
         },
         "wordpress": {
           "status": "failed",
-          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.4%, 6 uses)",
-          "tries": 1,
-          "at": "2026-12-16T20:36:28+00:00"
+          "reason": "RuntimeError: could not produce a non-duplicate article",
+          "tries": 2,
+          "at": "2026-12-17T09:51:03+00:00"
         },
         "tumblr": {
           "status": "failed",
-          "reason": "JSONDecodeError: Expecting ',' delimiter: line 12 column 7996 (char 8485)",
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase (or all its words) in at least two '## ' headings; use the focus keyphrase naturally 3",
+          "tries": 2,
+          "at": "2026-12-17T09:59:30+00:00"
+        },
+        "netlify": {
+          "status": "failed",
+          "reason": "GeminiError: Gemini response was not JSON",
           "tries": 1,
-          "at": "2026-12-16T20:42:59+00:00"
+          "at": "2026-12-17T10:10:55+00:00"
         }
       }
     },
@@ -4024,7 +4030,27 @@
         "devto": "https://dev.to/denwix/how-to-redirect-www-to-non-www-a-quick-setup-checklist-38dj"
       },
       "publish_reason": null,
-      "published_at": "2026-12-16T10:07:24+00:00"
+      "published_at": "2026-12-16T10:07:24+00:00",
+      "syndication": {
+        "mastodon": {
+          "status": "published",
+          "url": "https://mastodon.social/@denwix/117801109306526580",
+          "id": "117801109306526580",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-17T10:11:18.505087+00:00",
+          "style": 4
+        },
+        "bluesky": {
+          "status": "published",
+          "url": "https://bsky.app/profile/denwix.bsky.social/post/3n4uaihu4go2x",
+          "id": "at://did:plc:uyzj5dkigpvqgqhnoqeusd4r/app.bsky.feed.post/3n4uaihu4go2x",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-17T10:11:20.225672+00:00",
+          "style": 4
+        }
+      }
     },
     {
       "id": "d2095279442c",
