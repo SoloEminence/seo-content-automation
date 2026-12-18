@@ -1,0 +1,67 @@
+{
+  "title": "QR Code with Logo: Setup and Error Correction Guide",
+  "subtitle": "Understand how error correction allows embedded logos, safe sizing limits, and high-contrast styling for scannable codes.",
+  "description": "Learn how to build a reliable QR code with logo using proper error correction levels, safe sizing, high contrast, and clean vector export.",
+  "tags": [
+    "QR Code",
+    "Design",
+    "Vector Graphics",
+    "Branding"
+  ],
+  "tool": "QR Code with Logo: Full Video Tutorial",
+  "tool_url": "https://denwix.com/blog/qr-code-with-logo-video/",
+  "angle": "explain the underlying concept, then show how the tool applies it",
+  "focus_keyword": "QR code with logo",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "QR code with logo",
+    "density": 0.3,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-18T09:52:52+00:00",
+  "words": 1779,
+  "platform": "telegraph",
+  "variant_of": "articles/blog-qr-code-with-logo-video/2026-12-16-misconceptions-about-creating-a-qr-code-with-logo-clarified",
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "QR Code with Logo: Full Video Tutorial",
+        "url": "https://denwix.com/blog/qr-code-with-logo-video/"
+      },
+      {
+        "anchor": "QR Code Generator",
+        "url": "https://denwix.com/qr-code-generator/"
+      },
+      {
+        "anchor": "Color Code Picker",
+        "url": "https://denwix.com/color-code-picker/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "QR Code with Logo: Full Video Tutorial on Denwix: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "QR Code with Logo: Full Video Tutorial guide section on Denwix with the \"About the QR Code with Logo Tutorial\" heading..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "QR Code with Logo: Full Video Tutorial on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
