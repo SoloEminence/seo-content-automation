@@ -81,7 +81,11 @@ def find_threads(settings: dict, tools_db: dict, get_writer, config=None) -> int
                                url=tool["url"], summary=(tool.get("summary") or "")[:800], site=SITE_NAME)
         try:
             found = parse_threads(writer._call(prompt, config or search_config()))
-        except Exception:  # noqa: BLE001 - one tool failing never stops the run
+        except Exception as exc:  # noqa: BLE001 - one tool failing never stops the run
+            if "403" in str(exc) or "PERMISSION_DENIED" in str(exc):
+                log.warning("Reddit search skipped today: Google Search in Gemini needs billing on this API key's "
+                            "project (https://aistudio.google.com/billing), or set reddit.enabled to false")
+                break
             log.exception("Reddit search failed for %s", tool.get("name"))
             continue
         queue["checked"][tool["url"]] = utc_now_iso()

@@ -50,3 +50,20 @@ def test_find_threads_queues_once_and_writes_digest(tmp_path, monkeypatch, setti
 def test_disabled_does_nothing(settings):
     settings["reddit"] = {"enabled": False}
     assert rf.find_threads(settings, {}, lambda: 1 / 0) == 0
+
+
+def test_permission_error_stops_after_first_tool(tmp_path, monkeypatch, settings):
+    monkeypatch.setattr(rf, "QUEUE_PATH", tmp_path / "q.json")
+    monkeypatch.setattr(rf, "DIGEST_PATH", tmp_path / "digest.md")
+
+    class NoSearch:
+        calls = 0
+
+        def _call(self, prompt, config=None):
+            NoSearch.calls += 1
+            raise RuntimeError("403 PERMISSION_DENIED free tier is not available")
+
+    tools = {f"https://x.test/{i}/": {**TOOL, "url": f"https://x.test/{i}/"} for i in range(3)}
+    settings["reddit"] = {"enabled": True, "tools_per_run": 3}
+    assert rf.find_threads(settings, {"tools": tools}, NoSearch, config=object()) == 0
+    assert NoSearch.calls == 1
