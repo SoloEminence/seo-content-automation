@@ -1,0 +1,82 @@
+{
+  "title": "How to Change Image Background for Forms and Storefronts",
+  "subtitle": "Swap domestic backdrops for clean white, light blue, or custom gradients directly in your web browser.",
+  "description": "Learn how to change image background colors or gradients in your browser for ID forms and online stores with private client-side processing.",
+  "tags": [
+    "image editing",
+    "photo background",
+    "client-side ai",
+    "ecommerce photos"
+  ],
+  "tool": "Change Image Background",
+  "tool_url": "https://trydocsy.com/image/change-bg/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "focus_keyword": "change image background",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "change image background",
+    "density": 0.64,
+    "uses": 9,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-18T19:35:51+00:00",
+  "words": 1565,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Crop Image",
+        "url": "https://trydocsy.com/image/crop/"
+      },
+      {
+        "anchor": "Enhance Image",
+        "url": "https://trydocsy.com/image/enhance/"
+      },
+      {
+        "anchor": "Change Image Background",
+        "url": "https://trydocsy.com/image/change-bg/"
+      },
+      {
+        "anchor": "Blur Image",
+        "url": "https://trydocsy.com/image/blur/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "Crop Image",
+        "url": "https://trydocsy.com/image/crop/",
+        "reason": "repeated link"
+      }
+    ]
+  },
+  "quality_warnings": [
+    "no conclusion section"
+  ],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Change Image Background tool interface on TryDocsy with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Change Image Background working area on TryDocsy with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Change Image Background guide section on TryDocsy with the \"How it works\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Change Image Background on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
