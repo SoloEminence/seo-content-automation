@@ -67,5 +67,38 @@
       "file": "full-page.png",
       "alt": "QR Code with Logo: Full Video Tutorial on Denwix: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for 'qr code with logo': density 0.47%, 8 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.001,
+      "closest": "2026-12-18-qr-code-with-logo-setup-and-error-correction-guide"
+    },
+    "yoast": {
+      "ok": true,
+      "focus_keyphrase": "qr code with logo",
+      "density": 0.47,
+      "uses": 8,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": true,
+        "meta_length_ok": true
+      },
+      "gaps": [],
+      "warnings": []
+    }
+  }
 }

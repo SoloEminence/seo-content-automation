@@ -1,0 +1,3 @@
+2026-12-18T16:42:09Z INFO    [main] Run started (dry_run=False) log=run-20261218-164209.log
+2026-12-18T16:42:09Z ERROR   [common] Corrupt JSON in /home/runner/work/denwix-content-automation/denwix-content-automation/data/tools.json; using default
+2026-12-18T16:42:09Z ERROR   [main] No tools in data/tools.json; cannot write articles (website unreachable or blocked?)
