@@ -1,0 +1,61 @@
+2026-12-18T15:05:22Z INFO    [main] Run started (dry_run=False) log=run-20261218-150522.log
+2026-12-18T15:05:23Z INFO    [main] === Own telegraph article for Redirect www To Non www | angle: explain the underlying concept, then show how the tool applies it
+2026-12-18T15:05:23Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-18T15:05:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-18T15:05:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-18T15:06:37Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-18T15:07:58Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-18T15:07:58Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-18T15:08:09Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-18T15:08:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-18T15:09:13Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-18T15:10:35Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-18T15:11:47Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-18T15:11:47Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-18T15:11:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-18T15:12:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-18T15:12:22Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-18T15:13:06Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-18T15:14:30Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-18T15:14:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-18T15:14:43Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-18T15:15:04Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-18T15:15:46Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-18T15:17:06Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-18T15:18:00Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-18T15:18:00Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase (or all its words) in at least two '## ' headings; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.14%, 2 uses)
+2026-12-18T15:18:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-18T15:18:11Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-18T15:18:31Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-18T15:19:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-18T15:20:36Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-18T15:20:36Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-18T15:20:49Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-18T15:21:10Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-18T15:21:51Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-18T15:23:13Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-18T15:31:58Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-18T15:31:58Z WARNING [main] Draft 'Redirect www to Non www: Apache and Nginx Rules' too similar to 'How to Redirect www to Non www: A Quick Setup Checklist' (attempt 1)
+2026-12-18T15:31:58Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-18T15:32:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-18T15:32:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-18T15:33:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-18T15:34:31Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-18T15:34:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-18T15:34:43Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-18T15:35:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-18T15:35:44Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-18T15:37:06Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-18T15:37:06Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-18T15:37:18Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-18T15:39:22Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 3)
+2026-12-18T15:39:22Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-18T15:39:22Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-18T15:39:32Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-18T15:39:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-18T15:40:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-18T15:41:55Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-18T15:41:55Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-18T15:42:07Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-18T15:42:27Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-18T15:43:09Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
