@@ -1,0 +1,12 @@
+2026-12-18T12:07:52Z INFO    [main] Run started (dry_run=False) log=run-20261218-120752.log
+2026-12-18T12:07:53Z INFO    [main] === Own telegraph article for Redirect www To Non www | angle: troubleshooting guide for typical problems
+2026-12-18T12:07:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-18T12:08:05Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-18T12:08:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-18T12:09:05Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-18T12:10:28Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-18T12:10:28Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-18T12:10:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-18T12:11:02Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-18T12:11:44Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-18T12:13:05Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
