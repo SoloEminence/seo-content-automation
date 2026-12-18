@@ -36,7 +36,9 @@ def test_concurrency_timeout_permissions():
 
 def test_secrets_only_via_env():
     text = WF.read_text(encoding="utf-8")
-    assert "SECRETS_JSON: ${{ toJSON(secrets) }}" in text
+    assert "toJSON(secrets)" not in text  # never hand every secret to the script
+    assert "${{ secrets.GEMINI_API_KEY }}" in text
+    assert "secrets[format('{0}__DEVTO_API_KEY', matrix.prefix)] || secrets.SHARED__DEVTO_API_KEY" in text
     assert "AIza" not in text and "AQ." not in text
 
 

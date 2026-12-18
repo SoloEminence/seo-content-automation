@@ -78,7 +78,7 @@ def read_env_file(path: Path) -> dict[str, str]:
 
 
 def apply_site_secrets(site: str | None = None) -> None:
-    """Picks this site's secrets from SECRETS_JSON (the workflow passes toJSON(secrets)).
+    """Picks this site's keys from .env.local for local runs (the GitHub workflow picks them by name itself).
 
     Order: <SITE>__NAME (e.g. MY_SITE__DEVTO_API_KEY), then SHARED__NAME (one account used by every site), then the
     plain NAME, which only Denwix and the Gemini keys use, so one site never posts on another site's own account."""

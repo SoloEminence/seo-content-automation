@@ -67,6 +67,8 @@ jobs:
           else:
               from src.daily_plan import todays_plan
               rows = [{"site": s, "target": str(n)} for s, n in todays_plan().items()]
+          for r in rows:  # secret-name prefix: my-site -> MY_SITE
+              r["prefix"] = r["site"].upper().replace("-", "_")
           print("list=" + json.dumps(rows))
           PY
       - name: Save today's plan
@@ -135,8 +137,41 @@ jobs:
         continue-on-error: true
         timeout-minutes: 55
         env:
-          # Every secret; src/common.py keeps only this site's (<SITE>__NAME) plus the shared Gemini keys.
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          # Each key, by name: this site's own (<PREFIX>__NAME), else the shared one (SHARED__NAME); plain names are Denwix's only.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          BLOGGER_BLOG_ID: ${{ secrets[format('{0}__BLOGGER_BLOG_ID', matrix.prefix)] || secrets.SHARED__BLOGGER_BLOG_ID || (matrix.site == 'denwix' && secrets.BLOGGER_BLOG_ID) || '' }}
+          BLOGGER_CLIENT_ID: ${{ secrets[format('{0}__BLOGGER_CLIENT_ID', matrix.prefix)] || secrets.SHARED__BLOGGER_CLIENT_ID || (matrix.site == 'denwix' && secrets.BLOGGER_CLIENT_ID) || '' }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets[format('{0}__BLOGGER_CLIENT_SECRET', matrix.prefix)] || secrets.SHARED__BLOGGER_CLIENT_SECRET || (matrix.site == 'denwix' && secrets.BLOGGER_CLIENT_SECRET) || '' }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets[format('{0}__BLOGGER_REFRESH_TOKEN', matrix.prefix)] || secrets.SHARED__BLOGGER_REFRESH_TOKEN || (matrix.site == 'denwix' && secrets.BLOGGER_REFRESH_TOKEN) || '' }}
+          BLUESKY_APP_PASSWORD: ${{ secrets[format('{0}__BLUESKY_APP_PASSWORD', matrix.prefix)] || secrets.SHARED__BLUESKY_APP_PASSWORD || (matrix.site == 'denwix' && secrets.BLUESKY_APP_PASSWORD) || '' }}
+          BLUESKY_HANDLE: ${{ secrets[format('{0}__BLUESKY_HANDLE', matrix.prefix)] || secrets.SHARED__BLUESKY_HANDLE || (matrix.site == 'denwix' && secrets.BLUESKY_HANDLE) || '' }}
+          BSKY_API_KEY: ${{ secrets[format('{0}__BSKY_API_KEY', matrix.prefix)] || secrets.SHARED__BSKY_API_KEY || (matrix.site == 'denwix' && secrets.BSKY_API_KEY) || '' }}
+          DEVTO_API_KEY: ${{ secrets[format('{0}__DEVTO_API_KEY', matrix.prefix)] || secrets.SHARED__DEVTO_API_KEY || (matrix.site == 'denwix' && secrets.DEVTO_API_KEY) || '' }}
+          GHOST_ADMIN_KEY: ${{ secrets[format('{0}__GHOST_ADMIN_KEY', matrix.prefix)] || secrets.SHARED__GHOST_ADMIN_KEY || (matrix.site == 'denwix' && secrets.GHOST_ADMIN_KEY) || '' }}
+          GHOST_ADMIN_URL: ${{ secrets[format('{0}__GHOST_ADMIN_URL', matrix.prefix)] || secrets.SHARED__GHOST_ADMIN_URL || (matrix.site == 'denwix' && secrets.GHOST_ADMIN_URL) || '' }}
+          HASHNODE_API_KEY: ${{ secrets[format('{0}__HASHNODE_API_KEY', matrix.prefix)] || secrets.SHARED__HASHNODE_API_KEY || (matrix.site == 'denwix' && secrets.HASHNODE_API_KEY) || '' }}
+          HASHNODE_PUBLICATION_ID: ${{ secrets[format('{0}__HASHNODE_PUBLICATION_ID', matrix.prefix)] || secrets.SHARED__HASHNODE_PUBLICATION_ID || (matrix.site == 'denwix' && secrets.HASHNODE_PUBLICATION_ID) || '' }}
+          MASTODON_API_KEY: ${{ secrets[format('{0}__MASTODON_API_KEY', matrix.prefix)] || secrets.SHARED__MASTODON_API_KEY || (matrix.site == 'denwix' && secrets.MASTODON_API_KEY) || '' }}
+          MASTODON_INSTANCE: ${{ secrets[format('{0}__MASTODON_INSTANCE', matrix.prefix)] || secrets.SHARED__MASTODON_INSTANCE || (matrix.site == 'denwix' && secrets.MASTODON_INSTANCE) || '' }}
+          MASTODON_TOKEN: ${{ secrets[format('{0}__MASTODON_TOKEN', matrix.prefix)] || secrets.SHARED__MASTODON_TOKEN || (matrix.site == 'denwix' && secrets.MASTODON_TOKEN) || '' }}
+          MEDIUM_INTEGRATION_TOKEN: ${{ secrets[format('{0}__MEDIUM_INTEGRATION_TOKEN', matrix.prefix)] || secrets.SHARED__MEDIUM_INTEGRATION_TOKEN || (matrix.site == 'denwix' && secrets.MEDIUM_INTEGRATION_TOKEN) || '' }}
+          NETLIFY_SITE_ID: ${{ secrets[format('{0}__NETLIFY_SITE_ID', matrix.prefix)] || secrets.SHARED__NETLIFY_SITE_ID || (matrix.site == 'denwix' && secrets.NETLIFY_SITE_ID) || '' }}
+          NETLIFY_TOKEN: ${{ secrets[format('{0}__NETLIFY_TOKEN', matrix.prefix)] || secrets.SHARED__NETLIFY_TOKEN || (matrix.site == 'denwix' && secrets.NETLIFY_TOKEN) || '' }}
+          OAUTH_CONSUMER_KEY: ${{ secrets[format('{0}__OAUTH_CONSUMER_KEY', matrix.prefix)] || secrets.SHARED__OAUTH_CONSUMER_KEY || (matrix.site == 'denwix' && secrets.OAUTH_CONSUMER_KEY) || '' }}
+          PARAGRAPH_API_KEY: ${{ secrets[format('{0}__PARAGRAPH_API_KEY', matrix.prefix)] || secrets.SHARED__PARAGRAPH_API_KEY || (matrix.site == 'denwix' && secrets.PARAGRAPH_API_KEY) || '' }}
+          TELEGRAPH_TOKEN: ${{ secrets[format('{0}__TELEGRAPH_TOKEN', matrix.prefix)] || secrets.SHARED__TELEGRAPH_TOKEN || (matrix.site == 'denwix' && secrets.TELEGRAPH_TOKEN) || '' }}
+          TUMBLR_API_KEY: ${{ secrets[format('{0}__TUMBLR_API_KEY', matrix.prefix)] || secrets.SHARED__TUMBLR_API_KEY || (matrix.site == 'denwix' && secrets.TUMBLR_API_KEY) || '' }}
+          TUMBLR_BLOG: ${{ secrets[format('{0}__TUMBLR_BLOG', matrix.prefix)] || secrets.SHARED__TUMBLR_BLOG || (matrix.site == 'denwix' && secrets.TUMBLR_BLOG) || '' }}
+          TUMBLR_CONSUMER_KEY: ${{ secrets[format('{0}__TUMBLR_CONSUMER_KEY', matrix.prefix)] || secrets.SHARED__TUMBLR_CONSUMER_KEY || (matrix.site == 'denwix' && secrets.TUMBLR_CONSUMER_KEY) || '' }}
+          TUMBLR_CONSUMER_SECRET: ${{ secrets[format('{0}__TUMBLR_CONSUMER_SECRET', matrix.prefix)] || secrets.SHARED__TUMBLR_CONSUMER_SECRET || (matrix.site == 'denwix' && secrets.TUMBLR_CONSUMER_SECRET) || '' }}
+          TUMBLR_TOKEN: ${{ secrets[format('{0}__TUMBLR_TOKEN', matrix.prefix)] || secrets.SHARED__TUMBLR_TOKEN || (matrix.site == 'denwix' && secrets.TUMBLR_TOKEN) || '' }}
+          TUMBLR_TOKEN_SECRET: ${{ secrets[format('{0}__TUMBLR_TOKEN_SECRET', matrix.prefix)] || secrets.SHARED__TUMBLR_TOKEN_SECRET || (matrix.site == 'denwix' && secrets.TUMBLR_TOKEN_SECRET) || '' }}
+          WPCOM_SITE: ${{ secrets[format('{0}__WPCOM_SITE', matrix.prefix)] || secrets.SHARED__WPCOM_SITE || (matrix.site == 'denwix' && secrets.WPCOM_SITE) || '' }}
+          WPCOM_TOKEN: ${{ secrets[format('{0}__WPCOM_TOKEN', matrix.prefix)] || secrets.SHARED__WPCOM_TOKEN || (matrix.site == 'denwix' && secrets.WPCOM_TOKEN) || '' }}
+          WRITEAS_COLLECTION: ${{ secrets[format('{0}__WRITEAS_COLLECTION', matrix.prefix)] || secrets.SHARED__WRITEAS_COLLECTION || (matrix.site == 'denwix' && secrets.WRITEAS_COLLECTION) || '' }}
+          WRITEAS_TOKEN: ${{ secrets[format('{0}__WRITEAS_TOKEN', matrix.prefix)] || secrets.SHARED__WRITEAS_TOKEN || (matrix.site == 'denwix' && secrets.WRITEAS_TOKEN) || '' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
           COUNT: ${{ inputs.count }}
           ONLY_PLATFORMS: ${{ inputs.only_platforms }}
@@ -154,8 +189,41 @@ jobs:
         timeout-minutes: 40
         continue-on-error: true
         env:
-          # Every secret; src/common.py keeps only this site's (<SITE>__NAME) plus the shared Gemini keys.
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          # Each key, by name: this site's own (<PREFIX>__NAME), else the shared one (SHARED__NAME); plain names are Denwix's only.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          BLOGGER_BLOG_ID: ${{ secrets[format('{0}__BLOGGER_BLOG_ID', matrix.prefix)] || secrets.SHARED__BLOGGER_BLOG_ID || (matrix.site == 'denwix' && secrets.BLOGGER_BLOG_ID) || '' }}
+          BLOGGER_CLIENT_ID: ${{ secrets[format('{0}__BLOGGER_CLIENT_ID', matrix.prefix)] || secrets.SHARED__BLOGGER_CLIENT_ID || (matrix.site == 'denwix' && secrets.BLOGGER_CLIENT_ID) || '' }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets[format('{0}__BLOGGER_CLIENT_SECRET', matrix.prefix)] || secrets.SHARED__BLOGGER_CLIENT_SECRET || (matrix.site == 'denwix' && secrets.BLOGGER_CLIENT_SECRET) || '' }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets[format('{0}__BLOGGER_REFRESH_TOKEN', matrix.prefix)] || secrets.SHARED__BLOGGER_REFRESH_TOKEN || (matrix.site == 'denwix' && secrets.BLOGGER_REFRESH_TOKEN) || '' }}
+          BLUESKY_APP_PASSWORD: ${{ secrets[format('{0}__BLUESKY_APP_PASSWORD', matrix.prefix)] || secrets.SHARED__BLUESKY_APP_PASSWORD || (matrix.site == 'denwix' && secrets.BLUESKY_APP_PASSWORD) || '' }}
+          BLUESKY_HANDLE: ${{ secrets[format('{0}__BLUESKY_HANDLE', matrix.prefix)] || secrets.SHARED__BLUESKY_HANDLE || (matrix.site == 'denwix' && secrets.BLUESKY_HANDLE) || '' }}
+          BSKY_API_KEY: ${{ secrets[format('{0}__BSKY_API_KEY', matrix.prefix)] || secrets.SHARED__BSKY_API_KEY || (matrix.site == 'denwix' && secrets.BSKY_API_KEY) || '' }}
+          DEVTO_API_KEY: ${{ secrets[format('{0}__DEVTO_API_KEY', matrix.prefix)] || secrets.SHARED__DEVTO_API_KEY || (matrix.site == 'denwix' && secrets.DEVTO_API_KEY) || '' }}
+          GHOST_ADMIN_KEY: ${{ secrets[format('{0}__GHOST_ADMIN_KEY', matrix.prefix)] || secrets.SHARED__GHOST_ADMIN_KEY || (matrix.site == 'denwix' && secrets.GHOST_ADMIN_KEY) || '' }}
+          GHOST_ADMIN_URL: ${{ secrets[format('{0}__GHOST_ADMIN_URL', matrix.prefix)] || secrets.SHARED__GHOST_ADMIN_URL || (matrix.site == 'denwix' && secrets.GHOST_ADMIN_URL) || '' }}
+          HASHNODE_API_KEY: ${{ secrets[format('{0}__HASHNODE_API_KEY', matrix.prefix)] || secrets.SHARED__HASHNODE_API_KEY || (matrix.site == 'denwix' && secrets.HASHNODE_API_KEY) || '' }}
+          HASHNODE_PUBLICATION_ID: ${{ secrets[format('{0}__HASHNODE_PUBLICATION_ID', matrix.prefix)] || secrets.SHARED__HASHNODE_PUBLICATION_ID || (matrix.site == 'denwix' && secrets.HASHNODE_PUBLICATION_ID) || '' }}
+          MASTODON_API_KEY: ${{ secrets[format('{0}__MASTODON_API_KEY', matrix.prefix)] || secrets.SHARED__MASTODON_API_KEY || (matrix.site == 'denwix' && secrets.MASTODON_API_KEY) || '' }}
+          MASTODON_INSTANCE: ${{ secrets[format('{0}__MASTODON_INSTANCE', matrix.prefix)] || secrets.SHARED__MASTODON_INSTANCE || (matrix.site == 'denwix' && secrets.MASTODON_INSTANCE) || '' }}
+          MASTODON_TOKEN: ${{ secrets[format('{0}__MASTODON_TOKEN', matrix.prefix)] || secrets.SHARED__MASTODON_TOKEN || (matrix.site == 'denwix' && secrets.MASTODON_TOKEN) || '' }}
+          MEDIUM_INTEGRATION_TOKEN: ${{ secrets[format('{0}__MEDIUM_INTEGRATION_TOKEN', matrix.prefix)] || secrets.SHARED__MEDIUM_INTEGRATION_TOKEN || (matrix.site == 'denwix' && secrets.MEDIUM_INTEGRATION_TOKEN) || '' }}
+          NETLIFY_SITE_ID: ${{ secrets[format('{0}__NETLIFY_SITE_ID', matrix.prefix)] || secrets.SHARED__NETLIFY_SITE_ID || (matrix.site == 'denwix' && secrets.NETLIFY_SITE_ID) || '' }}
+          NETLIFY_TOKEN: ${{ secrets[format('{0}__NETLIFY_TOKEN', matrix.prefix)] || secrets.SHARED__NETLIFY_TOKEN || (matrix.site == 'denwix' && secrets.NETLIFY_TOKEN) || '' }}
+          OAUTH_CONSUMER_KEY: ${{ secrets[format('{0}__OAUTH_CONSUMER_KEY', matrix.prefix)] || secrets.SHARED__OAUTH_CONSUMER_KEY || (matrix.site == 'denwix' && secrets.OAUTH_CONSUMER_KEY) || '' }}
+          PARAGRAPH_API_KEY: ${{ secrets[format('{0}__PARAGRAPH_API_KEY', matrix.prefix)] || secrets.SHARED__PARAGRAPH_API_KEY || (matrix.site == 'denwix' && secrets.PARAGRAPH_API_KEY) || '' }}
+          TELEGRAPH_TOKEN: ${{ secrets[format('{0}__TELEGRAPH_TOKEN', matrix.prefix)] || secrets.SHARED__TELEGRAPH_TOKEN || (matrix.site == 'denwix' && secrets.TELEGRAPH_TOKEN) || '' }}
+          TUMBLR_API_KEY: ${{ secrets[format('{0}__TUMBLR_API_KEY', matrix.prefix)] || secrets.SHARED__TUMBLR_API_KEY || (matrix.site == 'denwix' && secrets.TUMBLR_API_KEY) || '' }}
+          TUMBLR_BLOG: ${{ secrets[format('{0}__TUMBLR_BLOG', matrix.prefix)] || secrets.SHARED__TUMBLR_BLOG || (matrix.site == 'denwix' && secrets.TUMBLR_BLOG) || '' }}
+          TUMBLR_CONSUMER_KEY: ${{ secrets[format('{0}__TUMBLR_CONSUMER_KEY', matrix.prefix)] || secrets.SHARED__TUMBLR_CONSUMER_KEY || (matrix.site == 'denwix' && secrets.TUMBLR_CONSUMER_KEY) || '' }}
+          TUMBLR_CONSUMER_SECRET: ${{ secrets[format('{0}__TUMBLR_CONSUMER_SECRET', matrix.prefix)] || secrets.SHARED__TUMBLR_CONSUMER_SECRET || (matrix.site == 'denwix' && secrets.TUMBLR_CONSUMER_SECRET) || '' }}
+          TUMBLR_TOKEN: ${{ secrets[format('{0}__TUMBLR_TOKEN', matrix.prefix)] || secrets.SHARED__TUMBLR_TOKEN || (matrix.site == 'denwix' && secrets.TUMBLR_TOKEN) || '' }}
+          TUMBLR_TOKEN_SECRET: ${{ secrets[format('{0}__TUMBLR_TOKEN_SECRET', matrix.prefix)] || secrets.SHARED__TUMBLR_TOKEN_SECRET || (matrix.site == 'denwix' && secrets.TUMBLR_TOKEN_SECRET) || '' }}
+          WPCOM_SITE: ${{ secrets[format('{0}__WPCOM_SITE', matrix.prefix)] || secrets.SHARED__WPCOM_SITE || (matrix.site == 'denwix' && secrets.WPCOM_SITE) || '' }}
+          WPCOM_TOKEN: ${{ secrets[format('{0}__WPCOM_TOKEN', matrix.prefix)] || secrets.SHARED__WPCOM_TOKEN || (matrix.site == 'denwix' && secrets.WPCOM_TOKEN) || '' }}
+          WRITEAS_COLLECTION: ${{ secrets[format('{0}__WRITEAS_COLLECTION', matrix.prefix)] || secrets.SHARED__WRITEAS_COLLECTION || (matrix.site == 'denwix' && secrets.WRITEAS_COLLECTION) || '' }}
+          WRITEAS_TOKEN: ${{ secrets[format('{0}__WRITEAS_TOKEN', matrix.prefix)] || secrets.SHARED__WRITEAS_TOKEN || (matrix.site == 'denwix' && secrets.WRITEAS_TOKEN) || '' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
           COUNT: ${{ inputs.count }}
           ONLY_PLATFORMS: ${{ inputs.only_platforms }}
