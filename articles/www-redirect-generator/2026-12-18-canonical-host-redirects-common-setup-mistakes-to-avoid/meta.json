@@ -1,0 +1,124 @@
+{
+  "title": "Canonical Host Redirects: Common Setup Mistakes to Avoid",
+  "subtitle": "Avoid redirect chains, server crashes, and broken cookies by configuring host rules correctly on Apache and Nginx.",
+  "description": "Learn how to avoid common mistakes with canonical host redirects on Apache and Nginx while forcing HTTPS in a single hop and preventing redirect loops.",
+  "tags": [
+    "Web Hosting",
+    "Apache",
+    "Nginx",
+    "Redirects",
+    "SEO"
+  ],
+  "tool": "Redirect www To Non www",
+  "tool_url": "https://denwix.com/www-redirect-generator/",
+  "angle": "common mistakes and how to avoid them",
+  "focus_keyword": "canonical host redirects",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "canonical host redirects",
+    "density": 0.57,
+    "uses": 9,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-18T09:47:00+00:00",
+  "words": 1719,
+  "platform": "netlify",
+  "variant_of": "articles/www-redirect-generator/2026-12-16-how-to-redirect-www-to-non-www-a-quick-setup-checklist",
+  "model": "gemini-3.7-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Redirect www To Non www",
+        "url": "https://denwix.com/www-redirect-generator/"
+      },
+      {
+        "anchor": ".htaccess Redirect Generator",
+        "url": "https://denwix.com/htaccess-redirect-generator/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "",
+        "url": "http://www.example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`.",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://www.example.com`.",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`.",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://www.example.com/`—into",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "http://www.example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com`",
+        "reason": "bare non-Denwix URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://www.example.com`",
+        "reason": "bare non-Denwix URL"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Redirect www To Non www tool interface on Denwix with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Redirect www To Non www working area on Denwix with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Redirect www To Non www guide section on Denwix with the \"How the www and Non-www Redirect Generator Works, Step...\"..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Redirect www To Non www on Denwix: full page view including the tool and its guide"
+    }
+  ]
+}
