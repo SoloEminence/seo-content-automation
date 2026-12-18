@@ -1,4 +1,4 @@
-"""Denwix website scanner.
+"""Website scanner (any site in config/sites).
 
 Discovers pages from the sitemap (or homepage links as a fallback), respects
 robots.txt and a polite crawl delay, and stores what each tool page really says
@@ -175,7 +175,7 @@ def extract_page(url: str, html: str, blog_patterns: list[str] | None = None) ->
     }
 
 
-class DenwixScanner:
+class SiteScanner:
     def __init__(self, settings: dict, fetcher: Fetcher | None = None, tools_path=TOOLS_PATH):
         self.settings = settings
         site = settings["site"]

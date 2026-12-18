@@ -55,7 +55,7 @@ class DevtoPublisher:
 
     def _request(self, method: str, url: str, **kw) -> requests.Response | None:
         headers = {"api-key": self.key, "Accept": "application/vnd.forem.api-v1+json",
-                   "User-Agent": "denwix-content-automation/1.0"}
+                   "User-Agent": "site-content-automation/1.0"}
         for attempt in range(1, 4):
             try:
                 resp = self.session.request(method, url, headers=headers, timeout=60, **kw)

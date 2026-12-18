@@ -6,16 +6,18 @@ import hashlib
 import re
 from pathlib import Path
 
+from .common import SITE_NAME
+
 MARKERS = {
     "[[SCREENSHOT_INTERFACE]]": "tool-interface",
     "[[SCREENSHOT_DETAIL]]": "tool-panel",
     "[[SCREENSHOT_GUIDE]]": "page-guide",
 }
 CAPTIONS = {  # several wordings per shot; each article picks its own so captions are not repeated everywhere
-    "tool-interface": ["The {name} on Denwix, as it looks when the page opens",
-                       "First view of the {name} page on Denwix",
-                       "What you see when you open the {name} on Denwix",
-                       "Opening screen of the Denwix {name}"],
+    "tool-interface": ["The {name} on {site}, as it looks when the page opens",
+                       "First view of the {name} page on {site}",
+                       "What you see when you open the {name} on {site}",
+                       "Opening screen of the {site} {name}"],
     "tool-panel": ["The main working area of the {name}",
                    "Close-up of the {name} controls",
                    "Where the work happens in the {name}",
@@ -24,7 +26,7 @@ CAPTIONS = {  # several wordings per shot; each article picks its own so caption
                    "Help text further down the {name} page",
                    "Built-in guidance on the {name} page",
                    "The how-to part of the {name} page"],
-    "full-page": ["Full page view of the {name}", "The whole {name} page", "Complete {name} page on Denwix",
+    "full-page": ["Full page view of the {name}", "The whole {name} page", "Complete {name} page on {site}",
                   "Everything on the {name} page"],
 }
 ORDER = ["tool-interface", "tool-panel", "page-guide"]
@@ -34,7 +36,7 @@ def image_block(shot: dict, tool_name: str, article_dir: Path, number: int) -> s
     rel = Path(shot["path"]).relative_to(article_dir).as_posix()
     options = CAPTIONS.get(shot["kind"], ["{name}"])
     pick = int(hashlib.md5(article_dir.name.encode()).hexdigest(), 16) % len(options)
-    caption = options[pick].format(name=tool_name)
+    caption = options[pick].format(name=tool_name, site=SITE_NAME)
     if shot.get("highlights"):
         caption += " (highlighted: " + ", ".join(shot["highlights"]) + ")"
     return f"![{shot['alt']}]({rel})\n*Figure {number}: {caption}.*"

@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "_note": "Not one of our sites: kept only so its old articles and blog stay in place.",
+  "site": {
+    "name": "Denwix",
+    "tagline": "free online tools"
+  }
+}

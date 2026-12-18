@@ -1,5 +1,5 @@
 from src.common import read_json
-from src.scanner import DenwixScanner, clean_tool_name, extract_page
+from src.scanner import SiteScanner, clean_tool_name, extract_page
 
 BASE = "https://denwix.com/"
 
@@ -32,7 +32,7 @@ def test_clean_tool_name():
 
 
 def test_url_filtering(settings, fake_fetcher_cls, tmp_path):
-    sc = DenwixScanner(settings, fake_fetcher_cls({}), tools_path=tmp_path / "tools.json")
+    sc = SiteScanner(settings, fake_fetcher_cls({}), tools_path=tmp_path / "tools.json")
     assert sc.is_relevant(BASE + "image-converter/")
     assert sc.is_relevant(BASE + "border-radius-generator/")  # contains "order" but is a tool
     for bad in ("privacy-policy/", "contact-us/", "es/image-converter/", "author/admin/", "register/", ""):
@@ -57,7 +57,7 @@ def test_full_scan_respects_robots(settings, fake_fetcher_cls, tool_html, blog_h
         BASE + "how-to-compress-images/": blog_html,
     })
     path = tmp_path / "tools.json"
-    db = DenwixScanner(settings, fetcher, tools_path=path).run()
+    db = SiteScanner(settings, fetcher, tools_path=path).run()
     assert list(db["tools"]) == [BASE + "image-converter/"]
     assert BASE + "how-to-compress-images/" in db["site_articles"]
     assert BASE + "secret-tool/" not in fetcher.requested  # robots.txt respected
@@ -71,6 +71,6 @@ def test_full_scan_respects_robots(settings, fake_fetcher_cls, tool_html, blog_h
 
 def test_robots_forbidden_stops_crawl(settings, fake_fetcher_cls, fake_response_cls, tmp_path):
     fetcher = fake_fetcher_cls({BASE + "robots.txt": fake_response_cls(403, "Forbidden")})
-    db = DenwixScanner(settings, fetcher, tools_path=tmp_path / "t.json").run()
+    db = SiteScanner(settings, fetcher, tools_path=tmp_path / "t.json").run()
     assert fetcher.requested == [BASE + "robots.txt"]
     assert db["last_scan_error"] == "robots.txt access denied"

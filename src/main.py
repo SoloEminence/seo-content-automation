@@ -24,7 +24,7 @@ from urllib.parse import urlparse
 
 from . import article_builder as ab
 from .backlink_manager import BacklinkManager, LinkVerifier
-from .common import (ARTICLES_DIR, HISTORY_PATH, LOGS_DIR, TOOLS_PATH, load_settings, local_now, parse_iso, read_json,
+from .common import (ARTICLES_DIR, ROOT, HISTORY_PATH, LOGS_DIR, TOOLS_PATH, load_settings, local_now, parse_iso, read_json,
                      setup_logging, slugify, utc_now_iso, word_count, write_json)
 from .duplicate_detector import DuplicateDetector, minhash
 from .gemini_writer import GeminiError, GeminiWriter
@@ -34,14 +34,16 @@ from .devto_publisher import DevtoPublisher, devto_tags, prepare_body
 from .prepublish_checker import check_article, url_ok
 from .medium_publisher import PublishResult
 from .medium_publisher import MediumPublisher
-from .scanner import DenwixScanner, Fetcher
+from .scanner import SiteScanner, Fetcher
 from .scheduler import plan
+from .reddit_finder import find_threads
+from .common import SITE_NAME
 
 log = logging.getLogger("main")
 
 
 def parse_args(argv=None):
-    p = argparse.ArgumentParser(description="Denwix content automation")
+    p = argparse.ArgumentParser(description="Site content automation")
     p.add_argument("--dry-run", action="store_true", help="generate everything but do not publish")
     p.add_argument("--count", type=int, default=None, help="number of articles this run (default: daily plan)")
     p.add_argument("--scan-only", action="store_true", help="only scan the website")
@@ -69,7 +71,7 @@ def run(argv=None) -> int:
         return refresh_devto_images(settings)
 
     fetcher = Fetcher(settings)
-    scanner = DenwixScanner(settings, fetcher)
+    scanner = SiteScanner(settings, fetcher)
     if not args.skip_scan:
         try:
             scanner.run()
@@ -105,22 +107,23 @@ def run(argv=None) -> int:
         safely("restyle of earlier blog posts", restyle_full_posts, settings, history)
         write_json(HISTORY_PATH, history)
 
+    safely("Reddit thread search", find_threads, settings, tools_db, lambda: lazy_writer(settings))
     target, jobs = plan(settings, tools_db, history, detector, args.count, random.Random())
     if not jobs:
         log.info("Nothing to do this run")
-        step_summary(["### Denwix content run", "", "Nothing to do (daily target reached or all tools on cooldown)."])
+        step_summary([f"### {SITE_NAME} content run", "", "Nothing to do (daily target reached or all tools on cooldown)."])
         return 0
 
     try:
         writer = GeminiWriter(settings)
     except GeminiError as exc:
         log.error("%s", exc)
-        step_summary(["### Denwix content run", "", f"**Failed:** {exc}"])
+        step_summary([f"### {SITE_NAME} content run", "", f"**Failed:** {exc}"])
         return 3
 
     shots_enabled = settings["screenshots"].get("enabled", True) and not args.no_screenshots
 
-    summary = ["### Denwix content run", "", f"dry run: `{dry_run}`", "",
+    summary = [f"### {SITE_NAME} content run", "", f"dry run: `{dry_run}`", "",
                "| Tool | Title | Words | Screenshots | Status |", "|---|---|---|---|---|"]
     created = 0
     capture_ctx = None
@@ -211,7 +214,7 @@ def process_one(settings, tool, angle, writer, links, detector, capture, publish
                                                "quality_warnings": article.get("quality_warnings", []),
                                                "screenshots": [{"file": Path(s["path"]).name, "alt": s["alt"]} for s in shots]})
 
-        entry.update({"title": article["title"], "path": article_dir.relative_to(ARTICLES_DIR.parent).as_posix(),
+        entry.update({"title": article["title"], "path": article_dir.relative_to(ROOT).as_posix(),
                       "words": meta["words"], "screenshots": len(shots), "status": "generated",
                       "minhash": minhash(article["markdown"]), "tags": article["tags"]})
 
@@ -312,9 +315,9 @@ def originality_problem(settings: dict, markdown_text: str, tool_url: str) -> st
     src = plain_words(source_text_for({"tool_url": tool_url}))
     run = longest_shared_run(words, src, pl.get("max_copied_run_words", 12)) if src else 0
     if run >= pl.get("max_copied_run_words", 12):
-        return f"the Denwix page ({run} words copied in a row)"
+        return f"the {SITE_NAME} page ({run} words copied in a row)"
     if src and copied_share(words, src) > pl.get("max_overlap_site", 0.05):
-        return "the Denwix page (too many repeated phrases)"
+        return f"the {SITE_NAME} page (too many repeated phrases)"
     return None
 
 
@@ -334,7 +337,7 @@ def restyle_full_posts(settings: dict, history: dict) -> None:
         if name not in platforms or e.get("status") != "published" or not dest.get("id") \
                 or dest.get("style", 1) >= HTML_STYLE or not e.get("path"):
             continue
-        article_dir = ARTICLES_DIR.parent / e["path"]
+        article_dir = ROOT / e["path"]
         if not (article_dir / "article.md").exists():
             continue
         meta = read_json(article_dir / "meta.json", {})
@@ -399,7 +402,7 @@ def cross_post_recent(settings: dict, history: dict, tools_db: dict | None = Non
         if (entry.get("status") != "published" or entry.get("variant_of") or not dev.get("url")
                 or not entry.get("path") or not when or (now - when).days > days):
             continue
-        article_dir = ARTICLES_DIR.parent / entry["path"]
+        article_dir = ROOT / entry["path"]
         if not (article_dir / "article.md").exists():
             continue
         meta = read_json(article_dir / "meta.json", {})
@@ -444,7 +447,7 @@ def publish_variant(settings, entry, meta, platform, tools_db, links, detector, 
     article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
     body, link_report = links.process(article["markdown"], tool)
 
-    src_dir = ARTICLES_DIR.parent / entry["path"]
+    src_dir = ROOT / entry["path"]
     new_dir = src_dir.parent / f"{local_now(settings):%Y-%m-%d}-{slugify(article['title'], 60)}"
     if new_dir.exists():
         new_dir = new_dir.with_name(new_dir.name + "-" + platform.name)
@@ -491,7 +494,7 @@ def publish_variant(settings, entry, meta, platform, tools_db, links, detector, 
     history["articles"].append({
         "id": uuid.uuid4().hex[:12], "tool_url": tool["url"], "tool_name": tool["name"], "angle": angle,
         "created_at": utc_now_iso(), "published_at": utc_now_iso() if res.success else None, "status": status,
-        "dry_run": False, "title": article["title"], "path": new_dir.relative_to(ARTICLES_DIR.parent).as_posix(),
+        "dry_run": False, "title": article["title"], "path": new_dir.relative_to(ROOT).as_posix(),
         "words": vmeta["words"], "screenshots": len(shots), "tags": article["tags"], "minhash": minhash(article["markdown"]),
         "variant_of": entry.get("id"), "platform": platform.name,
         "destinations": {platform.name: {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None, "style": HTML_STYLE}},
@@ -502,7 +505,7 @@ def publish_variant(settings, entry, meta, platform, tools_db, links, detector, 
     else:
         log.warning("Own article for %s not published: %s", platform.name, res.reason)
     return {"status": res.status, "url": res.url, "id": res.post_id, "reason": res.reason or None,
-            "path": new_dir.relative_to(ARTICLES_DIR.parent).as_posix()}
+            "path": new_dir.relative_to(ROOT).as_posix()}
 
 
 def earlier_articles(article_dir: Path) -> dict[str, str]:
@@ -515,7 +518,7 @@ def earlier_articles(article_dir: Path) -> dict[str, str]:
 
 
 def source_text_for(entry: dict) -> str:
-    """The scanned text of the Denwix page the article is about."""
+    """The scanned text of the site page the article is about."""
     db = read_json(TOOLS_PATH, {})
     for bucket in ("tools", "site_articles", "other_pages"):
         rec = db.get(bucket, {}).get(entry.get("tool_url", ""))
@@ -541,7 +544,7 @@ def retry_unpublished(settings, history, publishers, links, max_retries: int = 3
         created = parse_iso(entry.get("created_at"))
         if not created or (now - created).days > 7 or entry.get("retries", 0) >= max_retries or not entry.get("path"):
             continue
-        article_dir = ARTICLES_DIR.parent / entry["path"]
+        article_dir = ROOT / entry["path"]
         if not (article_dir / "article.md").exists():
             continue
         entry["retries"] = entry.get("retries", 0) + 1
@@ -559,17 +562,17 @@ def image_dir_url(settings: dict, article_dir: Path) -> str:
     base = settings["publishing"].get("devto", {}).get("image_base_url", "").rstrip("/")
     if not base:
         return ""
-    return f"{base}/{article_dir.relative_to(ARTICLES_DIR.parent).as_posix()}"
+    return f"{base}/{article_dir.relative_to(ROOT).as_posix()}"
 
 
 def push_files(article_dir: Path) -> bool:
     """Commit and push one article folder so its screenshots have public URLs before publishing."""
     if not os.environ.get("GITHUB_ACTIONS"):
         return False
-    rel = article_dir.relative_to(ARTICLES_DIR.parent).as_posix()
+    rel = article_dir.relative_to(ROOT).as_posix()
 
     def git(*cmd) -> bool:
-        res = subprocess.run(["git", *cmd], cwd=ARTICLES_DIR.parent, capture_output=True, text=True)
+        res = subprocess.run(["git", *cmd], cwd=ROOT, capture_output=True, text=True)
         if res.returncode:
             log.warning("git %s failed: %s", cmd[0], (res.stderr or res.stdout).strip()[:300])
         return res.returncode == 0
@@ -595,7 +598,7 @@ def refresh_devto_images(settings: dict) -> int:
         dev = (entry.get("destinations") or {}).get("devto") or {}
         if dev.get("status") != "published" or not dev.get("id") or not entry.get("path"):
             continue
-        article_dir = ARTICLES_DIR.parent / entry["path"]
+        article_dir = ROOT / entry["path"]
         md_file = article_dir / "article.md"
         if not md_file.exists() or not (article_dir / "screenshots").exists():
             continue

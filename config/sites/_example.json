@@ -1,0 +1,35 @@
+{
+  "_how_to_use": "Copy this file to config/sites/<slug>.json (lowercase letters, digits, dashes). Anything here overrides config/settings.json for that site only. Files starting with _ are ignored.",
+  "enabled": true,
+  "site": {
+    "name": "MySite",
+    "tagline": "free online tools",
+    "base_url": "https://example.com/",
+    "user_agent": "SiteSeoChecker/1.0 (+https://example.com/)",
+    "exclude_path_patterns": [
+      "^/$",
+      "(^|/)(privacy-policy|privacy|cookie-policy|terms|disclaimer|contact|about|login|register|account|cart|checkout)(/|$)",
+      "(^|/)(author|category|tag|feed|wp-admin|wp-content|wp-json|search)(/|$)",
+      "/page/\\d+/?$"
+    ],
+    "blog_path_patterns": [
+      "^/blog/"
+    ]
+  },
+  "articles": {
+    "ai_disclosure_text": "This article was drafted with AI assistance and is based on the publicly documented features of the tool on example.com."
+  },
+  "publishing": {
+    "destinations": [
+      "devto"
+    ]
+  },
+  "blog": {
+    "title": "MySite Blog",
+    "description": "Practical guides to the free online tools on example.com.",
+    "url": "https://soloeminence.github.io/seo-content-automation/<slug>/"
+  },
+  "reddit": {
+    "enabled": true
+  }
+}

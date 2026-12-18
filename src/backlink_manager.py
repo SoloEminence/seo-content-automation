@@ -1,4 +1,4 @@
-"""Chooses related Denwix tools and enforces link rules on generated markdown."""
+"""Chooses related site tools and enforces link rules on generated markdown."""
 from __future__ import annotations
 
 import logging
@@ -6,6 +6,7 @@ import re
 from urllib.parse import urlparse
 
 from .duplicate_detector import tokens
+from .common import SITE_LINK_SENTENCE, SITE_NAME
 
 log = logging.getLogger("backlinks")
 
@@ -77,9 +78,9 @@ class BacklinkManager:
             url = normalize_url(raw) if raw.startswith("http") else None
             reason = None
             if url is None or urlparse(url).netloc != self.host:
-                reason = "not a Denwix URL"
+                reason = f"not a {SITE_NAME} URL"
             elif url not in self.known:
-                reason = "URL not in scanned Denwix pages (possibly invented)"
+                reason = f"URL not in scanned {SITE_NAME} pages (possibly invented)"
             elif sum(counts.values()) >= self.max_links:
                 reason = "link limit reached"
             elif counts.get(url, 0) >= (2 if url == primary_url else 1):
@@ -97,13 +98,13 @@ class BacklinkManager:
         if counts.get(primary_url, 0) == 0:
             if not self.verifier.verify(primary_url):
                 raise ValueError(f"Primary tool URL is not reachable: {primary_url}")
-            sentence = f"You can try the [{primary['name']}]({primary_url}) for free on Denwix."
+            sentence = SITE_LINK_SENTENCE.format(name=primary['name'], url=primary_url, site=SITE_NAME)
             result = self._append_to_conclusion(result, sentence)
             report["kept"].append({"anchor": primary["name"], "url": primary_url, "inserted": True})
         stray = [u for u in re.findall(r"(?<![(<\[])https?://[^\s)>\]]+", result) if urlparse(u).netloc.lower() != self.host]
         for url in stray:
             result = result.replace(url, "")
-            report["removed"].append({"anchor": "", "url": url, "reason": "bare non-Denwix URL"})
+            report["removed"].append({"anchor": "", "url": url, "reason": f"bare non-{SITE_NAME} URL"})
         for item in report["removed"]:
             log.info("Removed link %s (%s)", item["url"], item["reason"])
         return result, report

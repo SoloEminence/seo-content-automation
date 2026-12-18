@@ -129,3 +129,14 @@ def test_prompt_contains_facts_and_rules(settings):
     assert "https://denwix.com/png-to-jpg-converter/" in prompt
     assert "Old title" in prompt
     assert "[[SCREENSHOT_INTERFACE]]" in prompt
+
+
+def test_humanizer_rules():
+    from src.gemini_writer import normalize_article, validate_article
+    from src.common import load_settings
+
+    a = normalize_article({"title": "Fast fixes — for WebP", "markdown": "It works — every time. Pages 3–5."})
+    assert "—" not in a["title"] + a["markdown"] and "–" not in a["markdown"] and "3-5" in a["markdown"]
+    a["markdown"] += " Let's dive in. It is a testament to design and a pivotal tapestry."
+    hard, _ = validate_article(a, load_settings())
+    assert any("AI-sounding" in h for h in hard)

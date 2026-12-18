@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "site": {
+    "name": "TryDocsy",
+    "tagline": "free PDF and image tools",
+    "base_url": "https://trydocsy.com/",
+    "user_agent": "SiteSeoChecker/1.0 (+https://trydocsy.com/)",
+    "exclude_path_patterns": [
+      "^/$",
+      "(^|/)(privacy-policy|privacy|cookie-policy|cookies|terms-and-conditions|terms|terms-of-service|disclaimer|dmca|refund-policy)(/|$)",
+      "(^|/)(contact-us|contact|about|about-us|login|log-in|register|sign-up|signup|my-account|account|cart|checkout|pricing|admin|auth|go)(/|$)",
+      "(^|/)(author|category|tag|tags|feed|api|search)(/|$)",
+      "/page/\\d+/?$",
+      "^/(pdf|image|images|tools|convert)/?$"
+    ],
+    "blog_path_patterns": [
+      "^/blog/"
+    ]
+  },
+  "articles": {
+    "ai_disclosure_text": "This article was drafted with AI assistance and is based on the publicly documented features of the tool on trydocsy.com."
+  },
+  "blog": {
+    "title": "TryDocsy Blog",
+    "description": "Practical guides to the free PDF and image tools on trydocsy.com: how they work and how to fix common problems.",
+    "url": "https://soloeminence.github.io/seo-content-automation/trydocsy/"
+  }
+}

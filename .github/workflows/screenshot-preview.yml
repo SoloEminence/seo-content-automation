@@ -3,8 +3,11 @@ name: Screenshot preview
 on:
   workflow_dispatch:
     inputs:
+      site:
+        description: "Site slug (a file name in config/sites, without .json)"
+        default: "denwix"
       paths:
-        description: "Space separated denwix.com paths to capture"
+        description: "Space separated paths on that site to capture"
         default: "/text-to-hex-converter/ /free-image-hosting/ /image-converter/"
 
 permissions:
@@ -26,6 +29,7 @@ jobs:
       - name: Capture
         env:
           PATHS: ${{ inputs.paths }}
+          SITE: ${{ inputs.site }}
         run: |
           python - <<'PY'
           import os

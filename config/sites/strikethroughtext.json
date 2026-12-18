@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "site": {
+    "name": "Strikethrough Text Generator",
+    "tagline": "free text formatting tools",
+    "base_url": "https://strikethroughtext.online/",
+    "user_agent": "SiteSeoChecker/1.0 (+https://strikethroughtext.online/)",
+    "exclude_path_patterns": [
+      "^/$",
+      "(^|/)(privacy-policy|privacy|cookie-policy|cookies|terms-and-conditions|terms|terms-of-service|disclaimer|dmca|refund-policy)(/|$)",
+      "(^|/)(contact-us|contact|about|about-us|login|log-in|register|sign-up|signup|my-account|account|cart|checkout|pricing|admin|auth|go)(/|$)",
+      "(^|/)(author|category|tag|tags|feed|api|search)(/|$)",
+      "/page/\\d+/?$"
+    ],
+    "blog_path_patterns": [
+      "^/blog/"
+    ]
+  },
+  "articles": {
+    "ai_disclosure_text": "This article was drafted with AI assistance and is based on the publicly documented features of the tool on strikethroughtext.online."
+  },
+  "blog": {
+    "title": "Strikethrough Text Generator Blog",
+    "description": "Practical guides to strikethrough and fancy text on strikethroughtext.online.",
+    "url": "https://soloeminence.github.io/seo-content-automation/strikethroughtext/"
+  }
+}

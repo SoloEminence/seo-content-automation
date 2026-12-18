@@ -64,6 +64,7 @@ def test_each_platform_gets_its_own_new_article(settings, tmp_path, monkeypatch)
     (src / "meta.json").write_text(json.dumps({"title": "Original", "tool": "Tool", "tool_url": "https://denwix.com/tool/",
                                                "screenshots": []}), encoding="utf-8")
     monkeypatch.setattr(m, "ARTICLES_DIR", arts)
+    monkeypatch.setattr(m, "ROOT", arts.parent)
     monkeypatch.setattr(m, "TOOLS_PATH", tmp_path / "tools.json")
     monkeypatch.setattr(m.time, "sleep", lambda s: None)
     plat = Platform()

@@ -36,7 +36,7 @@ def test_concurrency_timeout_permissions():
 
 def test_secrets_only_via_env():
     text = WF.read_text(encoding="utf-8")
-    assert "${{ secrets.GEMINI_API_KEY }}" in text
+    assert "SECRETS_JSON: ${{ toJSON(secrets) }}" in text
     assert "AIza" not in text and "AQ." not in text
 
 
@@ -57,3 +57,9 @@ def test_self_repair_steps():
     run = next(s for s in steps if s.get("id") == "run")
     assert run.get("continue-on-error") is True
     assert any("Self-repair" in s.get("name", "") and "failure" in s.get("if", "") for s in steps)
+
+
+def test_runs_every_site_one_at_a_time():
+    job = load()["jobs"]["publish"]
+    assert job["strategy"]["max-parallel"] == 1
+    assert "matrix.site" in job["env"]["SITE"]

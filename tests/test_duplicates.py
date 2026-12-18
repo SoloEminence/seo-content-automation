@@ -77,3 +77,15 @@ def test_plan_respects_already_done(settings):
 
     assert done_today(settings, history, local_now(settings).date()) == 3
     assert plan(settings, {"tools": tools("a-tool")}, history, DuplicateDetector(settings, history)) == (0, [])
+
+
+def test_new_tools_come_first(settings):
+    import random
+    from src.duplicate_detector import DuplicateDetector
+
+    s = "x" * 400
+    tools = {"a": {"url": "a", "name": "Old Tool", "summary": s, "last_article_date": "2026-12-01", "article_count": 3},
+             "b": {"url": "b", "name": "Blog Page", "summary": s, "kind": "article"},
+             "c": {"url": "c", "name": "Brand New Tool", "summary": s}}
+    picked = DuplicateDetector(settings, {"articles": []}, []).pick(tools, 3, ["angle"], random.Random(1))
+    assert [t["name"] for t, _ in picked] == ["Brand New Tool", "Blog Page", "Old Tool"]

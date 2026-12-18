@@ -1,4 +1,4 @@
-name: Daily Denwix publisher
+name: Daily content publisher
 
 on:
   schedule:
@@ -22,8 +22,12 @@ on:
         description: "Number of articles this run (empty = daily plan of 2-3)"
         type: string
         default: ""
+      site:
+        description: "Only this site (file name in config/sites, without .json). Empty = every enabled site"
+        type: string
+        default: ""
       scan_only:
-        description: "Only scan denwix.com and update data/tools.json"
+        description: "Only scan the site and update its tools.json"
         type: boolean
         default: false
       refresh_devto_images:
@@ -39,12 +43,57 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  sites:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.l.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Today's plan for all sites together: 2-3 articles in total (config/settings.json -> daily_total), tools
+      # picked at random, new tools first. Saved in data/daily_plan.json so the catch-up runs reuse it.
+      # A manual run for one site skips the plan and uses that site's articles.per_day_min/max.
+      - id: l
+        env:
+          ONLY: ${{ inputs.site }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          only = os.environ.get("ONLY", "").strip()
+          if only:
+              rows = [{"site": only, "target": ""}]
+          else:
+              from src.daily_plan import todays_plan
+              rows = [{"site": s, "target": str(n)} for s, n in todays_plan().items()]
+          print("list=" + json.dumps(rows))
+          PY
+      - name: Save today's plan
+        if: inputs.site == ''
+        run: |
+          git config user.name "content-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daily_plan.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily plan $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 10; done
+
   publish:
+    needs: sites
     runs-on: ubuntu-latest
     timeout-minutes: 130
+    strategy:
+      # One site at a time: they share the Gemini quota and push to the same branch.
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.sites.outputs.list) }}
     env:
       PYTHONUNBUFFERED: "1"
       TZ: Asia/Karachi
+      SITE: ${{ matrix.site }}
+      DAILY_TARGET: ${{ matrix.target }}  # this site's share of today's plan
     steps:
       - uses: actions/checkout@v4
 
@@ -71,11 +120,14 @@ jobs:
         id: tests
         continue-on-error: true
         timeout-minutes: 10
+        env:
+          SITE: denwix  # the tests use Denwix fixtures
+          DAILY_TARGET: ""
         run: python -m pytest -q
 
       - name: Configure git
         run: |
-          git config user.name "denwix-content-bot"
+          git config user.name "content-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Generate and publish
@@ -83,40 +135,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 55
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-          MEDIUM_INTEGRATION_TOKEN: ${{ secrets.MEDIUM_INTEGRATION_TOKEN }}
-          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-          TELEGRAPH_TOKEN: ${{ secrets.TELEGRAPH_TOKEN }}
-          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
-          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
-          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
-          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
-          WPCOM_TOKEN: ${{ secrets.WPCOM_TOKEN }}
-          WPCOM_SITE: ${{ secrets.WPCOM_SITE }}
-          GHOST_ADMIN_URL: ${{ secrets.GHOST_ADMIN_URL }}
-          GHOST_ADMIN_KEY: ${{ secrets.GHOST_ADMIN_KEY }}
-          TUMBLR_CONSUMER_KEY: ${{ secrets.TUMBLR_CONSUMER_KEY }}
-          TUMBLR_API_KEY: ${{ secrets.TUMBLR_API_KEY }}
-          OAUTH_CONSUMER_KEY: ${{ secrets.OAUTH_CONSUMER_KEY }}
-          TUMBLR_CONSUMER_SECRET: ${{ secrets.TUMBLR_CONSUMER_SECRET }}
-          TUMBLR_TOKEN: ${{ secrets.TUMBLR_TOKEN }}
-          TUMBLR_TOKEN_SECRET: ${{ secrets.TUMBLR_TOKEN_SECRET }}
-          TUMBLR_BLOG: ${{ secrets.TUMBLR_BLOG }}
-          WRITEAS_TOKEN: ${{ secrets.WRITEAS_TOKEN }}
-          WRITEAS_COLLECTION: ${{ secrets.WRITEAS_COLLECTION }}
-          PARAGRAPH_API_KEY: ${{ secrets.PARAGRAPH_API_KEY }}
-          HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
-          HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
-          NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
-          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
-          MASTODON_API_KEY: ${{ secrets.MASTODON_API_KEY }}
-          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
-          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
-          BSKY_API_KEY: ${{ secrets.BSKY_API_KEY }}
+          # Every secret; src/common.py keeps only this site's (<SITE>__NAME) plus the shared Gemini keys.
+          SECRETS_JSON: ${{ toJSON(secrets) }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
           COUNT: ${{ inputs.count }}
           ONLY_PLATFORMS: ${{ inputs.only_platforms }}
@@ -134,39 +154,8 @@ jobs:
         timeout-minutes: 40
         continue-on-error: true
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-          TELEGRAPH_TOKEN: ${{ secrets.TELEGRAPH_TOKEN }}
-          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
-          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
-          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
-          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
-          WPCOM_TOKEN: ${{ secrets.WPCOM_TOKEN }}
-          WPCOM_SITE: ${{ secrets.WPCOM_SITE }}
-          GHOST_ADMIN_URL: ${{ secrets.GHOST_ADMIN_URL }}
-          GHOST_ADMIN_KEY: ${{ secrets.GHOST_ADMIN_KEY }}
-          TUMBLR_CONSUMER_KEY: ${{ secrets.TUMBLR_CONSUMER_KEY }}
-          TUMBLR_API_KEY: ${{ secrets.TUMBLR_API_KEY }}
-          OAUTH_CONSUMER_KEY: ${{ secrets.OAUTH_CONSUMER_KEY }}
-          TUMBLR_CONSUMER_SECRET: ${{ secrets.TUMBLR_CONSUMER_SECRET }}
-          TUMBLR_TOKEN: ${{ secrets.TUMBLR_TOKEN }}
-          TUMBLR_TOKEN_SECRET: ${{ secrets.TUMBLR_TOKEN_SECRET }}
-          TUMBLR_BLOG: ${{ secrets.TUMBLR_BLOG }}
-          WRITEAS_TOKEN: ${{ secrets.WRITEAS_TOKEN }}
-          WRITEAS_COLLECTION: ${{ secrets.WRITEAS_COLLECTION }}
-          PARAGRAPH_API_KEY: ${{ secrets.PARAGRAPH_API_KEY }}
-          HASHNODE_API_KEY: ${{ secrets.HASHNODE_API_KEY }}
-          HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
-          NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-          MASTODON_INSTANCE: ${{ secrets.MASTODON_INSTANCE }}
-          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
-          MASTODON_API_KEY: ${{ secrets.MASTODON_API_KEY }}
-          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
-          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
-          BSKY_API_KEY: ${{ secrets.BSKY_API_KEY }}
+          # Every secret; src/common.py keeps only this site's (<SITE>__NAME) plus the shared Gemini keys.
+          SECRETS_JSON: ${{ toJSON(secrets) }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
           COUNT: ${{ inputs.count }}
           ONLY_PLATFORMS: ${{ inputs.only_platforms }}
@@ -181,9 +170,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: denwix-run-${{ github.run_id }}
+          name: run-${{ github.run_id }}-${{ matrix.site }}
           path: |
             articles/
+            sites/
             logs/
             data/
           retention-days: 30
@@ -192,14 +182,14 @@ jobs:
       - name: Commit generated content
         if: always()
         run: |
-          git config user.name "denwix-content-bot"
+          git config user.name "content-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add articles data logs
+          mkdir -p sites && touch reddit-opportunities.md && git add articles data logs sites reddit-opportunities.md
           if git diff --cached --quiet; then
             echo "Nothing to commit"
             exit 0
           fi
-          git commit -m "Content run ${{ github.run_id }} ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git commit -m "Content run ${{ github.run_id }} ${{ matrix.site }} ($(date -u +%Y-%m-%dT%H:%MZ))"
           for i in 1 2 3; do
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep $((i * 10))

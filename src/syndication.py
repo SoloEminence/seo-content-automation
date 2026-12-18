@@ -22,9 +22,10 @@ import requests
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 from .medium_publisher import PublishResult
+from .common import SITE_NAME, SITE_URL, SITE_DOMAIN, SITE_TAGLINE, SITE, SITE_CTA_LABEL, SITE_CTA_NOTE
 
 log = logging.getLogger("syndication")
-UA = {"User-Agent": "denwix-content-automation/1.0 (+https://denwix.com/)"}
+UA = {"User-Agent": f"site-content-automation/1.0 (+{SITE_URL})"}
 TIMEOUT = 60
 
 
@@ -175,7 +176,7 @@ def telegraph_nodes(html: str) -> list:
 
 class Telegraph(Platform):
     """Telegraph needs no sign-up: without a TELEGRAPH_TOKEN secret the run opens one author account
-    (name Denwix) through the official createAccount call and uses it for that run."""
+    (named after the site) through the official createAccount call and uses it for that run."""
     name, needs = "telegraph", ()
     _run_token = ""
 
@@ -184,7 +185,7 @@ class Telegraph(Platform):
             return env("TELEGRAPH_TOKEN")
         if not Telegraph._run_token:
             resp = self.s.post("https://api.telegra.ph/createAccount", timeout=TIMEOUT, headers=UA, data={
-                "short_name": "Denwix", "author_name": "Denwix", "author_url": "https://denwix.com/"})
+                "short_name": SITE_NAME[:32], "author_name": SITE_NAME, "author_url": SITE_URL})
             data = resp.json() if resp.ok else {}
             Telegraph._run_token = (data.get("result") or {}).get("access_token", "")
         return Telegraph._run_token
@@ -195,8 +196,8 @@ class Telegraph(Platform):
             return PublishResult(False, "failed", "telegraph: could not open an author account")
         nodes = telegraph_nodes(post["html"])
         resp = self.s.post("https://api.telegra.ph/createPage", timeout=TIMEOUT, headers=UA, data={
-            "access_token": token, "title": post["title"][:256], "author_name": "Denwix",
-            "author_url": "https://denwix.com/", "content": json.dumps(nodes, ensure_ascii=False),
+            "access_token": token, "title": post["title"][:256], "author_name": SITE_NAME,
+            "author_url": SITE_URL, "content": json.dumps(nodes, ensure_ascii=False),
             "return_content": "false"})
         data = resp.json() if resp.ok else {}
         if data.get("ok"):
@@ -298,7 +299,7 @@ class Tumblr(Platform):
 
         auth = OAuth1(self.key(), env("TUMBLR_CONSUMER_SECRET"),
                       env("TUMBLR_TOKEN"), env("TUMBLR_TOKEN_SECRET"))
-        blog = env("TUMBLR_BLOG") or "denwix.tumblr.com"
+        blog = env("TUMBLR_BLOG") or f"{SITE}.tumblr.com"
         resp = self.s.post(f"https://api.tumblr.com/v2/blog/{blog}/post", auth=auth, timeout=TIMEOUT, headers=UA,
                            data={"type": "text", "format": "html", "title": post["title"], "body": post["html"],
                                  "tags": ",".join(post["tags"]), "state": "published"})
@@ -435,7 +436,7 @@ NETLIFY_API = "https://api.netlify.com/api/v1"
 class Netlify(Platform):
     """Own blog on Netlify: every article is saved under data/netlify/posts and the whole site is redeployed."""
     name = "netlify"
-    site_name = "denwix-tools-blog"
+    site_name = f"{SITE}-tools-blog"
 
     @staticmethod
     def token() -> str:
@@ -480,7 +481,7 @@ class Netlify(Platform):
 
         settings = json.loads(json.dumps(load_settings()))
         settings["blog"] = {**settings.get("blog", {}), "url": site["url"],
-                            "title": settings.get("blog", {}).get("title") or "Denwix Tools Blog"}
+                            "title": settings.get("blog", {}).get("title") or f"{SITE_NAME} Blog"}
         posts = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (self.store() / "posts").glob("*.json")),
                        key=lambda x: x["date"], reverse=True)
         buf = io.BytesIO()
@@ -496,7 +497,7 @@ class Netlify(Platform):
                 items.append(f'<li><a href="{esc(url)}">{esc(p["title"])}</a><br><small>{esc(p["description"])}</small></li>')
             blog = settings["blog"]
             index = f'<main class="in"><h1>{esc(blog["title"])}</h1><ul class="posts">{"".join(items)}</ul></main>'
-            z.writestr("index.html", page(blog["title"], "Guides to the free online tools on Denwix.com.",
+            z.writestr("index.html", page(blog["title"], f"Guides to the {SITE_TAGLINE} on {SITE_DOMAIN}.",
                                           site["url"], index, settings))
             urls = "".join(f"<url><loc>{site['url']}{p['slug']}/</loc><lastmod>{p['date'][:10]}</lastmod></url>" for p in posts)
             z.writestr("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -661,7 +662,7 @@ class Mastodon(Platform):
 
 # ---------------------------------------------------------------- Bluesky (link post with card)
 class Bluesky(Platform):
-    """App password from BLUESKY_APP_PASSWORD or BSKY_API_KEY; handle from BLUESKY_HANDLE (default denwix.bsky.social)."""
+    """App password from BLUESKY_APP_PASSWORD or BSKY_API_KEY; handle from BLUESKY_HANDLE (default <site>.bsky.social)."""
     name, full_article = "bluesky", False
     API = "https://bsky.social/xrpc"
 
@@ -671,7 +672,7 @@ class Bluesky(Platform):
 
     @staticmethod
     def handle() -> str:
-        return (env("BLUESKY_HANDLE") or env("BSKY_HANDLE") or "denwix.bsky.social").lstrip("@")
+        return (env("BLUESKY_HANDLE") or env("BSKY_HANDLE") or f"{SITE}.bsky.social").lstrip("@")
 
     def available(self) -> bool:
         return bool(self.password())
@@ -759,9 +760,9 @@ def enabled_platforms(settings: dict, session: requests.Session | None = None) -
 def build_post(meta: dict, body_markdown: str, devto_url: str, image_url: str, disclosure: str | None,
                cover_url: str = "") -> dict:
     """Everything a platform needs. `body_markdown` already has absolute image URLs."""
-    tool, tool_url = meta.get("tool", "Denwix"), meta.get("tool_url", "https://denwix.com/")
+    tool, tool_url = meta.get("tool", SITE_NAME), meta.get("tool_url", SITE_URL)
     lead = f"*Originally published on [dev.to]({devto_url}).*\n\n" if devto_url else ""
-    tail = f"\n\n**Try it yourself:** [{tool} on Denwix]({tool_url}). It is free and runs in your browser.\n"
+    tail = f"\n\n**{SITE_CTA_LABEL}:** [{tool} on {SITE_NAME}]({tool_url}). {SITE_CTA_NOTE}\n"
     if disclosure:
         tail += f"\n---\n\n*{disclosure}*\n"
     full_md = lead + body_markdown.strip() + tail

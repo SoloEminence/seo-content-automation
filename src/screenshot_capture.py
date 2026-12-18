@@ -1,4 +1,4 @@
-"""Real screenshots of Denwix tool pages with Playwright (Chromium), optimised with Pillow.
+"""Real screenshots of site tool pages with Playwright (Chromium), optimised with Pillow.
 
 The capture never types into or submits a tool: it only loads the public page
 and photographs what any visitor sees.
@@ -11,22 +11,23 @@ import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageStat
+from .common import SITE_NAME
 
 log = logging.getLogger("screenshots")
 
 ALT_TEMPLATES = {
-    "tool-interface": "{name} on Denwix: the tool interface as it appears when the page opens",
-    "tool-panel": "{name} on Denwix: close-up of the main working area and its options",
-    "full-page": "{name} on Denwix: full page view including the tool and its guide",
-    "page-guide": "{name} on Denwix: the guide and explanation section of the page",
+    "tool-interface": "{name} on {site}: the tool interface as it appears when the page opens",
+    "tool-panel": "{name} on {site}: close-up of the main working area and its options",
+    "full-page": "{name} on {site}: full page view including the tool and its guide",
+    "page-guide": "{name} on {site}: the guide and explanation section of the page",
 }
 
 
 def alt_text(tool_name: str, kind: str, highlights: list[str] | None = None) -> str:
-    text = ALT_TEMPLATES.get(kind, "{name} on Denwix").format(name=tool_name.strip())
+    text = ALT_TEMPLATES.get(kind, "{name} on {site}").format(name=tool_name.strip(), site=SITE_NAME)
     if highlights:
         part = {"tool-interface": "tool interface", "tool-panel": "working area", "page-guide": "guide section"}.get(kind, "page")
-        text = f"{tool_name.strip()} {part} on Denwix with " + " and ".join(highlights) + " highlighted"
+        text = f"{tool_name.strip()} {part} on {SITE_NAME} with " + " and ".join(highlights) + " highlighted"
     if len(text) > 125:
         text = text[:122].rsplit(" ", 1)[0] + "..."
     return text

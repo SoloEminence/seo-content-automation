@@ -16,6 +16,7 @@ import requests
 
 from .common import word_count
 from .duplicate_detector import title_similarity
+from .common import SITE_NAME
 
 log = logging.getLogger("checker")
 
@@ -84,7 +85,7 @@ def url_ok(url: str, want_image: bool = False, session: requests.Session | None 
     session = session or requests
     for attempt in range(tries):
         try:
-            resp = session.get(url, timeout=30, stream=True, headers={"User-Agent": "DenwixSeoChecker/1.0"})
+            resp = session.get(url, timeout=30, stream=True, headers={"User-Agent": "SiteSeoChecker/1.0"})
             ctype = resp.headers.get("Content-Type", "")
             resp.close()
             if resp.status_code == 200 and (not want_image or ctype.startswith("image/")):
@@ -144,7 +145,7 @@ def check_article(*, settings: dict, title: str, description: str, tags: list[st
     if disclosure and disclosure not in body:
         r.errors.append("AI-assistance disclosure missing")
 
-    # Originality: no copying from our own earlier articles or from the Denwix page itself.
+    # Originality: no copying from our own earlier articles or from the site page itself.
     r.checked.append("originality")
     pl = settings.get("plagiarism", {})
     words = plain_words(body.replace(disclosure, "") if disclosure else body)
@@ -168,11 +169,11 @@ def check_article(*, settings: dict, title: str, description: str, tags: list[st
         run = longest_shared_run(words, src, pl.get("max_copied_run_words", 12))
         r.originality["longest_run_copied_from_site"] = run
         if run >= pl.get("max_copied_run_words", 12):
-            r.errors.append(f"{run} words in a row copied from the Denwix page text")
+            r.errors.append(f"{run} words in a row copied from the {SITE_NAME} page text")
         share = copied_share(words, src)
         r.originality["overlap_with_site"] = round(share, 3)
         if share > pl.get("max_overlap_site", 0.05):
-            r.errors.append(f"{share:.0%} of the text repeats the Denwix page text")
+            r.errors.append(f"{share:.0%} of the text repeats the {SITE_NAME} page text")
 
     # Images
     r.checked.append("images")
@@ -196,10 +197,10 @@ def check_article(*, settings: dict, title: str, description: str, tags: list[st
     r.checked.append("links")
     links = LINK_RE.findall(body)
     if not any(urlparse(u).netloc.lower() == host for _, u in links):
-        r.errors.append("no link to Denwix")
+        r.errors.append(f"no link to {SITE_NAME}")
     for anchor, url in links:
         if urlparse(url).netloc.lower() != host:
-            r.errors.append(f"non-Denwix link: {url}")
+            r.errors.append(f"non-{SITE_NAME} link: {url}")
         elif not link_ok(url):
             r.errors.append(f"dead link: {url}")
     if len(links) > a.get("max_links_per_article", 5) + 1:

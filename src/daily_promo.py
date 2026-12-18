@@ -1,4 +1,4 @@
-"""One designed Mastodon post a day that links straight to a Denwix tool page.
+"""One designed Mastodon post a day that links straight to a site's tool page.
 
 The tool is the one promoted least recently. Gemini writes a short, original hook and three benefit lines
 from the scanned facts (never the page's own sentences); without Gemini the post is built from the facts.
@@ -12,6 +12,7 @@ import re
 
 from .common import local_now, utc_now_iso
 from .syndication import Mastodon, clip, first_sentence
+from .common import SITE_NAME
 
 log = logging.getLogger("promo")
 
@@ -50,7 +51,7 @@ def fallback_copy(tool: dict) -> dict:
         if 8 <= len(head) <= 70:
             points.append(head)
     return {"hook": first_sentence(tool.get("meta_description") or tool.get("description", ""), 140),
-            "points": points[:3], "hashtags": ["FreeTools", "WebTools", "Denwix"], "source": "facts"}
+            "points": points[:3], "hashtags": ["FreeTools", "WebTools", SITE_NAME.replace(" ", "")], "source": "facts"}
 
 
 def write_copy(tool: dict, writer) -> dict | None:
@@ -74,7 +75,7 @@ def write_copy(tool: dict, writer) -> dict | None:
 def promo_text(tool: dict, copy: dict, limit: int = 490) -> str:
     icons = ["⚡", "🔒", "🎯"]
     for count in (3, 2, 1, 0):
-        lines = [f"🧰 {tool['name']}: free on Denwix", copy["hook"],
+        lines = [f"🧰 {tool['name']}: free on {SITE_NAME}", copy["hook"],
                  "\n".join(f"{icons[i]} {p}" for i, p in enumerate(copy["points"][:count])),
                  f"👉 Try it now: {tool['url']}",
                  "No sign-up needed.",
@@ -82,7 +83,7 @@ def promo_text(tool: dict, copy: dict, limit: int = 490) -> str:
         text = "\n\n".join(x for x in lines if x)
         if len(text) <= limit:
             return text
-    return clip(f"🧰 {tool['name']}: free on Denwix\n\n👉 {tool['url']}", limit)
+    return clip(f"🧰 {tool['name']}: free on {SITE_NAME}\n\n👉 {tool['url']}", limit)
 
 
 def post_daily_promo(settings: dict, tools_db: dict, history: dict, get_writer=None) -> None:

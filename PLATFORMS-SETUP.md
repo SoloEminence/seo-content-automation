@@ -1,5 +1,8 @@
 # Cross-posting setup
 
+> **More than one site?** The names below are Denwix's. For any other site, add the same secret with the site's
+> prefix, for example `MY_SITE__MASTODON_TOKEN` for `config/sites/my-site.json`. See "Running it for more than one site" in the README.
+
 Every article that goes live on dev.to is also posted to each platform below that has its secrets.
 Nothing else needs changing: add the secrets and the next run (or a catch-up run) posts the last 7 days of
 articles there. Each copy starts with "Originally published on dev.to" and ends with the Denwix tool link.

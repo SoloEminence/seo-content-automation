@@ -14,7 +14,7 @@ log = logging.getLogger("duplicates")
 
 STOPWORDS = set(
     "a an the and or of to for in on with by from how what why when your you is are be use using guide "
-    "tool tools free online denwix best way ways step steps into vs can it its this that".split()
+    "tool tools free online best way ways step steps into vs can it its this that".split()
 )
 LIVE_STATUSES = {"generated", "published", "medium_draft", "draft_created", "check_failed", "publish_unavailable", "publish_failed"}
 
@@ -97,7 +97,8 @@ class DuplicateDetector:
             and t.get("last_http_status", 200) == 200 and not self.tool_on_cooldown(t["url"], now)
         ]
         rng.shuffle(eligible)
-        eligible.sort(key=lambda t: (t.get("last_article_date") or "", t.get("article_count", 0)))
+        # New tools first (never written about, tool pages before blog pages), then the least recently covered.
+        eligible.sort(key=lambda t: (t.get("last_article_date") or "", t.get("kind", "tool") != "tool", t.get("article_count", 0)))
         same_day = self.cfg.get("same_day_tool_similarity_threshold", 0.6)
         chosen: list[tuple[dict, str]] = []
         for tool in eligible:

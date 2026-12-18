@@ -1,1 +1,1 @@
-"""Denwix content automation package."""
+"""Multi-site content automation package."""

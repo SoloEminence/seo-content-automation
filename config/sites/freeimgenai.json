@@ -1,0 +1,27 @@
+{
+  "enabled": true,
+  "site": {
+    "name": "FreeImGen AI",
+    "tagline": "free image and video tools",
+    "base_url": "https://freeimgenai.com/",
+    "user_agent": "SiteSeoChecker/1.0 (+https://freeimgenai.com/)",
+    "exclude_path_patterns": [
+      "^/$",
+      "(^|/)(privacy-policy|privacy|cookie-policy|cookies|terms-and-conditions|terms|terms-of-service|disclaimer|dmca|refund-policy)(/|$)",
+      "(^|/)(contact-us|contact|about|about-us|login|log-in|register|sign-up|signup|my-account|account|cart|checkout|pricing|admin|auth|go)(/|$)",
+      "(^|/)(author|category|tag|tags|feed|api|search)(/|$)",
+      "/page/\\d+/?$"
+    ],
+    "blog_path_patterns": [
+      "^/blog/"
+    ]
+  },
+  "articles": {
+    "ai_disclosure_text": "This article was drafted with AI assistance and is based on the publicly documented features of the tool on freeimgenai.com."
+  },
+  "blog": {
+    "title": "FreeImGen AI Blog",
+    "description": "Practical guides to the free image and video tools on freeimgenai.com.",
+    "url": "https://soloeminence.github.io/seo-content-automation/freeimgenai/"
+  }
+}

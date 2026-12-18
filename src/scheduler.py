@@ -2,19 +2,23 @@
 from __future__ import annotations
 
 import logging
+import os
 import random
 from datetime import date
 
 from .common import local_now, parse_iso
 from .duplicate_detector import DuplicateDetector
+from .common import SITE
 
 log = logging.getLogger("scheduler")
 
 
 def daily_target(settings: dict, today: date) -> int:
+    if os.environ.get("DAILY_TARGET", "").strip():  # this site's share of the all-sites plan (src/daily_plan.py)
+        return int(os.environ["DAILY_TARGET"])
     a = settings["articles"]
     lo, hi = int(a.get("per_day_min", 2)), int(a.get("per_day_max", 3))
-    return random.Random(f"denwix-{today.isoformat()}").randint(min(lo, hi), max(lo, hi))
+    return random.Random(f"{SITE}-{today.isoformat()}").randint(min(lo, hi), max(lo, hi))
 
 
 def done_today(settings: dict, history: dict, today: date) -> int:

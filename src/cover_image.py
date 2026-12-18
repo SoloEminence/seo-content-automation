@@ -1,10 +1,11 @@
-"""Branded cover image (1000x420, dev.to cover size): title, tool name, denwix.com and a screenshot card."""
+"""Branded cover image (1000x420, dev.to cover size): title, tool name, site domain and a screenshot card."""
 from __future__ import annotations
 
 import logging
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from .common import SITE_DOMAIN, SITE_TAGLINE
 
 log = logging.getLogger("cover")
 
@@ -97,7 +98,7 @@ def make_cover(title: str, label: str, screenshot: Path | None, dest: Path) -> P
         y += int(size * 1.22)
 
     foot = _font(REGULAR_FONTS, 20)
-    draw.text((50, H - 52), "denwix.com  ·  free online tools", font=foot, fill=(203, 213, 225))
+    draw.text((50, H - 52), f"{SITE_DOMAIN}  ·  {SITE_TAGLINE}", font=foot, fill=(203, 213, 225))
     dest.parent.mkdir(parents=True, exist_ok=True)
     img.save(dest, "PNG", optimize=True)
     log.info("Cover image saved (%d KB)", dest.stat().st_size // 1024)

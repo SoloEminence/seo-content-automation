@@ -20,10 +20,12 @@ import markdown
 from .cover_image import COVER_NAME
 
 from .common import ARTICLES_DIR, HISTORY_PATH, ROOT, load_settings, read_json, word_count
+from .common import SITE, SITE_CTA_LABEL, SITE_CTA_NOTE, SITE_NAME, SITE_DOMAIN
 
 log = logging.getLogger("site")
 
-SITE_DIR = ROOT / "site"
+# Denwix is the Pages root; every other site is built into site/<slug>/ after it (build() wipes its own folder).
+SITE_DIR = ROOT / "site" if SITE == "denwix" else ROOT / "site" / SITE
 
 CSS = """
 :root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#1d4ed8;--soft:#f1f5f9;--accent:#f59e0b}
@@ -86,7 +88,7 @@ def page(title: str, description: str, url: str, body: str, settings: dict, extr
 <header class="top"><div class="in"><a href="{esc(blog['url'])}">{esc(blog['title'])}</a>
 <nav><a href="{esc(blog['url'])}">Articles</a><a href="{esc(settings['site']['base_url'])}">Free tools</a></nav></div></header>
 {body}
-<footer><div class="in">Guides to the free online tools on <a href="{esc(settings['site']['base_url'])}">Denwix.com</a>.
+<footer><div class="in">Guides to the free online tools on <a href="{esc(settings['site']['base_url'])}">{esc(SITE_DOMAIN)}</a>.
 <a href="{esc(blog['url'])}feed.xml">RSS</a></div></footer>
 </body>
 </html>
@@ -159,8 +161,8 @@ def build(settings: dict | None = None, out_dir: Path = SITE_DIR) -> int:
         tool = meta.get("tool", "this tool")
         ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": meta.get("title", ""),
               "description": meta.get("description", ""), "datePublished": post["date"], "dateModified": post["date"],
-              "mainEntityOfPage": url, "author": {"@type": "Organization", "name": "Denwix", "url": settings["site"]["base_url"]},
-              "publisher": {"@type": "Organization", "name": "Denwix", "url": settings["site"]["base_url"]},
+              "mainEntityOfPage": url, "author": {"@type": "Organization", "name": SITE_NAME, "url": settings["site"]["base_url"]},
+              "publisher": {"@type": "Organization", "name": SITE_NAME, "url": settings["site"]["base_url"]},
               "keywords": ", ".join(meta.get("tags", [])), "wordCount": word_count(body_markdown(post["dir"]))}
         if cover_url:
             ld["image"] = cover_url
@@ -170,7 +172,7 @@ def build(settings: dict | None = None, out_dir: Path = SITE_DIR) -> int:
 <p class="sub">{esc(meta.get('subtitle', ''))}</p>
 {f'<img class="cover" src="screenshots/{COVER_NAME}" width="1000" height="420" alt="{esc(meta.get("title", ""))}">' if has_cover else ''}
 {content}
-<div class="cta"><strong>Try it yourself:</strong> <a href="{esc(tool_url)}">{esc(tool)} on Denwix</a>. It is free and runs in your browser.</div>
+<div class="cta"><strong>{esc(SITE_CTA_LABEL)}:</strong> <a href="{esc(tool_url)}">{esc(tool)} on {esc(SITE_NAME)}</a>. {esc(SITE_CTA_NOTE)}</div>
 {f'<p class="note"><em>{esc(disclosure)}</em></p>' if disclosure else ''}
 </article></main>"""
         head = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'

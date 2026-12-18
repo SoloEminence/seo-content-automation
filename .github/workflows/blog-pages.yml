@@ -3,11 +3,11 @@ name: Blog on GitHub Pages
 # Rebuilds the blog after every publisher run (scheduled or manual) and on pushes that touch articles.
 on:
   workflow_run:
-    workflows: ["Daily Denwix publisher"]
+    workflows: ["Daily content publisher"]
     types: [completed]
   push:
     branches: [main]
-    paths: ["articles/**", "data/history.json", "src/site_builder.py", "static/**", ".github/workflows/blog-pages.yml"]
+    paths: ["articles/**", "sites/**", "config/sites/**", "data/history.json", "src/site_builder.py", "static/**", ".github/workflows/blog-pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -32,7 +32,12 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install markdown PyYAML requests Pillow tzdata beautifulsoup4
-      - run: python -m src.site_builder
+      - name: Build every site's blog (Denwix at the root, others under /<slug>/)
+        run: |
+          python -m src.site_builder
+          for s in $(python -c "from src.common import list_sites; print(' '.join(list_sites()))"); do
+            if [ "$s" != "denwix" ]; then SITE="$s" python -m src.site_builder; fi
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

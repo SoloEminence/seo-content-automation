@@ -122,11 +122,14 @@
       "published": true,
       "max_tags": 4,
       "canonical_url": "",
-      "image_base_url": "https://raw.githubusercontent.com/mediawizards/denwix-content-automation/main",
+      "image_base_url": "https://raw.githubusercontent.com/SoloEminence/seo-content-automation/main",
       "note": "dev.to cannot upload images; each article folder is pushed to this public repo first and screenshots are linked from image_base_url. Empty = posts without screenshots."
     },
     "syndication": {
-      "disabled": ["paragraph", "hashnode"],
+      "disabled": [
+        "paragraph",
+        "hashnode"
+      ],
       "disabled_note": "paragraph: free plan returns 403 on publish (needs paid Launch plan). hashnode: API answers 'Publication does not have an active Pro plan' and gql.hashnode.com returns non-JSON.",
       "max_new_articles_per_run": 6,
       "note": "Full-article platforms each get their own Gemini-written article (different angle) that passes the originality and pre-publish checks; Mastodon/Bluesky get a link post to the dev.to article."
@@ -145,7 +148,7 @@
     "enabled": true,
     "title": "Denwix Blog",
     "description": "Practical guides to the free online tools on Denwix.com: how they work, common problems and step-by-step fixes.",
-    "url": "https://mediawizards.github.io/denwix-content-automation/"
+    "url": "https://soloeminence.github.io/seo-content-automation/"
   },
   "plagiarism": {
     "max_overlap_own": 0.08,
@@ -153,5 +156,17 @@
     "max_copied_run_words": 12,
     "note": "Pre-publish originality gate: share of 8-word phrases repeated from earlier articles / the Denwix page, and longest verbatim run from the page.",
     "max_copied_run_words_own": 15
+  },
+  "reddit": {
+    "enabled": true,
+    "tools_per_run": 2,
+    "threads_per_tool": 3,
+    "max_age_days": 30,
+    "note": "Finds Reddit threads a tool can help with and drafts replies into reddit-opportunities.md. Never posts: answer them by hand."
+  },
+  "daily_total": {
+    "min": 2,
+    "max": 3,
+    "note": "Articles per day across ALL sites together (scheduled runs). Tools are picked at random, new tools first. articles.per_day_min/max only apply when one site is run on its own."
   }
 }

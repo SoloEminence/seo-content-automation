@@ -1,0 +1,34 @@
+{
+  "enabled": true,
+  "site": {
+    "name": "QuestLoops",
+    "tagline": "free online tools",
+    "base_url": "https://questloops.com/",
+    "user_agent": "SiteSeoChecker/1.0 (+https://questloops.com/)",
+    "exclude_path_patterns": [
+      "^/$",
+      "(^|/)(privacy-policy|privacy|cookie-policy|cookies|terms-and-conditions|terms|terms-of-service|disclaimer|dmca|refund-policy)(/|$)",
+      "(^|/)(contact-us|contact|about|about-us|login|log-in|register|sign-up|signup|my-account|account|cart|checkout|pricing|admin|auth|go)(/|$)",
+      "(^|/)(author|category|tag|tags|feed|api|search)(/|$)",
+      "/page/\\d+/?$",
+      "^/tools(/|$)",
+      "^/deals?(/|$)",
+      "^/compare",
+      "^/comparisons?(/|$)",
+      "^/for(/|$)",
+      "^/vs(/|$)",
+      "^/web-tools/?$"
+    ],
+    "blog_path_patterns": [
+      "^/blog/"
+    ]
+  },
+  "articles": {
+    "ai_disclosure_text": "This article was drafted with AI assistance and is based on the publicly documented features of the tool on questloops.com."
+  },
+  "blog": {
+    "title": "QuestLoops Blog",
+    "description": "Practical guides to the free online tools on questloops.com.",
+    "url": "https://soloeminence.github.io/seo-content-automation/questloops/"
+  }
+}

@@ -11,6 +11,7 @@ from typing import Any, Callable
 
 from .common import word_count
 from .yoast_check import check as yoast_check, feedback as yoast_feedback
+from .common import SITE_NAME
 
 log = logging.getLogger("gemini")
 
@@ -19,7 +20,15 @@ BANNED_PHRASES = [
     "in today's digital", "in today's fast-paced", "game-changer", "game changer", "revolutionary",
     "unleash", "unlock the power", "delve", "seamless", "look no further", "ultimate guide",
     "as an ai", "cutting-edge", "supercharge",
+    # humanizer list: words and phrases that mark text as AI-written
+    "tapestry", "testament to", "underscore", "pivotal", "intricate", "fostering", "garner", "interplay",
+    "showcasing", "vibrant", "nestled", "boasts", "stands as", "serves as", "it's not just", "not only",
+    "let's dive", "dive in", "dive into", "here's what you need to know", "at its core", "the real question",
+    "in order to", "due to the fact", "the future looks bright", "exciting times", "i hope this helps",
+    "whether you're", "embark", "navigate the", "realm", "elevate", "empower", "robust", "streamline",
+    "effortless", "harness", "in conclusion", "it's worth noting", "it is worth noting", "plays a crucial role",
 ]
+DASHES = re.compile(r"\s*[\u2014\u2013]\s*|(?<=\w) -- (?=\w)")
 
 SYSTEM_INSTRUCTION = """You are an experienced technical writer who writes clear, honest, practical guides.
 Rules you never break:
@@ -31,6 +40,14 @@ Rules you never break:
 - No exaggerated marketing language and no keyword stuffing.
 - Write for real readers: concrete steps, realistic examples, plain language.
 - Only use links from the ALLOWED LINKS list, as inline markdown links with natural anchor text. Never write any other URL.
+Write like a person who uses the tool, not like an AI:
+- Never use em dashes or en dashes. Use a period, comma, colon or parentheses.
+- Plain words and simple verbs (is, has, use). Not: delve, crucial, pivotal, seamless, robust, leverage, elevate,
+  empower, streamline, harness, landscape, realm, tapestry, testament, showcase, underscore, foster, navigate.
+- No "it's not just X, it's Y", no forced groups of three, no "let's dive in", no "in today's ...", no "whether you're ...".
+- No filler ("in order to", "it's worth noting"), no stacked hedging, no generic upbeat ending. End on a concrete next step.
+- Sentence case headings, no emojis, no bold labels at the start of list items, bold only where it really helps.
+- Vary sentence length. Short and long, the way people talk. Say the same thing with the same word each time.
 Return valid JSON only."""
 
 
@@ -57,10 +74,10 @@ def build_prompt(tool: dict, angle: str, intro_style: str, related: list[dict], 
     ]
     avoid = "\n".join(f"- {t}" for t in avoid_titles[-40:]) or "- (none yet)"
     source_rule = ("" if tool.get("kind", "tool") == "tool" else
-                   "\nThe source is an existing Denwix " + kind + ". Do NOT copy or paraphrase its text: write a new, "
+                   f"\nThe source is an existing {SITE_NAME} " + kind + ". Do NOT copy or paraphrase its text: write a new, "
                    "independent article on the same subject from the ANGLE below, and link to the source page as the "
                    "place to read more or use the related tools.\n")
-    return f"""Write one original article in {a.get('language', 'English')} about the Denwix {kind} below.
+    return f"""Write one original article in {a.get('language', 'English')} about the {SITE_NAME} {kind} below.
 {source_rule}
 ANGLE: {angle}
 INTRODUCTION STYLE: {intro_style}
@@ -128,12 +145,12 @@ def normalize_article(data: dict) -> dict:
         tags = [t.strip() for t in tags.split(",")]
     tags = [re.sub(r"\s+", " ", str(t)).strip()[:25] for t in tags if str(t).strip()][:5]
     return {
-        "title": re.sub(r"\s+", " ", str(data.get("title", ""))).strip().strip('"'),
-        "subtitle": re.sub(r"\s+", " ", str(data.get("subtitle", ""))).strip(),
+        "title": DASHES.sub(", ", re.sub(r"\s+", " ", str(data.get("title", "")))).strip().strip('"'),
+        "subtitle": DASHES.sub(", ", re.sub(r"\s+", " ", str(data.get("subtitle", "")))).strip(),
         "meta_description": str(data.get("meta_description", "")).strip()[:170],
         "tags": tags,
         "focus_keyword": str(data.get("focus_keyword", "")).strip(),
-        "markdown": body,
+        "markdown": DASHES.sub(", ", re.sub(r"(?<=\d)\s*[\u2013\u2014]\s*(?=\d)", "-", body)),  # hard ban on em/en dashes
     }
 
 
@@ -174,7 +191,9 @@ def validate_article(article: dict, settings: dict) -> tuple[list[str], list[str
         soft.append("no conclusion section")
     low = body.lower()
     used = [p for p in BANNED_PHRASES if p in low]
-    if used:
+    if len(used) >= 3:  # one slip is tolerated; a pattern is sent back for a rewrite
+        hard.append("rewrite these AI-sounding phrases in plain words: " + ", ".join(used))
+    elif used:
         soft.append("avoid phrases: " + ", ".join(used))
     return hard, soft
 
@@ -239,10 +258,10 @@ class GeminiWriter:
         log.info("Gemini models available to this key: %s", ", ".join(names[:10]) or "none")
         return names
 
-    def _call(self, prompt: str) -> str:
+    def _call(self, prompt: str, config: Any = None) -> str:
         while True:
             try:
-                return self._call_main(prompt)
+                return self._call_main(prompt, config)
             except GeminiError:
                 backups = getattr(self, "_backups", None) or []
                 if not backups:
@@ -251,10 +270,10 @@ class GeminiWriter:
                 log.warning("Gemini key failed; switching to the backup key %s", name)
                 self.client = make()
 
-    def _call_main(self, prompt: str) -> str:
+    def _call_main(self, prompt: str, config: Any = None) -> str:
         models = list(getattr(self, "_working_models", None) or [self.cfg["model"]] + list(self.cfg.get("fallback_models", [])))
         try:
-            return self._call_models(models, prompt)
+            return self._call_models(models, prompt, config)
         except GeminiError as exc:
             if not getattr(self, "_all_404", False):
                 raise
@@ -263,9 +282,9 @@ class GeminiWriter:
                 raise GeminiError("None of the configured Gemini models exist any more and no replacement was found") from exc
             log.warning("Configured models are retired; using %s (update gemini.model in settings.json)", found[0])
             self._working_models = found
-            return self._call_models(found, prompt)
+            return self._call_models(found, prompt, config)
 
-    def _call_models(self, models: list[str], prompt: str) -> str:
+    def _call_models(self, models: list[str], prompt: str, config: Any = None) -> str:
         self._all_404 = True
         max_retries = int(self.cfg.get("max_retries", 5))
         base = float(self.cfg.get("initial_backoff_seconds", 10))
@@ -274,7 +293,7 @@ class GeminiWriter:
         for model in models:
             for attempt in range(1, max_retries + 1):
                 try:
-                    resp = self.client.models.generate_content(model=model, contents=prompt, config=self._config())
+                    resp = self.client.models.generate_content(model=model, contents=prompt, config=config or self._config())
                     text = getattr(resp, "text", None)
                     if not text:
                         raise GeminiError("empty response (possibly blocked by safety filters)")

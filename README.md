@@ -64,6 +64,72 @@ Medium's rules ask for AI-assisted writing to be disclosed. Each `medium.md` end
 - Two catch-up runs (14:00 and 19:00 PKT) only make up articles the morning run missed.
 - Retired Gemini models are replaced automatically by the newest available flash model.
 
+## Running it for more than one site
+
+Every site gets its own file in `config/sites/`: questloops, trydocsy, freeimgenai, bilivideodownloader and
+strikethroughtext. `xtools.json` (xtools.questloops.com) is skipped on purpose. `denwix.json` is switched off (`"enabled": false`) and only keeps its old
+articles and blog in place. Copy
+`config/sites/_example.json` to `config/sites/<slug>.json` (lowercase letters, digits, dashes) to add another.
+That file only holds what differs from `config/settings.json`: at least `site.name`, `site.base_url`,
+`articles.ai_disclosure_text` and `blog` (title, description, and `url` ending in `/<slug>/`). Set
+`"enabled": false` to pause a site.
+
+- **How much gets posted:** 2-3 articles a day **in total across all sites** (`daily_total` in settings.json).
+  Each morning the plan picks that many tools at random from every site, tools nobody has written about yet
+  first, and saves it in `data/daily_plan.json`. So if you add 10 new tools across your sites, they go out 2-3 a
+  day until all of them have an article, then the plan keeps rotating through older tools with new angles.
+  Articles are written on the day they go out, so screenshots and links are fresh and the Gemini quota is spread out.
+- **Daily run:** the publisher runs every enabled site one after another with its share of the plan (often 0).
+  Sites with 0 still retry failed posts, cross-post and look for Reddit threads. To run one site by hand, fill in
+  **site** when you start the workflow; it then uses that site's `articles.per_day_min/max`.
+- **Files:** Denwix keeps `articles/` and `data/`. Every other site writes to `sites/<slug>/articles/` and
+  `sites/<slug>/data/`, so cooldowns, history and duplicate checks are separate for each site.
+- **Blog:** GitHub Pages serves Denwix at the root and every other site under `/<slug>/`.
+- **Links:** the link checker only allows links to the site the article is about.
+- **Secrets:** the Gemini keys are shared. For the posting accounts, a site looks for `<SLUG>__<NAME>` first
+  (dashes become underscores, e.g. `MY_SITE__DEVTO_API_KEY`), then `SHARED__<NAME>` (one account that posts for
+  every site, e.g. `SHARED__MASTODON_TOKEN`), and Denwix finally the plain name. A site with neither skips that
+  platform, so a site never posts on another site's own account by accident.
+- **Locally:** `SITE=<slug> python -m src.main --dry-run` (PowerShell: `$env:SITE="<slug>"; python -m src.main --dry-run`).
+  `python -m src.daily_plan` prints today's plan.
+- **Health check:** raises a GitHub issue when no site has published on dev.to for 2 days.
+
+## Keys and accounts (.env.local)
+
+Keep every key in `.env.local` in the project folder. Git ignores it, so it never leaves your computer. Each line
+says where to get that key. Local runs read it automatically. The daily run on GitHub can't see the file, so after
+filling it in, copy the filled lines to the repo's GitHub secrets (PowerShell, from the project folder, logged in with
+`gh auth login`):
+
+```powershell
+Get-Content .env.local | Where-Object { $_ -match '^[A-Z0-9_]+=.+' } | Set-Content .env.github; gh secret set -f .env.github; Remove-Item .env.github
+```
+
+Run it again whenever you change a key.
+
+## Writing style (no AI slop)
+
+The writer follows the humanizer rules: no em or en dashes (any left are replaced automatically), plain words
+instead of AI vocabulary (delve, pivotal, seamless, robust, testament...), no "it's not just X, it's Y", no forced
+groups of three, no "let's dive in", no generic upbeat endings, sentence-case headings, no emojis. A draft with three
+or more of the phrases in `BANNED_PHRASES` (`src/gemini_writer.py`) is sent back for a rewrite.
+
+## Reddit: threads to answer by hand
+
+Every day each site checks 2 of its tools (the ones checked longest ago) for Reddit threads from the last 30 days
+where someone has a problem that tool solves. It uses Gemini with Google Search, so **no Reddit API credentials
+are needed**. Each thread gets a drafted reply that answers the question first and mentions the tool once with a
+disclosure. They are listed in `reddit-opportunities.md` (other sites: `sites/<slug>/reddit-opportunities.md`).
+
+**Nothing is posted automatically.** Open the thread, check it is real and still open, read the subreddit's rules,
+make the reply sound like you, and post it from your own account. Then set the thread's `status` to `done` (or
+`skip`) in `data/reddit_queue.json`. Replying where someone asked for exactly this is welcome on Reddit; dropping
+links automatically is what gets accounts and domains banned. Turn it off with `"reddit": {"enabled": false}`.
+
+Optional: `.mcp.json` also adds [reddit-mcp-buddy](https://github.com/karanb192/reddit-mcp-buddy) for browsing
+Reddit from Claude Code, but it needs a Reddit app that Reddit has already approved (new API access closed on
+2026-10-31).
+
 ## Setup (one time)
 
 ### 1. GitHub secrets
@@ -78,7 +144,7 @@ Go to **Repository → Settings → Secrets and variables → Actions → New re
 Or set them from a terminal with the GitHub CLI. It prompts for the value, so the value never shows up in shell history:
 
 ```powershell
-gh secret set GEMINI_API_KEY --repo mediawizards/denwix-content-automation
+gh secret set GEMINI_API_KEY --repo SoloEminence/seo-content-automation
 ```
 
 Secrets reach the code only as environment variables. The logger hides their values (and any `key=`, `token=` or `Bearer …` text) in every log line and traceback. Never commit a key to the repo.
