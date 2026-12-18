@@ -102,7 +102,7 @@ filling it in, copy the filled lines to the repo's GitHub secrets (PowerShell, f
 `gh auth login`):
 
 ```powershell
-Get-Content .env.local | Where-Object { $_ -match '^[A-Z0-9_]+=.+' } | Set-Content .env.github; gh secret set -f .env.github; Remove-Item .env.github
+Get-Content .env.local | Where-Object { $_ -match '^[A-Z0-9_]+=.+' } | Set-Content .env.github; gh secret set -f .env.github --repo SoloEminence/seo-content-automation; Remove-Item .env.github
 ```
 
 Run it again whenever you change a key.
