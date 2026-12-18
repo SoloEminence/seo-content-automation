@@ -28,7 +28,8 @@ def done_today(settings: dict, history: dict, today: date) -> int:
     count = 0
     for e in history.get("articles", []):
         created = parse_iso(e.get("created_at"))
-        if created and created.astimezone(tz).date() == today and e.get("status") != "failed":
+        # Test (dry-run) articles never use up the day's real posts.
+        if created and created.astimezone(tz).date() == today and e.get("status") != "failed" and not e.get("dry_run"):
             count += 1
     return count
 
