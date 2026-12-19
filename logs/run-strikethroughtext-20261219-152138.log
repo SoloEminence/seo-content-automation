@@ -1,0 +1,54 @@
+2026-12-19T15:21:38Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261219-152138.log
+2026-12-19T15:21:42Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-19T15:21:42Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-19T15:21:42Z INFO    [main] Synced dev.to post with the repo article: https://dev.to/thesolo/convert-smart-quotes-to-straight-quotes-avoid-code-errors-3f3d
+2026-12-19T15:21:43Z INFO    [main] === Own telegraph article for Smart quotes to straight quotes | angle: quick checklist for getting good results
+2026-12-19T15:21:43Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-19T15:21:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-19T15:22:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-19T15:22:59Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-19T15:24:20Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-19T15:24:20Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-19T15:24:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-19T15:24:52Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-19T15:25:33Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-19T15:26:55Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-19T15:26:55Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-19T15:29:04Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-19T15:29:04Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.31%, 5 uses); no conclusion section
+2026-12-19T15:29:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-19T15:29:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-19T15:29:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-19T15:30:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-19T15:31:39Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-19T15:31:39Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-19T15:31:51Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-19T15:32:12Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-19T15:32:53Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-19T15:34:15Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-19T15:36:19Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-19T15:36:19Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.34%, 4 uses)
+2026-12-19T15:36:19Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-19T15:36:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-19T15:36:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-19T15:37:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-19T15:38:59Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-19T15:38:59Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-19T15:41:08Z INFO    [gemini] Gemini gemini-3.7-flash answered (attempt 2)
+2026-12-19T15:41:08Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase (or all its words) in at least two '## ' headings; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.2%, 3 uses); avoid phrases: seamless
+2026-12-19T15:41:08Z ERROR   [main] Own article for telegraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 426, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 447, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase (or all its words) in at least two '## ' headings; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.2%, 3 uses); avoid phrases: seamless
+2026-12-19T15:41:28Z INFO    [scheduler] Articles to create this run: 0
+2026-12-19T15:41:28Z INFO    [main] Nothing to do this run
