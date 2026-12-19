@@ -1,0 +1,66 @@
+{
+  "title": "Convert Smart Quotes to Straight Quotes: Avoid Code Errors",
+  "subtitle": "Learn how curved punctuation breaks code, spreadsheets, and scripts, and how to fix text quickly with a free browser tool.",
+  "description": "Avoid broken code, CSV errors, and shell failures. Convert smart quotes to straight quotes instantly with this free browser tool.",
+  "tags": [
+    "text cleanup",
+    "smart quotes",
+    "formatting fix",
+    "developer tools"
+  ],
+  "tool": "Smart quotes to straight quotes",
+  "tool_url": "https://strikethroughtext.online/smart-quotes-to-straight-quotes/",
+  "angle": "common mistakes and how to avoid them",
+  "focus_keyword": "smart quotes to straight quotes",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "smart quotes to straight quotes",
+    "density": 0.49,
+    "uses": 7,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-19T12:52:44+00:00",
+  "words": 1549,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "smart quotes to straight quotes",
+        "url": "https://strikethroughtext.online/smart-quotes-to-straight-quotes/"
+      },
+      {
+        "anchor": "Smart quotes to straight quotes",
+        "url": "https://strikethroughtext.online/smart-quotes-to-straight-quotes/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Smart quotes to straight quotes tool interface on Strikethrough Text Generator with main tool area and the input box..."
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Smart quotes to straight quotes working area on Strikethrough Text Generator with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Smart quotes to straight quotes guide section on Strikethrough Text Generator with the \"Three versions of your text\"..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Smart quotes to straight quotes on Strikethrough Text Generator: full page view including the tool and its guide"
+    }
+  ]
+}
