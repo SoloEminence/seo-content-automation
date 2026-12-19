@@ -144,9 +144,9 @@
         },
         "telegraph": {
           "status": "failed",
-          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase (or all its words) in at least two '## ' headings; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (d",
-          "tries": 2,
-          "at": "2026-12-19T15:41:08+00:00"
+          "reason": "RuntimeError: format check failed: more than one H1",
+          "tries": 3,
+          "at": "2026-12-19T18:42:59+00:00"
         }
       }
     }
