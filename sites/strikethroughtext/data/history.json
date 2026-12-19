@@ -1,0 +1,165 @@
+{
+  "articles": [
+    {
+      "id": "7e6ead417d92",
+      "tool_url": "https://strikethroughtext.online/strikethrough-shortcut/",
+      "tool_name": "Strikethrough shortcut",
+      "angle": "quick checklist for getting good results",
+      "created_at": "2026-12-19T12:35:22+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "could not produce a non-duplicate article"
+    },
+    {
+      "id": "d996b5532d82",
+      "tool_url": "https://strikethroughtext.online/underline-text-generator/",
+      "tool_name": "Underline text generator",
+      "angle": "common mistakes and how to avoid them",
+      "created_at": "2026-12-19T12:38:04+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.41%, 6 uses)"
+    },
+    {
+      "id": "b0085f099f30",
+      "tool_url": "https://strikethroughtext.online/cute-symbols/",
+      "tool_name": "Cute symbols copy and paste",
+      "angle": "troubleshooting guide for typical problems",
+      "created_at": "2026-12-19T12:45:48+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; avoid phrases: underscore"
+    },
+    {
+      "id": "b23a70bab40a",
+      "tool_url": "https://strikethroughtext.online/smart-quotes-to-straight-quotes/",
+      "tool_name": "Smart quotes to straight quotes",
+      "angle": "common mistakes and how to avoid them",
+      "created_at": "2026-12-19T12:52:44+00:00",
+      "status": "published",
+      "dry_run": false,
+      "title": "Convert Smart Quotes to Straight Quotes: Avoid Code Errors",
+      "path": "sites/strikethroughtext/articles/smart-quotes-to-straight-quotes/2026-12-19-convert-smart-quotes-to-straight-quotes-avoid-code-errors",
+      "words": 1549,
+      "screenshots": 4,
+      "minhash": [
+        3421242558281361,
+        16676894735599226,
+        4758412718591758,
+        7434960570585053,
+        7090042337703108,
+        22896798465642583,
+        9879990281351,
+        1304024583454956,
+        7649713749645441,
+        9524231739453011,
+        9386143669163407,
+        8191062856555378,
+        17387581054443061,
+        770463732520039,
+        43076149007812613,
+        20562598213843806,
+        26333603496658554,
+        32600526187254,
+        225866203186953,
+        3326222172742681,
+        17958179324957437,
+        15425870698759182,
+        31604962928310407,
+        348140562255578,
+        17358639772812723,
+        2767962213329983,
+        2473227297393957,
+        15087657688607006,
+        17827727515609659,
+        3229955498053196,
+        1046114768343192,
+        12958199744692286,
+        6134685769049383,
+        3169334863815649,
+        6103524534732191,
+        28658178657728650,
+        1157818332399347,
+        2856971146547492,
+        37568737534271022,
+        24955002781122088,
+        23502799123304357,
+        15881000487365868,
+        10587177307518014,
+        1194879195022804,
+        4582174733880982,
+        6156304226231239,
+        13047553868544052,
+        8451103847750505,
+        8695268368896203,
+        3489313009704688,
+        13338775822898282,
+        6372053071259861,
+        2329233698029161,
+        1795137872879881,
+        2383286329442105,
+        582848249954452,
+        28796431679655472,
+        21580547171279541,
+        292227145663695,
+        19618748331232801,
+        22726141008467748,
+        28744844991674617,
+        18361590592354640,
+        26967711029127446
+      ],
+      "tags": [
+        "text cleanup",
+        "smart quotes",
+        "formatting fix",
+        "developer tools"
+      ],
+      "destinations": {
+        "devto": {
+          "status": "published",
+          "url": "https://dev.to/thesolo/convert-smart-quotes-to-straight-quotes-avoid-code-errors-3f3d",
+          "id": "5312141",
+          "reason": null,
+          "publish_status": "public",
+          "images": true,
+          "check_ok": true
+        }
+      },
+      "urls": {
+        "devto": "https://dev.to/thesolo/convert-smart-quotes-to-straight-quotes-avoid-code-errors-3f3d"
+      },
+      "publish_reason": null,
+      "published_at": "2026-12-19T13:05:51+00:00",
+      "syndication": {
+        "mastodon": {
+          "status": "published",
+          "url": "https://mastodon.social/@solohu/117813120499657724",
+          "id": "117813120499657724",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-19T13:05:54.912354+00:00",
+          "style": 4
+        },
+        "telegraph": {
+          "status": "failed",
+          "reason": "GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; make the meta description 120-156 characters",
+          "tries": 1,
+          "at": "2026-12-19T13:28:20+00:00"
+        }
+      }
+    }
+  ],
+  "daily_promos": [
+    {
+      "date": "2026-12-19",
+      "url": "https://strikethroughtext.online/adopt-me-fonts/",
+      "name": "Adopt Me fonts",
+      "status": "published",
+      "id": "117812907497397323",
+      "post_url": "https://mastodon.social/@solohu/117812907497397323",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-19T12:11:44+00:00"
+    }
+  ]
+}
