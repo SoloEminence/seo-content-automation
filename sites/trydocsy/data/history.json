@@ -106,5 +106,18 @@
       ],
       "publish_reason": "dry run: publishing skipped"
     }
+  ],
+  "daily_promos": [
+    {
+      "date": "2026-12-19",
+      "url": "https://trydocsy.com/4x6-passport-photo-print/",
+      "name": "4×6 Passport Photo Print",
+      "status": "published",
+      "id": "117813266572631338",
+      "post_url": "https://mastodon.social/@solohu/117813266572631338",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-19T13:43:03+00:00"
+    }
   ]
 }
