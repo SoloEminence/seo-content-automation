@@ -1,0 +1,78 @@
+{
+  "title": "How to Convert EPUB to PDF in Your Browser",
+  "subtitle": "Turn reflowable eBooks into fixed, printable A4 documents without uploading your files.",
+  "description": "Learn how to convert EPUB to PDF directly in your browser. Keep your chapters, preserve images, and create printable pages without uploading files.",
+  "tags": [
+    "EPUB to PDF",
+    "eBook conversion",
+    "PDF tools",
+    "document formatting"
+  ],
+  "tool": "EPUB to PDF",
+  "tool_url": "https://trydocsy.com/convert/epub-to-pdf/",
+  "angle": "step-by-step beginner tutorial",
+  "focus_keyword": "convert EPUB to PDF",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "convert EPUB to PDF",
+    "density": 0.36,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-19T16:57:24+00:00",
+  "words": 1574,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "EPUB to PDF",
+        "url": "https://trydocsy.com/convert/epub-to-pdf/"
+      },
+      {
+        "anchor": "EPUB to PDF",
+        "url": "https://trydocsy.com/convert/epub-to-pdf/"
+      },
+      {
+        "anchor": "PDF to SVG",
+        "url": "https://trydocsy.com/convert/pdf-to-svg/"
+      },
+      {
+        "anchor": "Convert PDF to Grayscale",
+        "url": "https://trydocsy.com/pdf/grayscale/"
+      },
+      {
+        "anchor": "PowerPoint to PDF",
+        "url": "https://trydocsy.com/convert/powerpoint-to-pdf/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "EPUB to PDF tool interface on TryDocsy with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "EPUB to PDF working area on TryDocsy with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "EPUB to PDF guide section on TryDocsy with the \"How it works\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "EPUB to PDF on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
