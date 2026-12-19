@@ -1,0 +1,116 @@
+{
+  "title": "Avoid Mistakes When You Convert EPUB to PDF",
+  "subtitle": "Learn how client-side pagination, typography rules, and image support affect your converted documents.",
+  "description": "Learn common errors when you convert EPUB to PDF and how to avoid them. Fix image issues, script limits, and styling surprises with our free guide.",
+  "tags": [
+    "EPUB to PDF",
+    "eBook Conversion",
+    "PDF Tools",
+    "Document Formatting"
+  ],
+  "tool": "EPUB to PDF",
+  "tool_url": "https://trydocsy.com/convert/epub-to-pdf/",
+  "angle": "common mistakes and how to avoid them",
+  "focus_keyword": "convert EPUB to PDF",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "convert EPUB to PDF",
+    "density": 0.38,
+    "uses": 6,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-19T17:04:51+00:00",
+  "words": 1704,
+  "platform": "telegraph",
+  "variant_of": "sites/trydocsy/articles/convert-epub-to-pdf/2026-12-19-how-to-convert-epub-to-pdf-in-your-browser",
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "EPUB to PDF",
+        "url": "https://trydocsy.com/convert/epub-to-pdf/"
+      },
+      {
+        "anchor": "Convert PDF to Grayscale",
+        "url": "https://trydocsy.com/pdf/grayscale/"
+      },
+      {
+        "anchor": "PDF to SVG",
+        "url": "https://trydocsy.com/convert/pdf-to-svg/"
+      },
+      {
+        "anchor": "PowerPoint to PDF",
+        "url": "https://trydocsy.com/convert/powerpoint-to-pdf/"
+      },
+      {
+        "anchor": "EPUB to PDF",
+        "url": "https://trydocsy.com/convert/epub-to-pdf/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "EPUB to PDF tool interface on TryDocsy with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "EPUB to PDF working area on TryDocsy with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "EPUB to PDF guide section on TryDocsy with the \"How it works\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "EPUB to PDF on TryDocsy: full page view including the tool and its guide"
+    }
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for 'convert EPUB to PDF': density 0.37%, 6 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.003,
+      "closest": "2026-12-19-how-to-convert-epub-to-pdf-in-your-browser",
+      "longest_run_copied_from_site": 0,
+      "overlap_with_site": 0.005
+    },
+    "yoast": {
+      "ok": true,
+      "focus_keyphrase": "convert EPUB to PDF",
+      "density": 0.37,
+      "uses": 6,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": true,
+        "meta_length_ok": true
+      },
+      "gaps": [],
+      "warnings": []
+    }
+  }
+}
