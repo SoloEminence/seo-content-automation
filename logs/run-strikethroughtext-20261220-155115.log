@@ -1,0 +1,5 @@
+2026-12-20T15:51:15Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261220-155115.log
+2026-12-20T15:51:19Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-20T15:51:19Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-20T15:51:19Z INFO    [scheduler] Articles to create this run: 0
+2026-12-20T15:51:19Z INFO    [main] Nothing to do this run
