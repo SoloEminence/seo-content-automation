@@ -1,0 +1,82 @@
+2026-12-20T13:14:55Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261220-131455.log
+2026-12-20T13:14:59Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-20T13:14:59Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-20T13:19:23Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-20T13:19:26Z INFO    [promo] Daily tool post on Mastodon: Bionic reading converter -> https://mastodon.social/@solohu/117818835978752659
+2026-12-20T13:19:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T13:19:39Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T13:20:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T13:20:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-20T13:22:02Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T13:22:02Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T13:22:14Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T13:22:36Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T13:23:18Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T13:24:41Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T13:24:41Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T13:24:52Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T13:25:13Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T13:25:55Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-20T13:27:17Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-20T13:27:17Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-20T13:27:18Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T13:27:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-20T13:27:50Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T13:28:31Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T13:29:54Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T13:29:54Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-20T13:30:04Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T13:30:26Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-20T13:31:06Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T13:32:28Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T13:32:28Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-20T13:32:39Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T13:33:00Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-20T13:33:40Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T13:35:02Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-20T13:35:02Z ERROR   [reddit] Reddit search failed for Adopt Me fonts
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/reddit_finder.py", line 83, in find_threads
+    found = parse_threads(writer._call(prompt, config or search_config()))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 264, in _call
+    return self._call_main(prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 276, in _call_main
+    return self._call_models(models, prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 324, in _call_models
+    raise GeminiError(f"Gemini request failed after retries: {last_error.__class__.__name__ if last_error else 'unknown'}")
+src.gemini_writer.GeminiError: Gemini request failed after retries: ClientError
+2026-12-20T13:35:02Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T13:35:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-20T13:35:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-20T13:36:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T13:37:38Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T13:37:38Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T13:37:49Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T13:38:10Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T13:38:52Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-20T13:40:13Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T13:40:13Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-20T13:40:23Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-20T13:40:46Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-20T13:41:29Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-20T13:42:50Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-20T13:42:50Z ERROR   [reddit] Reddit search failed for Bionic reading converter
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/reddit_finder.py", line 83, in find_threads
+    found = parse_threads(writer._call(prompt, config or search_config()))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 264, in _call
+    return self._call_main(prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 276, in _call_main
+    return self._call_models(models, prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 324, in _call_models
+    raise GeminiError(f"Gemini request failed after retries: {last_error.__class__.__name__ if last_error else 'unknown'}")
+src.gemini_writer.GeminiError: Gemini request failed after retries: ClientError
+2026-12-20T13:42:50Z INFO    [reddit] Reddit: 0 new threads to answer
+2026-12-20T13:42:50Z INFO    [scheduler] Articles to create this run: 0
+2026-12-20T13:42:50Z INFO    [main] Nothing to do this run

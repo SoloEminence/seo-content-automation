@@ -162,6 +162,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-19T12:11:44+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "url": "https://strikethroughtext.online/bionic-reading-converter/",
+      "name": "Bionic reading converter",
+      "status": "published",
+      "id": "117818835978752659",
+      "post_url": "https://mastodon.social/@solohu/117818835978752659",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-20T13:19:26+00:00"
     }
   ]
 }
