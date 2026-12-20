@@ -937,9 +937,9 @@
       "last_scanned": "2026-12-18T19:04:11+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "not_published",
-      "last_article_date": null,
-      "article_count": 0
+      "publication_status": "article_generated",
+      "last_article_date": "2026-12-20T16:49:50+00:00",
+      "article_count": 1
     },
     "https://trydocsy.com/image/compress/": {
       "name": "Compress Image Under a Target Size in KB",
@@ -1966,9 +1966,9 @@
       "last_scanned": "2026-12-18T19:05:01+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "published",
-      "last_article_date": "2026-12-20T14:24:28+00:00",
-      "article_count": 1
+      "publication_status": "not_published",
+      "last_article_date": null,
+      "article_count": 0
     },
     "https://trydocsy.com/image/barcode-generator/": {
       "name": "Free Barcode Generator",
@@ -9804,5 +9804,5 @@
       "article_count": 0
     }
   },
-  "last_scan": "2026-12-20T13:44:13+00:00"
+  "last_scan": "2026-12-20T15:52:39+00:00"
 }

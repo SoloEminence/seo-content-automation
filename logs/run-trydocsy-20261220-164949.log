@@ -1,0 +1,30 @@
+2026-12-20T16:49:49Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261220-164949.log
+2026-12-20T16:49:49Z INFO    [scheduler] Articles to create this run: 1
+2026-12-20T16:49:50Z INFO    [main] === How to Flatten a PDF | angle: explain the underlying concept, then show how the tool applies it
+2026-12-20T16:49:50Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-20T16:50:01Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-20T16:50:23Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-20T16:51:06Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T16:52:28Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T16:52:28Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T16:52:39Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T16:53:00Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T16:53:41Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-20T16:55:02Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T16:55:02Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T16:55:13Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-20T16:56:19Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 3)
+2026-12-20T16:56:31Z INFO    [backlinks] Removed link https://trydocsy.com/pdf/flatten/ (link limit reached)
+2026-12-20T16:56:31Z INFO    [backlinks] Removed link https://trydocsy.com/pdf/merge/ (link limit reached)
+2026-12-20T16:56:31Z INFO    [backlinks] Removed link https://trydocsy.com/pdf/organize/ (link limit reached)
+2026-12-20T16:56:36Z INFO    [screenshots] Tool area: upload target (-)
+2026-12-20T16:56:38Z INFO    [screenshots] Saved tool-interface.png (415 KB)
+2026-12-20T16:56:39Z INFO    [screenshots] Saved tool-panel.png (93 KB)
+2026-12-20T16:56:40Z INFO    [screenshots] Saved page-guide.png (105 KB)
+2026-12-20T16:56:43Z INFO    [screenshots] Saved full-page.png (983 KB)
+2026-12-20T16:56:43Z INFO    [cover] Cover image saved (68 KB)
+2026-12-20T16:56:51Z WARNING [common] Resolved git conflict markers in /home/runner/work/seo-content-automation/seo-content-automation/sites/trydocsy/data/tools.json
+2026-12-20T16:56:51Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-20T16:56:52Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-20T16:56:52Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-20T16:56:52Z INFO    [main] Run finished: 1/1 articles created
