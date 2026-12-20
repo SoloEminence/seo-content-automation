@@ -1,0 +1,56 @@
+2026-12-20T11:41:28Z INFO    [main] Run started (dry_run=False) log=run-bilivideodownloader-20261220-114128.log
+2026-12-20T11:41:28Z INFO    [scheduler] Articles to create this run: 1
+2026-12-20T11:41:29Z INFO    [main] === Bilibili to MP3 Converter and Audio Downloader | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-20T11:41:29Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T11:41:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T11:42:02Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T11:42:43Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-20T11:44:03Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T11:44:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-20T11:44:13Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T11:44:35Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T11:45:17Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T11:46:39Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T11:47:35Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-20T11:47:35Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.34%, 5 uses); no conclusion section
+2026-12-20T11:47:35Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T11:47:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T11:48:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T11:51:10Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-20T11:51:10Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.47%, 6 uses)
+2026-12-20T11:51:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T11:51:22Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T11:51:44Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T11:54:40Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-20T11:54:40Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.26%, 4 uses)
+2026-12-20T11:54:40Z ERROR   [main] Article for Bilibili to MP3 Converter and Audio Downloader failed: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.26%, 4 uses)
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.26%, 4 uses)
+2026-12-20T11:55:00Z INFO    [main] === Bstation (bilibili.tv) Video Downloader | angle: explain the underlying concept, then show how the tool applies it
+2026-12-20T11:55:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T11:55:12Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T11:55:34Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T11:56:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T11:57:37Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T11:57:37Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T11:57:48Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T11:58:10Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-20T11:58:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-20T12:00:11Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T12:15:42Z ERROR   [gemini] Gemini gemini-3.5-flash failed: RemoteProtocolError None
+2026-12-20T12:15:42Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-20T12:15:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-20T12:17:39Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-20T12:17:39Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.28%, 4 uses)
+2026-12-20T12:17:40Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-20T12:18:49Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-20T12:18:49Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.35%, 5 uses)
+2026-12-20T12:18:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s

@@ -1,5 +1,56 @@
 {
-  "articles": [],
+  "articles": [
+    {
+      "id": "b22efa382e0a",
+      "tool_url": "https://bilivideodownloader.com/b23-tv-link-expander/",
+      "tool_name": "b23.tv link expander and Bilibili link cleaner",
+      "angle": "step-by-step beginner tutorial",
+      "created_at": "2026-12-20T11:09:39+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.17%, 3 uses)"
+    },
+    {
+      "id": "b2fc79f9df5b",
+      "tool_url": "https://bilivideodownloader.com/bilibili-m4s-to-mp4/",
+      "tool_name": "Bilibili M4S to MP4 converter",
+      "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+      "created_at": "2026-12-20T11:17:25+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.31%, 5 uses)"
+    },
+    {
+      "id": "07599f5ade92",
+      "tool_url": "https://bilivideodownloader.com/bilibili-to-mp4/",
+      "tool_name": "Bilibili to MP4 Converter: Download Bilibili Videos With Sound",
+      "angle": "common mistakes and how to avoid them",
+      "created_at": "2026-12-20T11:22:32+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph"
+    },
+    {
+      "id": "b9f845920092",
+      "tool_url": "https://bilivideodownloader.com/bilibili-comment-viewer/",
+      "tool_name": "Bilibili comment viewer and exporter",
+      "angle": "explain the underlying concept, then show how the tool applies it",
+      "created_at": "2026-12-20T11:24:52+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.2%, 3 uses); avoid phrases: navigate the"
+    },
+    {
+      "id": "d54af0550f09",
+      "tool_url": "https://bilivideodownloader.com/bstation-downloader/",
+      "tool_name": "Bstation (bilibili.tv) Video Downloader",
+      "angle": "frequently misunderstood points, clarified",
+      "created_at": "2026-12-20T11:31:50+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.43%, 7 uses)"
+    }
+  ],
   "daily_promos": [
     {
       "date": "2026-12-19",
@@ -11,6 +62,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-19T10:41:21+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "url": "https://bilivideodownloader.com/bilibili-m4s-to-mp4/",
+      "name": "Bilibili M4S to MP4 converter",
+      "status": "published",
+      "id": "117818233500604421",
+      "post_url": "https://mastodon.social/@solohu/117818233500604421",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-20T10:46:12+00:00"
     }
   ]
 }
