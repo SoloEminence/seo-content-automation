@@ -1,0 +1,155 @@
+2026-12-20T13:44:11Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261220-134411.log
+2026-12-20T13:44:13Z INFO    [scanner] Discovered 219 relevant URLs
+2026-12-20T13:44:13Z INFO    [scanner] Scan done: 0 pages fetched, 112 tools, 48 site articles
+2026-12-20T13:44:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-20T13:45:53Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-20T13:45:55Z INFO    [promo] Daily tool post on Mastodon: AI Metadata Remover -> https://mastodon.social/@solohu/117818940127803369
+2026-12-20T13:45:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-20T13:46:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T13:46:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T13:47:11Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T13:48:33Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T13:48:33Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-20T13:48:45Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T13:49:07Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T13:49:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-20T13:51:11Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T13:51:11Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T13:51:22Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-20T13:51:42Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T13:52:24Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T13:53:46Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-20T13:53:46Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-20T13:53:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-20T13:53:57Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T13:54:18Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T13:55:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-20T13:56:23Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T13:56:23Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-20T13:56:33Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T13:56:55Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T13:57:37Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-20T13:58:58Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T13:58:58Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-20T13:59:09Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-20T13:59:29Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-20T14:00:12Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T14:01:34Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-20T14:01:34Z ERROR   [reddit] Reddit search failed for Merge PDF Free
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/reddit_finder.py", line 83, in find_threads
+    found = parse_threads(writer._call(prompt, config or search_config()))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 264, in _call
+    return self._call_main(prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 276, in _call_main
+    return self._call_models(models, prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 324, in _call_models
+    raise GeminiError(f"Gemini request failed after retries: {last_error.__class__.__name__ if last_error else 'unknown'}")
+src.gemini_writer.GeminiError: Gemini request failed after retries: ClientError
+2026-12-20T14:01:34Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T14:01:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T14:02:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-20T14:02:51Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T14:04:13Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T14:04:13Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T14:04:24Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-20T14:04:46Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-20T14:05:29Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T14:06:51Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T14:06:51Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T14:07:02Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-20T14:07:24Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T14:08:06Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-20T14:09:26Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-20T14:09:26Z ERROR   [reddit] Reddit search failed for Watermark PDF
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/reddit_finder.py", line 83, in find_threads
+    found = parse_threads(writer._call(prompt, config or search_config()))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 264, in _call
+    return self._call_main(prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 276, in _call_main
+    return self._call_models(models, prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 324, in _call_models
+    raise GeminiError(f"Gemini request failed after retries: {last_error.__class__.__name__ if last_error else 'unknown'}")
+src.gemini_writer.GeminiError: Gemini request failed after retries: ClientError
+2026-12-20T14:09:26Z INFO    [reddit] Reddit: 0 new threads to answer
+2026-12-20T14:09:26Z INFO    [scheduler] Articles to create this run: 1
+2026-12-20T14:09:27Z INFO    [main] === UPSC Photo Size: 350-1000 px, 20-300KB Guide | angle: quick checklist for getting good results
+2026-12-20T14:13:11Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-20T14:14:01Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-20T14:14:01Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.41%, 6 uses)
+2026-12-20T14:17:33Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-20T14:17:33Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.31%, 5 uses)
+2026-12-20T14:17:34Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T14:17:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T14:18:07Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T14:21:01Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 4/5 in 82s
+2026-12-20T14:24:08Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 5)
+2026-12-20T14:24:08Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-20T14:24:08Z ERROR   [main] Article for UPSC Photo Size: 350-1000 px, 20-300KB Guide failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-20T14:24:28Z INFO    [main] === Stamp Size Photo Maker | angle: troubleshooting guide for typical problems
+2026-12-20T14:27:49Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-20T14:27:49Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-20T14:27:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-20T14:27:59Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T14:28:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T14:29:44Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-20T14:30:05Z INFO    [screenshots] Tool area: upload target (-)
+2026-12-20T14:30:08Z INFO    [screenshots] Saved tool-interface.png (461 KB)
+2026-12-20T14:30:09Z INFO    [screenshots] Saved tool-panel.png (109 KB)
+2026-12-20T14:30:09Z INFO    [screenshots] Saved page-guide.png (96 KB)
+2026-12-20T14:30:12Z INFO    [screenshots] Saved full-page.png (713 KB)
+2026-12-20T14:30:12Z INFO    [cover] Cover image saved (94 KB)
+2026-12-20T14:30:20Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-20T14:30:20Z INFO    [devto] dev.to confirmed article 5319850 (public)
+2026-12-20T14:30:25Z INFO    [syndication] Cross-posted to mastodon: https://mastodon.social/@solohu/117819115079092649
+2026-12-20T14:30:25Z INFO    [main] === Own telegraph article for Stamp Size Photo Maker | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-20T14:30:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T14:32:11Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-20T14:32:11Z WARNING [main] Draft 'Stamp Size Photo Printing Guide for Teachers | TryDocsy' too similar to '2026-12-20-fix-stamp-size-photo-issues-layout-sizing-and-cut-marks (a long passage repeated word for word)' (attempt 1)
+2026-12-20T14:32:11Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T14:32:23Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T14:32:44Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-20T14:33:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T14:34:47Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T14:34:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T14:34:59Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T14:35:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T14:36:02Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-20T14:37:25Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T14:37:25Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-20T14:38:02Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 20s
+2026-12-20T14:38:23Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-20T14:39:25Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 4/5 in 80s
+2026-12-20T14:40:49Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ServerError 503
+2026-12-20T14:40:49Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-20T14:43:12Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-20T14:43:12Z WARNING [main] Draft 'Stamp Size Photo Maker for Teachers: Print 91 Photos on A4' too similar to '2026-12-20-fix-stamp-size-photo-issues-layout-sizing-and-cut-marks (a long passage repeated word for word)' (attempt 2)
+2026-12-20T14:43:12Z ERROR   [main] Own article for telegraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 426, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 447, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 369, in unique_draft
+    raise RuntimeError("could not produce a non-duplicate article")
+RuntimeError: could not produce a non-duplicate article
+2026-12-20T14:43:32Z INFO    [main] Run finished: 1/1 articles created

@@ -1,0 +1,68 @@
+2026-12-20T14:41:23Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261220-144123.log
+2026-12-20T14:41:23Z INFO    [main] Synced dev.to post with the repo article: https://dev.to/thesolo/fix-stamp-size-photo-issues-layout-sizing-and-cut-marks-1kl4
+2026-12-20T14:41:26Z INFO    [syndication] Cross-posted to mastodon: https://mastodon.social/@solohu/117819115079092649
+2026-12-20T14:41:26Z INFO    [main] === Own telegraph article for Stamp Size Photo Maker | angle: explain the underlying concept, then show how the tool applies it
+2026-12-20T14:41:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T14:41:37Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T14:41:59Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T14:42:39Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-20T14:44:00Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T14:44:00Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-20T14:44:13Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-20T14:44:36Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T14:45:17Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-20T14:46:37Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T14:46:42Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-20T14:46:53Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 23s
+2026-12-20T14:47:20Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-20T14:57:18Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 4)
+2026-12-20T14:57:18Z WARNING [main] Draft 'Stamp Size Photo Maker: Print 20x25 mm Photos on A4' too similar to '2026-12-20-fix-stamp-size-photo-issues-layout-sizing-and-cut-marks (a long passage repeated word for word)' (attempt 1)
+2026-12-20T14:57:19Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-20T14:57:31Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T14:57:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-20T14:58:35Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T14:59:58Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T14:59:58Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T15:00:09Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T15:00:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T15:01:12Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-20T15:02:32Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T15:04:04Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-20T15:04:04Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; no conclusion section
+2026-12-20T15:04:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-20T15:04:16Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T15:04:38Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T15:05:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-20T15:06:42Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T15:06:42Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-20T15:06:53Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-20T15:07:14Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T15:07:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-20T15:09:19Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T15:09:56Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-20T15:09:56Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.45%, 7 uses)
+2026-12-20T15:09:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-20T15:10:06Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T15:10:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-20T15:11:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-20T15:12:31Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-20T15:12:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-20T15:12:44Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-20T15:13:06Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-20T15:13:48Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-20T15:15:09Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-20T15:15:59Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-20T15:15:59Z WARNING [main] Draft 'Stamp Size Photo Guide: Format and Print 20x25 mm Photos' too similar to '2026-12-20-fix-stamp-size-photo-issues-layout-sizing-and-cut-marks (a long passage repeated word for word)' (attempt 2)
+2026-12-20T15:15:59Z ERROR   [main] Own article for telegraph failed
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 426, in cross_post_recent
+    new = publish_variant(settings, entry, meta, platform, tools_db, links, detector, writer, history,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 447, in publish_variant
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 369, in unique_draft
+    raise RuntimeError("could not produce a non-duplicate article")
+RuntimeError: could not produce a non-duplicate article
+2026-12-20T15:16:19Z INFO    [scheduler] Articles to create this run: 0
+2026-12-20T15:16:19Z INFO    [main] Nothing to do this run

@@ -338,6 +338,136 @@
       "urls": {
         "telegraph": "https://telegra.ph/Avoid-Mistakes-When-You-Convert-EPUB-to-PDF-12-19"
       }
+    },
+    {
+      "id": "b893023974df",
+      "tool_url": "https://trydocsy.com/exam/upsc-photo-size/",
+      "tool_name": "UPSC Photo Size: 350-1000 px, 20-300KB Guide",
+      "angle": "quick checklist for getting good results",
+      "created_at": "2026-12-20T14:09:27+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph"
+    },
+    {
+      "id": "8942cea982a7",
+      "tool_url": "https://trydocsy.com/stamp-size-photo-maker/",
+      "tool_name": "Stamp Size Photo Maker",
+      "angle": "troubleshooting guide for typical problems",
+      "created_at": "2026-12-20T14:24:28+00:00",
+      "status": "published",
+      "dry_run": false,
+      "title": "Fix Stamp Size Photo Issues: Layout, Sizing, and Cut Marks",
+      "path": "sites/trydocsy/articles/stamp-size-photo-maker/2026-12-20-fix-stamp-size-photo-issues-layout-sizing-and-cut-marks",
+      "words": 1576,
+      "screenshots": 4,
+      "minhash": [
+        20192273284929736,
+        4007972748530220,
+        2596144803251167,
+        3125784149031696,
+        10316786343699316,
+        48118681681764598,
+        20840648512578277,
+        8648903067295790,
+        3830653160712559,
+        8495307759212946,
+        18600741636054016,
+        19004173877029575,
+        20428870738481908,
+        14008119586500114,
+        22051621907412314,
+        2322289219489124,
+        2357641342434405,
+        54836483257581764,
+        18468706298496559,
+        5201617658051883,
+        18491335774475734,
+        38375646914008463,
+        23220712335522895,
+        7036593809334775,
+        19939458909662151,
+        49188560107433517,
+        22722639758446985,
+        2523888109963099,
+        5997099121214684,
+        20110706288192389,
+        10220838315386477,
+        136958603929381,
+        4729269047661258,
+        9167497867655323,
+        14899676717853565,
+        7214192093394373,
+        4712714164500079,
+        12204836159112009,
+        6633431858615734,
+        366397448345433,
+        17235534816338258,
+        99586925749370,
+        3978582142154280,
+        245100312073494,
+        5673979630700462,
+        8729341604286614,
+        4937080740281322,
+        6248703198322720,
+        5713131139695523,
+        17696571426544550,
+        2158463841785176,
+        13862998049904366,
+        159982223014395,
+        8135364819376968,
+        9277332092714380,
+        3004776206891229,
+        8028195399362280,
+        18971122895097591,
+        2708504657398432,
+        174613902070569,
+        12620273937676507,
+        1899614530446219,
+        40341388720050025,
+        9019513144418420
+      ],
+      "tags": [
+        "Photo Printing",
+        "Stamp Size Photo",
+        "Passport Photo",
+        "Print Layout"
+      ],
+      "destinations": {
+        "devto": {
+          "status": "published",
+          "url": "https://dev.to/thesolo/fix-stamp-size-photo-issues-layout-sizing-and-cut-marks-1kl4",
+          "id": "5319850",
+          "reason": null,
+          "publish_status": "public",
+          "images": true,
+          "check_ok": true,
+          "body_hash": "617ffdea484340b9",
+          "checked_hash": true
+        }
+      },
+      "urls": {
+        "devto": "https://dev.to/thesolo/fix-stamp-size-photo-issues-layout-sizing-and-cut-marks-1kl4"
+      },
+      "publish_reason": null,
+      "published_at": "2026-12-20T14:30:20+00:00",
+      "syndication": {
+        "mastodon": {
+          "status": "published",
+          "url": "https://mastodon.social/@solohu/117819115079092649",
+          "id": "117819115079092649",
+          "reason": null,
+          "tries": 1,
+          "at": "2026-12-20T14:41:26.079339+00:00",
+          "style": 4
+        },
+        "telegraph": {
+          "status": "failed",
+          "reason": "RuntimeError: could not produce a non-duplicate article",
+          "tries": 1,
+          "at": "2026-12-20T15:15:59+00:00"
+        }
+      }
     }
   ],
   "daily_promos": [
@@ -351,6 +481,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-19T15:46:19+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "url": "https://trydocsy.com/image/ai-metadata-remover/",
+      "name": "AI Metadata Remover",
+      "status": "published",
+      "id": "117818940127803369",
+      "post_url": "https://mastodon.social/@solohu/117818940127803369",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-20T13:45:55+00:00"
     }
   ]
 }
