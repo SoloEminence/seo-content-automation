@@ -1,0 +1,94 @@
+{
+  "title": "How to Flatten a PDF to Lock Form Fields",
+  "subtitle": "Convert interactive form controls into static page content directly in your web browser.",
+  "description": "Learn how to flatten a PDF online for free in your browser. Convert interactive forms into static pages without uploading your private files.",
+  "tags": [
+    "PDF Flattening",
+    "AcroForms",
+    "Document Security",
+    "PDF Tools"
+  ],
+  "tool": "How to Flatten a PDF",
+  "tool_url": "https://trydocsy.com/pdf/flatten/",
+  "angle": "explain the underlying concept, then show how the tool applies it",
+  "focus_keyword": "flatten a PDF",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "flatten a PDF",
+    "density": 0.55,
+    "uses": 7,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-20T16:49:50+00:00",
+  "words": 1421,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "How to Flatten a PDF",
+        "url": "https://trydocsy.com/pdf/flatten/"
+      },
+      {
+        "anchor": "How to Flatten a PDF",
+        "url": "https://trydocsy.com/pdf/flatten/"
+      },
+      {
+        "anchor": "Merge PDF Free",
+        "url": "https://trydocsy.com/pdf/merge/"
+      },
+      {
+        "anchor": "Organize PDF",
+        "url": "https://trydocsy.com/pdf/organize/"
+      },
+      {
+        "anchor": "Crop PDF",
+        "url": "https://trydocsy.com/pdf/crop/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "How to Flatten a PDF",
+        "url": "https://trydocsy.com/pdf/flatten/",
+        "reason": "link limit reached"
+      },
+      {
+        "anchor": "Merge PDF Free",
+        "url": "https://trydocsy.com/pdf/merge/",
+        "reason": "link limit reached"
+      },
+      {
+        "anchor": "Organize PDF",
+        "url": "https://trydocsy.com/pdf/organize/",
+        "reason": "link limit reached"
+      }
+    ]
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "How to Flatten a PDF tool interface on TryDocsy with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "How to Flatten a PDF working area on TryDocsy with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "How to Flatten a PDF guide section on TryDocsy with the \"Good to know\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "How to Flatten a PDF on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
