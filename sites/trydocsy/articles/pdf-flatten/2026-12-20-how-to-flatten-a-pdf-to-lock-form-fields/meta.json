@@ -94,14 +94,16 @@
   "prepublish_check": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'flatten a PDF': density 0.75%, 10 uses"
+      "Yoast SEO for 'flatten a PDF': density 0.54%, 7 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -112,8 +114,8 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "flatten a PDF",
-      "density": 0.75,
-      "uses": 10,
+      "density": 0.54,
+      "uses": 7,
       "checks": {
         "keyphrase_in_title": true,
         "keyphrase_in_meta": true,
