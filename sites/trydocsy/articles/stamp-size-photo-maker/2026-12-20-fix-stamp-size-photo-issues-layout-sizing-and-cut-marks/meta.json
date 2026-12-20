@@ -1,0 +1,74 @@
+{
+  "title": "Fix Stamp Size Photo Issues: Layout, Sizing, and Cut Marks",
+  "subtitle": "Solve common problems with tiny head sizes, sheet alignment, trimming, and custom millimetre requirements.",
+  "description": "Fix stamp size photo issues on A4 paper. Solve problems with tiny faces, wrong dimensions, cutting alignment, and mixing passport sizes with ease.",
+  "tags": [
+    "Photo Printing",
+    "Stamp Size Photo",
+    "Passport Photo",
+    "Print Layout"
+  ],
+  "tool": "Stamp Size Photo Maker",
+  "tool_url": "https://trydocsy.com/stamp-size-photo-maker/",
+  "angle": "troubleshooting guide for typical problems",
+  "focus_keyword": "stamp size photo",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "stamp size photo",
+    "density": 0.56,
+    "uses": 8,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-20T14:24:28+00:00",
+  "words": 1576,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Stamp Size Photo Maker",
+        "url": "https://trydocsy.com/stamp-size-photo-maker/"
+      },
+      {
+        "anchor": "Government Exam Photo Size Requirements in India",
+        "url": "https://trydocsy.com/government-exam-photo-size-requirements/"
+      },
+      {
+        "anchor": "Passport Size Photo Maker",
+        "url": "https://trydocsy.com/image/passport-photo-maker/"
+      },
+      {
+        "anchor": "Passport Size Photo on A4 Sheet",
+        "url": "https://trydocsy.com/passport-size-photo-on-a4/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Stamp Size Photo Maker tool interface on TryDocsy with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Stamp Size Photo Maker working area on TryDocsy with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Stamp Size Photo Maker guide section on TryDocsy with the \"Sheet at a Glance\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Stamp Size Photo Maker on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
