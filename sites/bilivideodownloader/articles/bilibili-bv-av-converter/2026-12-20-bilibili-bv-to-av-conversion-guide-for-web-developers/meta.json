@@ -1,0 +1,74 @@
+{
+  "title": "Bilibili BV to AV Conversion Guide for Web Developers",
+  "subtitle": "How to convert video identifiers, handle API responses, and link legacy records in web projects.",
+  "description": "Need a Bilibili BV to AV tool for your code or database? Learn how to convert IDs, match legacy aid fields, and build reliable video links.",
+  "tags": [
+    "web development",
+    "bilibili",
+    "video tools",
+    "api integration"
+  ],
+  "tool": "Bilibili BV â AV converter",
+  "tool_url": "https://bilivideodownloader.com/bilibili-bv-av-converter/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "focus_keyword": "Bilibili BV to AV",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "Bilibili BV to AV",
+    "density": 0.35,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-20T15:40:46+00:00",
+  "words": 1540,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Bilibili BV to AV converter",
+        "url": "https://bilivideodownloader.com/bilibili-bv-av-converter/"
+      },
+      {
+        "anchor": "Bilibili BV to AV converter",
+        "url": "https://bilivideodownloader.com/bilibili-bv-av-converter/"
+      },
+      {
+        "anchor": "Bilibili M4S to MP4 converter",
+        "url": "https://bilivideodownloader.com/bilibili-m4s-to-mp4/"
+      },
+      {
+        "anchor": "Bilibili to MP3 Converter and Audio Downloader",
+        "url": "https://bilivideodownloader.com/bilibili-to-mp3/"
+      },
+      {
+        "anchor": "Danmaku XML to ASS converter",
+        "url": "https://bilivideodownloader.com/bilibili-danmaku-xml-to-ass/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Bilibili BV â AV converter tool interface on BiliVideoDownloader with main tool area and the Convert button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Bilibili BV â AV converter guide section on BiliVideoDownloader with the \"When you need the other ID\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Bilibili BV â AV converter on BiliVideoDownloader: full page view including the tool and its guide"
+    }
+  ]
+}
