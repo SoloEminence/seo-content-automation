@@ -1,0 +1,75 @@
+{
+  "title": "Using a Bilibili BV to AV Converter in Media Workflows",
+  "subtitle": "How to translate Bilibili video identifiers across spreadsheets, archives, and API scripts without sending network requests.",
+  "description": "Learn how to use a Bilibili BV to AV converter to clean datasets, resolve old links, and check IDs without sending requests to Bilibili servers.",
+  "tags": [
+    "bilibili",
+    "video archiving",
+    "data workflows",
+    "video ids"
+  ],
+  "tool": "Bilibili BV â AV converter",
+  "tool_url": "https://bilivideodownloader.com/bilibili-bv-av-converter/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "focus_keyword": "Bilibili BV to AV converter",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "Bilibili BV to AV converter",
+    "density": 0.2,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-20T15:46:40+00:00",
+  "words": 2126,
+  "platform": "telegraph",
+  "variant_of": "sites/bilivideodownloader/articles/bilibili-bv-av-converter/2026-12-20-bilibili-bv-to-av-conversion-guide-for-web-developers",
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Bilibili BV to AV converter",
+        "url": "https://bilivideodownloader.com/bilibili-bv-av-converter/"
+      },
+      {
+        "anchor": "Bilibili BV to AV converter",
+        "url": "https://bilivideodownloader.com/bilibili-bv-av-converter/"
+      },
+      {
+        "anchor": "Bilibili to MP3 Converter and Audio Downloader",
+        "url": "https://bilivideodownloader.com/bilibili-to-mp3/"
+      },
+      {
+        "anchor": "Bilibili M4S to MP4 converter",
+        "url": "https://bilivideodownloader.com/bilibili-m4s-to-mp4/"
+      },
+      {
+        "anchor": "Danmaku XML to ASS converter",
+        "url": "https://bilivideodownloader.com/bilibili-danmaku-xml-to-ass/"
+      }
+    ],
+    "removed": []
+  },
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Bilibili BV â AV converter tool interface on BiliVideoDownloader with main tool area and the Convert button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Bilibili BV â AV converter guide section on BiliVideoDownloader with the \"When you need the other ID\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Bilibili BV â AV converter on BiliVideoDownloader: full page view including the tool and its guide"
+    }
+  ]
+}
