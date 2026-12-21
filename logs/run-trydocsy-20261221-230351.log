@@ -1,0 +1,22 @@
+2026-12-21T23:03:51Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261221-230351.log
+2026-12-21T23:03:54Z INFO    [scanner] Discovered 219 relevant URLs
+2026-12-21T23:03:54Z INFO    [scanner] Scan done: 0 pages fetched, 112 tools, 48 site articles
+2026-12-21T23:03:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-21T23:04:07Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-21T23:04:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-21T23:05:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-21T23:06:29Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-21T23:06:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-21T23:06:41Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-21T23:07:01Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-21T23:07:42Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-21T23:09:03Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-21T23:09:03Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-21T23:09:13Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-21T23:09:34Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-21T23:10:15Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-21T23:11:35Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-21T23:11:35Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-21T23:11:35Z WARNING [promo] Promo copy from Gemini failed (GeminiError)
+2026-12-21T23:11:35Z INFO    [scheduler] Articles to create this run: 0
+2026-12-21T23:11:35Z INFO    [main] Nothing to do this run
