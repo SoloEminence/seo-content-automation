@@ -173,6 +173,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-20T13:19:26+00:00"
+    },
+    {
+      "date": "2026-12-21",
+      "url": "https://strikethroughtext.online/bold-italic-text-generator/",
+      "name": "Bold italic text generator",
+      "status": "published",
+      "id": "117824776484701256",
+      "post_url": "https://mastodon.social/@solohu/117824776484701256",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-21T14:30:11+00:00"
     }
   ]
 }
