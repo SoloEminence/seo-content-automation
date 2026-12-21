@@ -1,0 +1,32 @@
+2026-12-21T22:03:11Z INFO    [main] Run started (dry_run=False) log=run-bilivideodownloader-20261221-220311.log
+2026-12-21T22:03:33Z INFO    [scanner] Discovered 20 relevant URLs
+2026-12-21T22:03:33Z INFO    [scanner] Scan done: 0 pages fetched, 15 tools, 1 site articles
+2026-12-21T22:03:34Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-21T22:03:34Z ERROR   [main] Could not update https://dev.to/thesolo/bilibili-bv-to-av-conversion-guide-for-web-developers-3pe2: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-21T22:03:41Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-21T22:03:43Z INFO    [promo] Daily tool post on Mastodon: Bilibili Subtitle Downloader and Transcript Extractor -> https://mastodon.social/@solohu/117826559877462492
+2026-12-21T22:03:43Z INFO    [scheduler] Articles to create this run: 1
+2026-12-21T22:03:44Z INFO    [main] === Bilibili to MP4 Converter: Download Bilibili Videos With Sound | angle: troubleshooting guide for typical problems
+2026-12-21T22:04:26Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-21T22:04:26Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-21T22:05:17Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-21T22:05:17Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses); no conclusion section
+2026-12-21T22:05:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-21T22:05:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-21T22:05:50Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-21T22:06:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-21T22:07:54Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-21T22:07:54Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-21T22:08:19Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-21T22:08:41Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-21T22:09:24Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-21T22:10:45Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-21T22:11:46Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-21T22:11:57Z INFO    [screenshots] Saved tool-interface.png (168 KB)
+2026-12-21T22:11:58Z INFO    [screenshots] Saved page-guide.png (108 KB)
+2026-12-21T22:11:59Z INFO    [screenshots] Saved full-page.png (455 KB)
+2026-12-21T22:11:59Z INFO    [cover] Cover image saved (80 KB)
+2026-12-21T22:12:07Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-21T22:12:08Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-21T22:12:08Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-21T22:12:08Z INFO    [main] Run finished: 1/1 articles created
