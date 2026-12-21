@@ -1,0 +1,473 @@
+2026-12-21T14:55:03Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261221-145503.log
+2026-12-21T14:55:06Z INFO    [scanner] Discovered 219 relevant URLs
+2026-12-21T14:55:06Z INFO    [scanner] Scan done: 0 pages fetched, 112 tools, 48 site articles
+2026-12-21T14:55:06Z INFO    [main] Self-repair: retrying publish of 'How to Flatten a PDF to Lock Form Fields' (attempt 2)
+2026-12-21T14:55:06Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/trydocsy/data/tools.json
+
+Untracked files:
+  (use "git 
+2026-12-21T14:55:14Z INFO    [checker] Check note: no screenshots in the article
+2026-12-21T14:55:14Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-21T14:55:14Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-21T14:55:14Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-21T14:55:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-21T14:55:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-21T14:55:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-21T14:56:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-21T14:57:52Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-21T14:57:52Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-21T14:58:04Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 2/5 in 23s
+2026-12-21T14:58:27Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-21T14:59:08Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-21T15:00:29Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-21T15:00:42Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-21T15:00:54Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-21T15:01:16Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-21T15:01:58Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 4/5 in 83s
+2026-12-21T15:03:21Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ServerError 503
+2026-12-21T15:03:21Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-21T15:03:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-21T15:03:32Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 20s
+2026-12-21T15:03:52Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-21T15:04:35Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 4/5 in 81s
+2026-12-21T15:05:56Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ServerError 503
+2026-12-21T15:05:57Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-21T15:06:07Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-21T15:07:23Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-21T15:08:10Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 4/5 in 82s
+2026-12-21T15:09:34Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ServerError 503
+2026-12-21T15:09:34Z WARNING [promo] Promo copy from Gemini failed (GeminiError)
+2026-12-21T15:09:34Z INFO    [promo] Daily tool post waits for Gemini (try 1)
+2026-12-21T15:09:34Z WARNING [reddit] Reddit search skipped today: Google Search in Gemini needs billing on this API key's project (https://aistudio.google.com/billing), or set reddit.enabled to false
+2026-12-21T15:09:34Z INFO    [reddit] Reddit: 0 new threads to answer
+2026-12-21T15:09:34Z INFO    [scheduler] Articles to create this run: 2
+2026-12-21T15:09:35Z INFO    [main] === Convert PDF to Grayscale | angle: troubleshooting guide for typical problems
+2026-12-21T15:09:43Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-21T15:13:44Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-21T15:13:44Z WARNING [main] Draft 'Fix Issues When You Convert PDF to Grayscale' too similar to 'Avoid Mistakes When You Convert EPUB to PDF' (attempt 1)
+2026-12-21T15:13:44Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-21T15:13:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-21T15:14:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-21T15:14:58Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-21T15:16:18Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ServerError 503
+2026-12-21T15:16:18Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-21T15:16:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-21T15:16:53Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-21T15:17:36Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-21T15:19:00Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ServerError 503
+2026-12-21T15:19:01Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 13s
+2026-12-21T15:19:14Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-21T15:19:46Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 3/5 in 43s
+2026-12-21T15:20:28Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 4/5 in 80s
+2026-12-21T15:24:17Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ServerError 503
+2026-12-21T15:24:17Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-21T15:24:17Z ERROR   [main] Article for Convert PDF to Grayscale failed: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 296, in _call_models
+    resp = self.client.models.generate_content(model=model, contents=prompt, config=config or self._config())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 6331, in generate_content
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 4767, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1605, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1398, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1375, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 333, in generate
+    raw = self._call(build_prompt(tool, angle, intro, related, self.settings, avoid_titles, feedback))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 264, in _call
+    return self._call_main(prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 276, in _call_main
+    return self._call_models(models, prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 315, in _call_models
+    raise GeminiError(f"Gemini rejected the API key ({code}). Check the GEMINI_API_KEY secret. "
+src.gemini_writer.GeminiError: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+2026-12-21T15:24:37Z INFO    [main] === Image Metadata & EXIF Remover | angle: troubleshooting guide for typical problems
+2026-12-21T15:24:37Z ERROR   [main] Article for Image Metadata & EXIF Remover failed: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 296, in _call_models
+    resp = self.client.models.generate_content(model=model, contents=prompt, config=config or self._config())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 6331, in generate_content
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 4767, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1605, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1398, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1375, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 333, in generate
+    raw = self._call(build_prompt(tool, angle, intro, related, self.settings, avoid_titles, feedback))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 264, in _call
+    return self._call_main(prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 276, in _call_main
+    return self._call_models(models, prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 315, in _call_models
+    raise GeminiError(f"Gemini rejected the API key ({code}). Check the GEMINI_API_KEY secret. "
+src.gemini_writer.GeminiError: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+2026-12-21T15:24:57Z INFO    [main] === Add Page Numbers | angle: step-by-step beginner tutorial
+2026-12-21T15:24:57Z ERROR   [main] Article for Add Page Numbers failed: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 296, in _call_models
+    resp = self.client.models.generate_content(model=model, contents=prompt, config=config or self._config())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 6331, in generate_content
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 4767, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1605, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1398, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1375, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 333, in generate
+    raw = self._call(build_prompt(tool, angle, intro, related, self.settings, avoid_titles, feedback))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 264, in _call
+    return self._call_main(prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 276, in _call_main
+    return self._call_models(models, prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 315, in _call_models
+    raise GeminiError(f"Gemini rejected the API key ({code}). Check the GEMINI_API_KEY secret. "
+src.gemini_writer.GeminiError: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+2026-12-21T15:25:17Z INFO    [main] === Extract Photos from PDF | angle: troubleshooting guide for typical problems
+2026-12-21T15:25:17Z ERROR   [main] Article for Extract Photos from PDF failed: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 296, in _call_models
+    resp = self.client.models.generate_content(model=model, contents=prompt, config=config or self._config())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 6331, in generate_content
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 4767, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1605, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1398, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1375, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 333, in generate
+    raw = self._call(build_prompt(tool, angle, intro, related, self.settings, avoid_titles, feedback))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 264, in _call
+    return self._call_main(prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 276, in _call_main
+    return self._call_models(models, prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 315, in _call_models
+    raise GeminiError(f"Gemini rejected the API key ({code}). Check the GEMINI_API_KEY secret. "
+src.gemini_writer.GeminiError: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+2026-12-21T15:25:37Z INFO    [main] === WebP vs PNG: File Size, Transparency, and Web Performance | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-21T15:25:37Z ERROR   [main] Article for WebP vs PNG: File Size, Transparency, and Web Performance failed: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 296, in _call_models
+    resp = self.client.models.generate_content(model=model, contents=prompt, config=config or self._config())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 6331, in generate_content
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 4767, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1605, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1398, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1375, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 333, in generate
+    raw = self._call(build_prompt(tool, angle, intro, related, self.settings, avoid_titles, feedback))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 264, in _call
+    return self._call_main(prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 276, in _call_main
+    return self._call_models(models, prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 315, in _call_models
+    raise GeminiError(f"Gemini rejected the API key ({code}). Check the GEMINI_API_KEY secret. "
+src.gemini_writer.GeminiError: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+2026-12-21T15:25:57Z INFO    [main] === WEBP to JPG Converter | angle: explain the underlying concept, then show how the tool applies it
+2026-12-21T15:25:57Z ERROR   [main] Article for WEBP to JPG Converter failed: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 296, in _call_models
+    resp = self.client.models.generate_content(model=model, contents=prompt, config=config or self._config())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 6331, in generate_content
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/models.py", line 4767, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1605, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1398, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/_api_client.py", line 1375, in _request_once
+    errors.APIError.raise_for_response(response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/google/genai/errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 333, in generate
+    raw = self._call(build_prompt(tool, angle, intro, related, self.settings, avoid_titles, feedback))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 264, in _call
+    return self._call_main(prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 276, in _call_main
+    return self._call_models(models, prompt, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 315, in _call_models
+    raise GeminiError(f"Gemini rejected the API key ({code}). Check the GEMINI_API_KEY secret. "
+src.gemini_writer.GeminiError: Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}
+2026-12-21T15:25:58Z WARNING [promo] Promo copy from Gemini failed (GeminiError)
+2026-12-21T15:25:58Z INFO    [promo] Daily tool post waits for Gemini (try 2)
+2026-12-21T15:25:58Z INFO    [main] Run finished: 0/2 articles created
