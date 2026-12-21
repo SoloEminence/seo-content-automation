@@ -22,6 +22,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-20T12:50:00+00:00"
+    },
+    {
+      "date": "2026-12-21",
+      "url": "https://questloops.com/aspect-ratio-calculator/",
+      "name": "Aspect Ratio Calculator + AI Image Sizes",
+      "status": "published",
+      "id": "117824656933545463",
+      "post_url": "https://mastodon.social/@solohu/117824656933545463",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-21T13:59:46+00:00"
     }
   ]
 }
