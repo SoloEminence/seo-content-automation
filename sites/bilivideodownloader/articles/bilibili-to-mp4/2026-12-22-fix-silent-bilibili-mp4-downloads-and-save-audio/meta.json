@@ -1,0 +1,74 @@
+{
+  "title": "Fix Silent Bilibili MP4 Downloads and Save Audio",
+  "subtitle": "A step-by-step troubleshooting guide for resolving missing audio, codec errors, and resolution limits when saving Bilibili clips.",
+  "description": "Learn how to fix a silent Bilibili MP4 download, choose the right video codec, and save Bilibili clips with working sound on any device.",
+  "tags": [
+    "bilibili downloader",
+    "video troubleshooting",
+    "mp4 converter",
+    "audio fix"
+  ],
+  "tool": "Bilibili to MP4 Converter: Download Bilibili Videos With Sound",
+  "tool_url": "https://bilivideodownloader.com/bilibili-to-mp4/",
+  "angle": "troubleshooting guide for typical problems",
+  "focus_keyword": "silent Bilibili MP4",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "silent Bilibili MP4",
+    "density": 0.52,
+    "uses": 8,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-21T22:03:44+00:00",
+  "words": 1657,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Bilibili to MP4 Converter: Download Bilibili Videos With Sound",
+        "url": "https://bilivideodownloader.com/bilibili-to-mp4/"
+      },
+      {
+        "anchor": "Bilibili to MP4 Converter: Download Bilibili Videos With Sound",
+        "url": "https://bilivideodownloader.com/bilibili-to-mp4/"
+      },
+      {
+        "anchor": "Bilibili BV ↔ AV converter",
+        "url": "https://bilivideodownloader.com/bilibili-bv-av-converter/"
+      },
+      {
+        "anchor": "Bilibili to MP3 Converter and Audio Downloader",
+        "url": "https://bilivideodownloader.com/bilibili-to-mp3/"
+      },
+      {
+        "anchor": "Bilibili M4S to MP4 converter",
+        "url": "https://bilivideodownloader.com/bilibili-m4s-to-mp4/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Bilibili to MP4 Converter: Download Bilibili Videos With Sound on BiliVideoDownloader: the tool interface as it appears..."
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Bilibili to MP4 Converter: Download Bilibili Videos With Sound guide section on BiliVideoDownloader with the \"How to..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Bilibili to MP4 Converter: Download Bilibili Videos With Sound on BiliVideoDownloader: full page view including the tool..."
+    }
+  ]
+}
