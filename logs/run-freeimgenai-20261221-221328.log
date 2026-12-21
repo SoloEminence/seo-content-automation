@@ -1,0 +1,18 @@
+2026-12-21T22:13:28Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20261221-221328.log
+2026-12-21T22:13:31Z INFO    [scanner] Discovered 48 relevant URLs
+2026-12-21T22:13:31Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2026-12-21T22:13:31Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-21T22:13:42Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-21T22:14:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-21T22:14:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-21T22:16:07Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-21T22:16:07Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-21T22:16:19Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-21T22:16:42Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-21T22:17:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-21T22:18:45Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-21T22:19:06Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-21T22:20:17Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-21T22:20:19Z INFO    [promo] Daily tool post on Mastodon: Compress Video Online Free: Shrink MP4 and iPhone Videos -> https://mastodon.social/@solohu/117826625124430878
+2026-12-21T22:20:19Z INFO    [scheduler] Articles to create this run: 0
+2026-12-21T22:20:19Z INFO    [main] Nothing to do this run
