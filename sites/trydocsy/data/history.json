@@ -557,6 +557,126 @@
       "status": "failed",
       "dry_run": false,
       "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "be67ce544e59",
+      "tool_url": "https://trydocsy.com/pdf/grayscale/",
+      "tool_name": "Convert PDF to Grayscale",
+      "angle": "troubleshooting guide for typical problems",
+      "created_at": "2026-12-21T18:57:55+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "95bab89630ec",
+      "tool_url": "https://trydocsy.com/convert/image-to-base64/",
+      "tool_name": "Image to Base64 Converter",
+      "angle": "workflow guide: where this tool fits in a bigger task",
+      "created_at": "2026-12-21T19:15:54+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "28708eab9113",
+      "tool_url": "https://trydocsy.com/increase-image-size-in-kb/",
+      "tool_name": "Increase Image Size in KB",
+      "angle": "frequently misunderstood points, clarified",
+      "created_at": "2026-12-21T19:16:14+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "ef8d44dad148",
+      "tool_url": "https://trydocsy.com/exam/sbi-po-photo-size/",
+      "tool_name": "SBI PO Photo Size: 200×230 PX, 20-50KB Guide",
+      "angle": "explain the underlying concept, then show how the tool applies it",
+      "created_at": "2026-12-21T19:16:34+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "ec84373531f5",
+      "tool_url": "https://trydocsy.com/image/ocr/",
+      "tool_name": "Image to Text (OCR)",
+      "angle": "common mistakes and how to avoid them",
+      "created_at": "2026-12-21T19:16:54+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "d53cb3cc86b7",
+      "tool_url": "https://trydocsy.com/pdf/organize/",
+      "tool_name": "Organize PDF",
+      "angle": "frequently misunderstood points, clarified",
+      "created_at": "2026-12-21T19:17:14+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "37867b1746e6",
+      "tool_url": "https://trydocsy.com/pdf/sanitize/",
+      "tool_name": "Sanitize PDF",
+      "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+      "created_at": "2026-12-21T19:27:08+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "e695f040198a",
+      "tool_url": "https://trydocsy.com/resize-image-to-20kb/",
+      "tool_name": "Reduce Photo to 20KB for Exam Forms",
+      "angle": "frequently misunderstood points, clarified",
+      "created_at": "2026-12-21T19:35:20+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "67d8f1fa2c4c",
+      "tool_url": "https://trydocsy.com/exam/sbi-po-photo-size/",
+      "tool_name": "SBI PO Photo Size: 200×230 PX, 20-50KB Guide",
+      "angle": "common mistakes and how to avoid them",
+      "created_at": "2026-12-21T19:35:40+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "e731e299b342",
+      "tool_url": "https://trydocsy.com/compare/heic-vs-jpg/",
+      "tool_name": "HEIC vs JPG: Why iPhone Photos Are HEIC and How They Compare",
+      "angle": "quick checklist for getting good results",
+      "created_at": "2026-12-21T19:36:00+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "54900f2ba6ca",
+      "tool_url": "https://trydocsy.com/pdf/extract-pages/",
+      "tool_name": "Extract Pages from PDF Free",
+      "angle": "troubleshooting guide for typical problems",
+      "created_at": "2026-12-21T19:36:20+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "9595d54096cd",
+      "tool_url": "https://trydocsy.com/image/crop/",
+      "tool_name": "Crop Image",
+      "angle": "common mistakes and how to avoid them",
+      "created_at": "2026-12-21T19:36:40+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
     }
   ],
   "daily_promos": [
@@ -604,6 +724,29 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-21T15:34:43+00:00"
+    },
+    {
+      "date": "2026-12-22",
+      "url": "https://trydocsy.com/pdf/page-numbers/",
+      "status": "waiting",
+      "at": "2026-12-21T19:17:15+00:00"
+    },
+    {
+      "date": "2026-12-22",
+      "url": "https://trydocsy.com/pdf/page-numbers/",
+      "status": "waiting",
+      "at": "2026-12-21T19:27:07+00:00"
+    },
+    {
+      "date": "2026-12-22",
+      "url": "https://trydocsy.com/pdf/page-numbers/",
+      "name": "Add Page Numbers",
+      "status": "published",
+      "id": "117825981808149383",
+      "post_url": "https://mastodon.social/@solohu/117825981808149383",
+      "copy": "facts",
+      "reason": null,
+      "at": "2026-12-21T19:36:43+00:00"
     }
   ]
 }
