@@ -1,0 +1,18 @@
+2026-12-22T21:53:36Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261222-215336.log
+2026-12-22T21:53:41Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-22T21:53:41Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-22T21:53:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-22T21:53:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-22T21:54:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-22T21:54:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-22T21:56:17Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-22T21:56:17Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-22T21:56:29Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-22T21:56:52Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-22T21:57:34Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-22T21:58:55Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-22T21:58:55Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-22T21:59:25Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-22T21:59:28Z INFO    [promo] Daily tool post on Mastodon: ChatGPT to LinkedIn formatter -> https://mastodon.social/@solohu/117832205366950668
+2026-12-22T21:59:28Z INFO    [scheduler] Articles to create this run: 0
+2026-12-22T21:59:28Z INFO    [main] Nothing to do this run

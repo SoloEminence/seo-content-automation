@@ -201,6 +201,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-22T14:36:21+00:00"
+    },
+    {
+      "date": "2026-12-23",
+      "url": "https://strikethroughtext.online/chatgpt-to-linkedin-formatter/",
+      "name": "ChatGPT to LinkedIn formatter",
+      "status": "published",
+      "id": "117832205366950668",
+      "post_url": "https://mastodon.social/@solohu/117832205366950668",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-22T21:59:28+00:00"
     }
   ]
 }
