@@ -1,0 +1,37 @@
+2026-12-22T14:29:47Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261222-142947.log
+2026-12-22T14:29:51Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-22T14:29:51Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-22T14:29:52Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-22T14:30:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-22T14:30:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-22T14:31:07Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-22T14:32:30Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-22T14:32:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-22T14:32:43Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-22T14:33:05Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-22T14:33:46Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-22T14:35:07Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-22T14:35:08Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-22T14:35:19Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-22T14:36:18Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 3)
+2026-12-22T14:36:21Z INFO    [promo] Daily tool post on Mastodon: Bubble text generator -> https://mastodon.social/@solohu/117830463032592637
+2026-12-22T14:36:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-22T14:36:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-22T14:36:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-22T14:37:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-22T14:38:57Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-22T14:38:58Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-22T14:39:09Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-22T14:39:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-22T14:40:11Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-22T14:41:33Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-22T14:41:33Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-22T14:41:44Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-22T14:42:05Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-22T14:42:45Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-22T14:44:08Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-22T14:44:08Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-22T14:44:08Z WARNING [reddit] Reddit search skipped today: Google Search in Gemini needs billing on this API key's project (https://aistudio.google.com/billing), or set reddit.enabled to false
+2026-12-22T14:44:08Z INFO    [reddit] Reddit: 0 new threads to answer
+2026-12-22T14:44:08Z INFO    [scheduler] Articles to create this run: 0
+2026-12-22T14:44:08Z INFO    [main] Nothing to do this run

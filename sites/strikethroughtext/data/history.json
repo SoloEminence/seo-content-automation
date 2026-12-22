@@ -190,6 +190,17 @@
       "url": "https://strikethroughtext.online/bubble-text-generator/",
       "status": "waiting",
       "at": "2026-12-21T23:02:30+00:00"
+    },
+    {
+      "date": "2026-12-22",
+      "url": "https://strikethroughtext.online/bubble-text-generator/",
+      "name": "Bubble text generator",
+      "status": "published",
+      "id": "117830463032592637",
+      "post_url": "https://mastodon.social/@solohu/117830463032592637",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-22T14:36:21+00:00"
     }
   ]
 }
