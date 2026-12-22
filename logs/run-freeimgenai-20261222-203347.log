@@ -1,0 +1,37 @@
+2026-12-22T20:33:47Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20261222-203347.log
+2026-12-22T20:33:49Z INFO    [scanner] Discovered 48 relevant URLs
+2026-12-22T20:33:49Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2026-12-22T20:33:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-22T20:35:38Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-22T20:35:39Z INFO    [promo] Daily tool post on Mastodon: Free & Private In-Browser -> https://mastodon.social/@solohu/117831875913089804
+2026-12-22T20:35:39Z INFO    [scheduler] Articles to create this run: 1
+2026-12-22T20:35:39Z INFO    [main] === Free & Private In-Browser | angle: common mistakes and how to avoid them
+2026-12-22T20:36:41Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-22T20:36:41Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.2%, 3 uses)
+2026-12-22T20:37:25Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-22T20:37:25Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.39%, 6 uses)
+2026-12-22T20:38:50Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-22T20:38:50Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-22T20:38:50Z ERROR   [main] Article for Free & Private In-Browser failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-22T20:39:10Z INFO    [main] === Meta Glasses | angle: frequently misunderstood points, clarified
+2026-12-22T20:40:13Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-22T20:40:23Z INFO    [screenshots] Tool area: button target (Photo Converter 3:4 EXIF)
+2026-12-22T20:40:24Z INFO    [screenshots] Saved tool-interface.png (116 KB)
+2026-12-22T20:40:24Z INFO    [screenshots] Saved tool-panel.png (40 KB)
+2026-12-22T20:40:25Z INFO    [screenshots] Saved page-guide.png (89 KB)
+2026-12-22T20:40:27Z INFO    [screenshots] Saved full-page.png (407 KB)
+2026-12-22T20:40:27Z INFO    [cover] Cover image saved (60 KB)
+2026-12-22T20:40:35Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-22T20:40:35Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-22T20:40:35Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-22T20:40:35Z INFO    [main] Run finished: 1/1 articles created
