@@ -1,0 +1,74 @@
+{
+  "title": "Meta Glasses Photo Generator: What It Changes and Why",
+  "subtitle": "Clear answers on what the tool modifies, how Instagram reads the data, and common mistakes to avoid.",
+  "description": "Learn how the meta glasses photo generator works, what it changes in your image files, and why some common assumptions about it are wrong.",
+  "tags": [
+    "Meta Glasses",
+    "Instagram Stories",
+    "Photo Editing",
+    "EXIF Metadata"
+  ],
+  "tool": "Meta Glasses",
+  "tool_url": "https://freeimgenai.com/meta-glasses-photo-generator/",
+  "angle": "frequently misunderstood points, clarified",
+  "focus_keyword": "meta glasses photo generator",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "meta glasses photo generator",
+    "density": 0.32,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-22T20:39:10+00:00",
+  "words": 1771,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Meta Glasses",
+        "url": "https://freeimgenai.com/meta-glasses-photo-generator/"
+      },
+      {
+        "anchor": "Meta AI Glass Photo Converter",
+        "url": "https://freeimgenai.com/aspect-ratio-converter/"
+      },
+      {
+        "anchor": "blur faces in Meta Glasses videos and photos",
+        "url": "https://freeimgenai.com/blur-faces-meta-glasses/"
+      },
+      {
+        "anchor": "Meta Glasses landscape video tools",
+        "url": "https://freeimgenai.com/meta-glasses-landscape-video/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Meta Glasses tool interface on FreeImGen AI with main tool area and the Photo Converter 3:4 EXIF button highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Meta Glasses working area on FreeImGen AI with the Photo Converter 3:4 EXIF button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Meta Glasses guide section on FreeImGen AI with the \"Photo generator vs. AI image generator\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Meta Glasses on FreeImGen AI: full page view including the tool and its guide"
+    }
+  ]
+}
