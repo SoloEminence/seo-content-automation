@@ -1,0 +1,55 @@
+2026-12-22T13:50:09Z INFO    [main] Run started (dry_run=False) log=run-questloops-20261222-135009.log
+2026-12-22T13:50:09Z INFO    [scheduler] Articles to create this run: 1
+2026-12-22T13:50:10Z INFO    [main] === Fancy Text Generator: Copy and Paste Fonts | angle: explain the underlying concept, then show how the tool applies it
+2026-12-22T13:50:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-22T13:50:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-22T13:50:42Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-22T13:51:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-22T13:52:46Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-22T13:52:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-22T13:52:59Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-22T13:53:20Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-22T13:54:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-22T13:55:25Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-22T13:55:25Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-22T14:02:52Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-22T14:02:52Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.33%, 5 uses); avoid phrases: underscore
+2026-12-22T14:02:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-22T14:03:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-22T14:03:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-22T14:04:19Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 4/5 in 80s
+2026-12-22T14:05:40Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-22T14:05:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-22T14:05:52Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-22T14:06:15Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-22T14:06:55Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-22T14:08:16Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-22T14:17:55Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-22T14:17:55Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.47%, 7 uses); no conclusion section; avoid phrases: underscore
+2026-12-22T14:17:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-22T14:18:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-22T14:18:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-22T14:19:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-22T14:20:30Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-22T14:20:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-22T14:20:42Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-22T14:21:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-22T14:21:46Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-22T14:23:08Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-22T14:23:09Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-22T14:23:26Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-22T14:23:51Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-22T14:24:34Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 4/5 in 82s
+2026-12-22T14:28:08Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 5)
+2026-12-22T14:28:08Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-22T14:28:08Z ERROR   [main] Article for Fancy Text Generator: Copy and Paste Fonts failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
