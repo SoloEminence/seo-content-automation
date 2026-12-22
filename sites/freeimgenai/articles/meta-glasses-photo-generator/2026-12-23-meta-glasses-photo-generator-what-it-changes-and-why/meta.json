@@ -74,14 +74,16 @@
   "prepublish_check": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'meta glasses photo generator': density 0.3%, 5 uses"
+      "Yoast SEO for 'meta glasses photo generator': density 0.31%, 5 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -92,7 +94,7 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "meta glasses photo generator",
-      "density": 0.3,
+      "density": 0.31,
       "uses": 5,
       "checks": {
         "keyphrase_in_title": true,
