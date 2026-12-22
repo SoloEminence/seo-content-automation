@@ -1,0 +1,75 @@
+{
+  "title": "Fix ChatGPT to Word Formatting Issues with Math and Tables",
+  "subtitle": "Troubleshoot broken equations, unaligned tables, and plain text code blocks when copying AI responses into Microsoft Word.",
+  "description": "Learn how to fix broken ChatGPT to Word formatting, including missing tables, code blocks, and broken math equations in your exported files.",
+  "tags": [
+    "ChatGPT",
+    "Microsoft Word",
+    "LaTeX Math",
+    "Document Formatting",
+    "Troubleshooting"
+  ],
+  "tool": "ChatGPT to Word Converter: Equations & Tables",
+  "tool_url": "https://questloops.com/chatgpt-to-word/",
+  "angle": "troubleshooting guide for typical problems",
+  "focus_keyword": "ChatGPT to Word formatting",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "ChatGPT to Word formatting",
+    "density": 0.33,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-22T13:19:34+00:00",
+  "words": 1382,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "ChatGPT to Word Converter: Equations & Tables",
+        "url": "https://questloops.com/chatgpt-to-word/"
+      },
+      {
+        "anchor": "ChatGPT to PDF Converter with Tables and Math",
+        "url": "https://questloops.com/chatgpt-to-pdf/"
+      },
+      {
+        "anchor": "ChatGPT to Excel Converter: AI Tables to .xlsx",
+        "url": "https://questloops.com/chatgpt-to-excel/"
+      },
+      {
+        "anchor": "HTML to Markdown Converter for LLMs",
+        "url": "https://questloops.com/html-to-markdown/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "ChatGPT to Word Converter: Equations & Tables tool interface on QuestLoops with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "ChatGPT to Word Converter: Equations & Tables working area on QuestLoops with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "ChatGPT to Word Converter: Equations & Tables guide section on QuestLoops with the \"How do I convert ChatGPT to Word..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "ChatGPT to Word Converter: Equations & Tables on QuestLoops: full page view including the tool and its guide"
+    }
+  ]
+}
