@@ -74,14 +74,16 @@
   "prepublish_check": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'silent Bilibili MP4': density 0.5%, 8 uses"
+      "Yoast SEO for 'silent Bilibili MP4': density 0.51%, 8 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.001,
@@ -92,7 +94,7 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "silent Bilibili MP4",
-      "density": 0.5,
+      "density": 0.51,
       "uses": 8,
       "checks": {
         "keyphrase_in_title": true,
