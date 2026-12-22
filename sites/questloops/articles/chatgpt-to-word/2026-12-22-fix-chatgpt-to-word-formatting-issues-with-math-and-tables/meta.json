@@ -77,14 +77,16 @@
     "errors": [
       "placeholder or leftover marker: '}}'"
     ],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'ChatGPT to Word formatting': density 0.31%, 4 uses"
+      "Yoast SEO for 'ChatGPT to Word formatting': density 0.32%, 4 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -95,7 +97,7 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "ChatGPT to Word formatting",
-      "density": 0.31,
+      "density": 0.32,
       "uses": 4,
       "checks": {
         "keyphrase_in_title": true,

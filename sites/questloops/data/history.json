@@ -202,12 +202,13 @@
           "id": null,
           "reason": "pre-publish check failed: placeholder or leftover marker: '}}'",
           "publish_status": null,
-          "images": true,
+          "images": false,
           "check_ok": false
         }
       },
       "urls": {},
-      "publish_reason": "devto: pre-publish check failed: placeholder or leftover marker: '}}'"
+      "publish_reason": "devto: pre-publish check failed: placeholder or leftover marker: '}}'",
+      "retries": 1
     }
   ],
   "daily_promos": [
