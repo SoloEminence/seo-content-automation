@@ -1,0 +1,5 @@
+2026-12-23T18:00:31Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261223-180031.log
+2026-12-23T18:00:33Z INFO    [scanner] Discovered 219 relevant URLs
+2026-12-23T18:00:33Z INFO    [scanner] Scan done: 0 pages fetched, 112 tools, 48 site articles
+2026-12-23T18:00:33Z INFO    [scheduler] Articles to create this run: 0
+2026-12-23T18:00:33Z INFO    [main] Nothing to do this run
