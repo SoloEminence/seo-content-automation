@@ -1,0 +1,71 @@
+{
+  "title": "How to Make a Barcode Online: Step-by-Step Guide",
+  "subtitle": "Learn how to generate retail codes, inventory labels, and QR vectors directly in your browser.",
+  "description": "Learn how to make a barcode online for retail items or inventory. Generate EAN-13, UPC, Code 128, and QR codes instantly for free.",
+  "tags": [
+    "Barcode Generator",
+    "EAN-13",
+    "Code 128",
+    "QR Code",
+    "Label Printing"
+  ],
+  "tool": "Barcode Generator: EAN-13, UPC, Code 128 & QR",
+  "tool_url": "https://questloops.com/barcode-generator/",
+  "angle": "step-by-step beginner tutorial",
+  "focus_keyword": "make a barcode online",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "make a barcode online",
+    "density": 0.42,
+    "uses": 6,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-23T21:38:47+00:00",
+  "words": 1573,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Barcode Generator: EAN-13, UPC, Code 128 & QR",
+        "url": "https://questloops.com/barcode-generator/"
+      },
+      {
+        "anchor": "Barcode & QR Code Reader from Images Online",
+        "url": "https://questloops.com/barcode-reader/"
+      },
+      {
+        "anchor": "Barcode Generator: EAN-13, UPC, Code 128 & QR",
+        "url": "https://questloops.com/barcode-generator/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Barcode Generator: EAN-13, UPC, Code 128 & QR tool interface on QuestLoops with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Barcode Generator: EAN-13, UPC, Code 128 & QR working area on QuestLoops with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Barcode Generator: EAN-13, UPC, Code 128 & QR guide section on QuestLoops with the \"What it does\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Barcode Generator: EAN-13, UPC, Code 128 & QR on QuestLoops: full page view including the tool and its guide"
+    }
+  ]
+}
