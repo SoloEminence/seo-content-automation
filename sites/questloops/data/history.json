@@ -459,6 +459,106 @@
       "status": "failed",
       "dry_run": false,
       "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "90bf0697fbed",
+      "tool_url": "https://questloops.com/aspect-ratio-calculator/",
+      "tool_name": "Aspect Ratio Calculator + AI Image Sizes",
+      "angle": "step-by-step beginner tutorial",
+      "created_at": "2026-12-23T20:09:44+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "0ac67e4268b0",
+      "tool_url": "https://questloops.com/pdf-token-counter/",
+      "tool_name": "PDF Token Counter for GPT, Claude and Gemini",
+      "angle": "quick checklist for getting good results",
+      "created_at": "2026-12-23T20:25:09+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "05a1d1a71fdf",
+      "tool_url": "https://questloops.com/cursor-usage-analyzer/",
+      "tool_name": "Cursor AI Usage & Cost Analyzer for CSV",
+      "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+      "created_at": "2026-12-23T20:25:29+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "d0885cefde9f",
+      "tool_url": "https://questloops.com/invisible-character/",
+      "tool_name": "Invisible Character: Copy a Blank Space",
+      "angle": "explain the underlying concept, then show how the tool applies it",
+      "created_at": "2026-12-23T20:25:49+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "a151ddba05ea",
+      "tool_url": "https://questloops.com/chatgpt-to-pdf/",
+      "tool_name": "ChatGPT to PDF Converter with Tables and Math",
+      "angle": "workflow guide: where this tool fits in a bigger task",
+      "created_at": "2026-12-23T20:26:09+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "d29529a72593",
+      "tool_url": "https://questloops.com/rsvp-speed-reader/",
+      "tool_name": "RSVP Speed Reader for PDF and EPUB, One Word at a Time",
+      "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+      "created_at": "2026-12-23T20:28:11+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "8ae5029c676b",
+      "tool_url": "https://questloops.com/barcode-generator/",
+      "tool_name": "Barcode Generator: EAN-13, UPC, Code 128 & QR",
+      "angle": "explain the underlying concept, then show how the tool applies it",
+      "created_at": "2026-12-23T20:42:31+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "cf857f0f19b9",
+      "tool_url": "https://questloops.com/nano-banana-prompt-generator/",
+      "tool_name": "Nano Banana Prompt Generator & Prompt Library",
+      "angle": "troubleshooting guide for typical problems",
+      "created_at": "2026-12-23T20:42:51+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "2bfef23f6001",
+      "tool_url": "https://questloops.com/cursor-usage-analyzer/",
+      "tool_name": "Cursor AI Usage & Cost Analyzer for CSV",
+      "angle": "workflow guide: where this tool fits in a bigger task",
+      "created_at": "2026-12-23T20:43:11+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
+    },
+    {
+      "id": "1de4eda116f9",
+      "tool_url": "https://questloops.com/video-last-frame-extractor/",
+      "tool_name": "Extract Last Frame of Video Online (PNG)",
+      "angle": "quick checklist for getting good results",
+      "created_at": "2026-12-23T20:43:31+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Gemini rejected the API key (403). Check the GEMINI_API_KEY secret. Google said: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier at https://aistudio.google.com/billing. For more information, see https://aistudio.google.com/docs/troubleshooting#project-unavailable.', 'status': 'PERMISSION_DENIED'}}"
     }
   ],
   "daily_promos": [
@@ -516,6 +616,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-22T20:44:11+00:00"
+    },
+    {
+      "date": "2026-12-24",
+      "url": "https://questloops.com/chatgpt-citation-remover/",
+      "name": "ChatGPT Citation Remover and utm Link Cleaner",
+      "status": "published",
+      "id": "117837436237894110",
+      "post_url": "https://mastodon.social/@solohu/117837436237894110",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-23T20:09:43+00:00"
     }
   ]
 }
