@@ -78,14 +78,16 @@
   "prepublish_check": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'strikethrough text for Facebook': density 0.42%, 7 uses"
+      "Yoast SEO for 'strikethrough text for Facebook': density 0.25%, 4 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -96,8 +98,8 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "strikethrough text for Facebook",
-      "density": 0.42,
-      "uses": 7,
+      "density": 0.25,
+      "uses": 4,
       "checks": {
         "keyphrase_in_title": true,
         "keyphrase_in_meta": true,
