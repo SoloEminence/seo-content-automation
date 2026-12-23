@@ -2154,7 +2154,7 @@
       "summary": "",
       "kind": "article",
       "interactive_elements": 0,
-      "last_scanned": "2026-12-22T20:42:11+00:00",
+      "last_scanned": "2026-12-23T12:29:04+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
       "publication_status": "not_published",
@@ -4776,6 +4776,39 @@
       "publication_status": "not_published",
       "last_article_date": null,
       "article_count": 0
+    },
+    "https://questloops.com/web-tools/podcasts-play-out-of-order-usb-car/": {
+      "name": "Why a Car USB Plays Podcasts in the Wrong Order",
+      "url": "https://questloops.com/web-tools/podcasts-play-out-of-order-usb-car/",
+      "canonical": "https://questloops.com/web-tools/podcasts-play-out-of-order-usb-car",
+      "title": "Why a Car USB Plays Podcasts in the Wrong Order | QuestLoops",
+      "meta_description": "Car stereos sort USB files by name, by title tag or by the order they were copied. See what five makers say, and set up a stick that plays in order.",
+      "description": "Car stereos sort USB files by name, by title tag or by the order they were copied. See what five makers say, and set up a stick that plays in order.",
+      "features": [
+        "Test with three short files Before copying forty episodes, put three on the stick and play them in the car. If they run 03, 01, 02, check shuffle first. Then empty the folder and copy them again in order."
+      ],
+      "headings": [
+        "What five makers say about playing MP3 files",
+        "How to set up a USB stick that plays in order",
+        "Number the names with leading zeros",
+        "Write the files in play order",
+        "Test with three short files",
+        "Common questions",
+        "Can I fix a stick that already has the files on it?",
+        "The names are numbered, so why is the order still wrong?",
+        "Do I have to format the stick as FAT32?",
+        "Why does the stick look right on my computer?",
+        "Can I put several shows on one stick?"
+      ],
+      "summary": "We read each maker's online manual or support page on 22 December 2026. We then sorted six made-up titles by name in JavaScript: Episode 1, 2, 9, 10, 11 and 20 came back as 1, 10, 11, 2, 20, 9. Renamed 01 to 06, they stayed in order. We didn't test a stick in these players, and other models from the same makers can behave differently.\nUse 01, 02 and 03 so that 10 doesn't sort ahead of 2. With 100 episodes or more, use three digits. The QuestLoops podcast downloader does this for you, oldest or newest first, and writes the same number into the title and track tags.\nSave straight to the stick, or copy the numbered files in one go into an empty folder. The podcast downloader writes them one after another in the order you chose. Adding a missed episode later puts it last on a player that goes by date.\nBefore copying forty episodes, put three on the stick and play them in the car. If they run 03, 01, 02, check shuffle first. Then empty the folder and copy them again in order.\nYes. The sure way is to delete the files and copy them back in order. On Linux, FATSort rewrites the order of files already on a FAT or exFAT stick. It changes the stick's file table, so keep a copy of the files first.\nThe player may be sorting by the title tag inside each file. Peter Vodden's fix uses Mp3tag on Windows or Mac to put the track number in front of every title. Files from our podcast downloader already have it there.\nOnly if the stereo doesn't recognize it. The Kia manual recommends FAT12, 16 or 32 and also lists exFAT and NTFS, while the JVC lists FAT16 and FAT32. Formatting erases the stick, so copy anything you need off it first.\nYour computer sorts the list each time you open the folder. The Marantz manual warns that the order displayed on a PC may differ from the order it plays.\nYes, with one folder for each show. Mixed together, two episodes numbered 01 end up next to each other.",
+      "kind": "article",
+      "interactive_elements": 0,
+      "last_scanned": "2026-12-23T12:29:00+00:00",
+      "in_sitemap": true,
+      "last_http_status": 200,
+      "publication_status": "not_published",
+      "last_article_date": null,
+      "article_count": 0
     }
   },
   "other_pages": {
@@ -5115,7 +5148,68 @@
       "publication_status": "not_published",
       "last_article_date": null,
       "article_count": 0
+    },
+    "https://questloops.com/podcast-downloader/": {
+      "name": "Podcast to MP3 Downloader for Players and Cars",
+      "url": "https://questloops.com/podcast-downloader/",
+      "canonical": "https://questloops.com/podcast-downloader",
+      "title": "Podcast to MP3 Downloader for Players and Cars | QuestLoops",
+      "meta_description": "Download podcast episodes as MP3 for an MP3 player, car or USB stick. Files are numbered in play order, and you can split or speed them up. No account.",
+      "description": "Download podcast episodes as MP3 for an MP3 player, car or USB stick. Files are numbered in play order, and you can split or speed them up. No account.",
+      "features": [
+        "1 Find the show Type its name, or paste a link from Apple Podcasts, Spotify or an RSS feed, and open it.",
+        "2 Tick the episodes Pick them one by one, take the newest 10, or filter by a word in the title and pick every match.",
+        "3 Set up the files Keep numbering on for cars and older players. Add a split or a faster speed if you want one.",
+        "4 Save In Chrome or Edge, save straight to the USB stick or player. Elsewhere, download the .zip and copy the files across.",
+        "Search by name, or paste an Apple Podcasts, Spotify or RSS link",
+        "Every audio episode in the show's feed, with date and length",
+        "Save many episodes to a folder or USB stick, or as a .zip",
+        "Numbers in the file name, title tag and track number, oldest or newest first",
+        "Split every 5, 10, 15 or 30 minutes with no quality loss on MP3s",
+        "Faster speech at the same pitch, from 1.1x to 1.75x",
+        "One file written at a time, so players that go by copy order get it right",
+        "Listen to an episode before you download it",
+        "Why does my car play podcast episodes in the wrong order?",
+        "Suno AI Song Downloader Save Suno songs as MP3, WAV or M4A with cover art and lyrics, cut ringtones, or grab up to 10 songs in one ZIP.",
+        "YouTube Thumbnail Downloader Paste any YouTube or Shorts link and save its thumbnail in every size, up to 1280Ã720 HD, then preview it as it looks in the feed."
+      ],
+      "headings": [
+        "Find a podcast and download its episodes",
+        "What it does",
+        "How to put podcasts on an MP3 player or USB stick",
+        "Find the show",
+        "Tick the episodes",
+        "Set up the files",
+        "Save",
+        "Getting episodes to play in order in a car",
+        "How to put podcasts on swim headphones",
+        "When to split an episode, and when to speed it up",
+        "Podcast downloaders compared",
+        "What we tested, and what it can't download",
+        "Questions about downloading podcasts",
+        "How do I download a podcast to an MP3 player?",
+        "Can I download every episode of a podcast at once?",
+        "Why do my podcasts play in the wrong order in the car?",
+        "Can I download a podcast from Spotify as MP3?",
+        "Can I turn an Apple Podcasts link into an MP3?",
+        "Does speeding up an episode make voices sound high?",
+        "Does splitting an episode lower the sound quality?",
+        "Is it legal to download podcasts?",
+        "Are the episodes stored on your server?",
+        "Can I use a private or paid podcast feed?",
+        "Related tools and deals",
+        "Guides for this tool"
+      ],
+      "summary": "Type its name, or paste a link from Apple Podcasts, Spotify or an RSS feed, and open it.\nPick them one by one, take the newest 10, or filter by a word in the title and pick every match.\nKeep numbering on for cars and older players. Add a split or a faster speed if you want one.\nIn Chrome or Edge, save straight to the USB stick or player. Elsewhere, download the .zip and copy the files across.\nA podcast app knows the date of every episode. A car stereo only sees files. Some play them by file name, some by the title stored inside the file, and others in the order they were written to the stick. This page covers all three: it puts 01 - , 02 - in front of the name and the title, and saves the files to a folder one after another in that same order.\nChoose Oldest first for a story that runs from episode to episode, or Newest first for news. If it still plays out of order, or the stick isn't recognised, read what five makers say about USB play order .\nBluetooth doesn't carry through water, so swim headphones such as the Shokz OpenSwim play files from their own memory. Connect them to a computer with their charging cable, wait for the drive to appear, and save the episodes into it from this page. Eject the drive before you unplug it.\nOrder matters here. Shokz says the first OpenSwim sorts files by when each one finished copying, so ten episodes dragged across together can play shuffled. Saving to a folder here writes one file at a time, in your order. For the OpenSwim Pro, Shokz warns that numbered names alone may not set the order, so copy two or three short episodes first and listen.\nWith no screen, a long episode is hard to find your place in. Splitting it every 10 or 15 minutes lets you move through it with the skip button.\nSplit when your player forgets its place. Losing your spot in a two-hour file means holding down fast-forward; with 10-minute parts you lose a few minutes at most, and the skip button becomes useful. A last part that would be very short is joined to the one before it.\nSpeed up when the player has no speed setting. At 1.25x an hour becomes 48 minutes, and at 1.5x it becomes 40. Anything other than 1x has to be decoded and encoded again on your device, so expect a few minutes for an hour-long episode.\nA single MP3 with no split at 1x is saved exactly as the publisher made it, and so is a batch with numbering off. Numbered files keep the same audio but get a new tag, which drops chapter marks if the episode had any.\nFrom each site's own pages on 22 December 2026 . \"Not mentioned\" means the page doesn't say. If you listen on a phone, a podcast app with offline downloads is easier than moving files around.",
+      "kind": "page",
+      "interactive_elements": 0,
+      "last_scanned": "2026-12-23T12:29:02+00:00",
+      "in_sitemap": true,
+      "last_http_status": 200,
+      "publication_status": "not_published",
+      "last_article_date": null,
+      "article_count": 0
     }
   },
-  "last_scan": "2026-12-22T20:42:11+00:00"
+  "last_scan": "2026-12-23T12:29:04+00:00"
 }
