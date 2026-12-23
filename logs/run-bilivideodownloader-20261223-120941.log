@@ -1,0 +1,25 @@
+2026-12-23T12:09:41Z INFO    [main] Run started (dry_run=False) log=run-bilivideodownloader-20261223-120941.log
+2026-12-23T12:10:03Z INFO    [scanner] Discovered 20 relevant URLs
+2026-12-23T12:10:03Z INFO    [scanner] Scan done: 0 pages fetched, 15 tools, 1 site articles
+2026-12-23T12:10:03Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-23T12:10:03Z ERROR   [main] Could not update https://dev.to/thesolo/bilibili-bv-to-av-conversion-guide-for-web-developers-3pe2: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-23T12:10:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-23T12:10:16Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-23T12:10:38Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-23T12:11:18Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-23T12:12:39Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-23T12:12:39Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-23T12:12:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-23T12:13:11Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-23T12:13:52Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-23T12:15:15Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-23T12:15:15Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-23T12:15:27Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-23T12:15:47Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-23T12:16:29Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-23T12:17:50Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-23T12:17:50Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-23T12:17:50Z WARNING [reddit] Reddit search skipped today: Google Search in Gemini needs billing on this API key's project (https://aistudio.google.com/billing), or set reddit.enabled to false
+2026-12-23T12:17:50Z INFO    [reddit] Reddit: 0 new threads to answer
+2026-12-23T12:17:50Z INFO    [scheduler] Articles to create this run: 0
+2026-12-23T12:17:50Z INFO    [main] Nothing to do this run
