@@ -1,0 +1,20 @@
+2026-12-23T16:47:22Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20261223-164722.log
+2026-12-23T16:47:24Z INFO    [scanner] Discovered 48 relevant URLs
+2026-12-23T16:47:24Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2026-12-23T16:47:24Z INFO    [main] Self-repair: retrying publish of 'Meta Glasses Photo Generator: What It Changes and Why' (attempt 3)
+2026-12-23T16:47:24Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/freeimgenai/data/tools.json
+
+Untracked files:
+  (use "g
+2026-12-23T16:47:32Z INFO    [checker] Check note: no screenshots in the article
+2026-12-23T16:47:32Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-23T16:47:32Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-23T16:47:32Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-23T16:47:32Z INFO    [scheduler] Articles to create this run: 0
+2026-12-23T16:47:32Z INFO    [main] Nothing to do this run
