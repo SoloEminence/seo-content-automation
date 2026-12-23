@@ -1,0 +1,65 @@
+2026-12-23T20:44:57Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261223-204457.log
+2026-12-23T20:45:01Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-23T20:45:01Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-23T20:45:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-23T20:45:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-23T20:45:40Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-23T20:47:34Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-23T20:47:35Z INFO    [promo] Daily tool post on Mastodon: Cross symbol copy and paste -> https://mastodon.social/@solohu/117837585103763645
+2026-12-23T20:47:35Z INFO    [scheduler] Articles to create this run: 1
+2026-12-23T20:47:35Z INFO    [main] === Cursed text generator | angle: explain the underlying concept, then show how the tool applies it
+2026-12-23T20:48:45Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-23T20:48:45Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.43%, 7 uses)
+2026-12-23T20:48:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-23T20:48:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-23T20:49:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-23T20:49:57Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-23T20:51:19Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-23T20:52:39Z INFO    [gemini] Gemini gemini-3.7-flash answered (attempt 1)
+2026-12-23T20:52:39Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-23T20:52:39Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-23T20:52:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-23T20:53:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-23T20:53:52Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-23T20:55:13Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-23T20:55:13Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-23T20:55:26Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-23T20:55:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-23T20:56:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-23T20:57:50Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-23T20:57:53Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-23T20:58:52Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-23T20:58:52Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.32%, 4 uses)
+2026-12-23T20:58:52Z ERROR   [main] Article for Cursed text generator failed: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.32%, 4 uses)
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.32%, 4 uses)
+2026-12-23T20:59:12Z INFO    [main] === Strikethrough text for Facebook | angle: workflow guide: where this tool fits in a bigger task
+2026-12-23T20:59:12Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-23T20:59:23Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-23T20:59:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-23T21:00:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-23T21:01:50Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-23T21:01:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-23T21:02:01Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-23T21:02:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-23T21:03:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-23T21:04:25Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-23T21:05:40Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-23T21:05:50Z INFO    [screenshots] Tool area: input target (-)
+2026-12-23T21:05:51Z INFO    [screenshots] Saved tool-interface.png (185 KB)
+2026-12-23T21:05:51Z INFO    [screenshots] Saved tool-panel.png (43 KB)
+2026-12-23T21:05:52Z INFO    [screenshots] Saved page-guide.png (152 KB)
+2026-12-23T21:05:54Z INFO    [screenshots] Saved full-page.png (641 KB)
+2026-12-23T21:05:54Z INFO    [cover] Cover image saved (75 KB)
+2026-12-23T21:06:02Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-23T21:06:02Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-23T21:06:02Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-23T21:06:02Z INFO    [main] Run finished: 1/1 articles created
