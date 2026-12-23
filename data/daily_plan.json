@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "plan": {
     "bilivideodownloader": 0,
-    "freeimgenai": 1,
+    "freeimgenai": 0,
     "questloops": 1,
-    "strikethroughtext": 0,
+    "strikethroughtext": 1,
     "trydocsy": 0
   }
 }
