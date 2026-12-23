@@ -1,0 +1,78 @@
+{
+  "title": "Strikethrough Text for Facebook: A Complete Guide",
+  "subtitle": "Learn how to generate Unicode strikethrough text for Facebook posts, comments, Marketplace listings, and Messenger chats.",
+  "description": "Learn how to use strikethrough text for Facebook posts, comments, Messenger, and Marketplace listings without breaking profile rules or search.",
+  "tags": [
+    "facebook formatting",
+    "strikethrough text",
+    "unicode generator",
+    "facebook marketplace"
+  ],
+  "tool": "Strikethrough text for Facebook",
+  "tool_url": "https://strikethroughtext.online/strikethrough-text-facebook/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "focus_keyword": "strikethrough text for Facebook",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "strikethrough text for Facebook",
+    "density": 0.25,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-23T20:59:12+00:00",
+  "words": 1766,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "strikethrough text for Facebook",
+        "url": "https://strikethroughtext.online/strikethrough-text-facebook/"
+      },
+      {
+        "anchor": "strikethrough text for Facebook",
+        "url": "https://strikethroughtext.online/strikethrough-text-facebook/"
+      },
+      {
+        "anchor": "Double strikethrough text",
+        "url": "https://strikethroughtext.online/double-strikethrough-text/"
+      },
+      {
+        "anchor": "Strikethrough in Slack",
+        "url": "https://strikethroughtext.online/strikethrough-text-slack/"
+      },
+      {
+        "anchor": "Strikethrough on Discord",
+        "url": "https://strikethroughtext.online/strikethrough-text-discord/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Strikethrough text for Facebook tool interface on Strikethrough Text Generator with main tool area and the input box..."
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Strikethrough text for Facebook working area on Strikethrough Text Generator with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Strikethrough text for Facebook guide section on Strikethrough Text Generator with the \"How it works on Facebook\" heading..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Strikethrough text for Facebook on Strikethrough Text Generator: full page view including the tool and its guide"
+    }
+  ]
+}
