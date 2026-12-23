@@ -1,0 +1,13 @@
+2026-12-23T21:07:25Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261223-210725.log
+2026-12-23T21:07:29Z INFO    [scanner] Discovered 219 relevant URLs
+2026-12-23T21:07:30Z INFO    [scanner] Scan done: 0 pages fetched, 112 tools, 48 site articles
+2026-12-23T21:07:38Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-23T21:07:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-23T21:10:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-23T21:11:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-23T21:12:38Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-23T21:12:38Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-23T21:15:47Z INFO    [gemini] Gemini gemini-3.7-flash answered (attempt 2)
+2026-12-23T21:15:48Z INFO    [promo] Daily tool post on Mastodon: Add Text to Image -> https://mastodon.social/@solohu/117837696089788937
+2026-12-23T21:15:48Z INFO    [scheduler] Articles to create this run: 0
+2026-12-23T21:15:48Z INFO    [main] Nothing to do this run
