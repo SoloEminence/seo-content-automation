@@ -379,9 +379,9 @@
       "last_scanned": "2026-12-19T11:34:24+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "not_published",
-      "last_article_date": null,
-      "article_count": 0
+      "publication_status": "article_generated",
+      "last_article_date": "2026-12-23T21:38:47+00:00",
+      "article_count": 1
     },
     "https://questloops.com/invisible-character/": {
       "name": "Invisible Character: Copy a Blank Space",
@@ -2154,7 +2154,7 @@
       "summary": "",
       "kind": "article",
       "interactive_elements": 0,
-      "last_scanned": "2026-12-23T20:04:17+00:00",
+      "last_scanned": "2026-12-23T21:34:10+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
       "publication_status": "not_published",
@@ -5211,5 +5211,5 @@
       "article_count": 0
     }
   },
-  "last_scan": "2026-12-23T20:04:17+00:00"
+  "last_scan": "2026-12-23T21:34:10+00:00"
 }
