@@ -1,0 +1,78 @@
+{
+  "title": "Checklist to Convert PNG to JPG for Portals and Email",
+  "subtitle": "Follow this pre-conversion checklist to shrink image file sizes and replace transparent backgrounds cleanly.",
+  "description": "Use our checklist to convert PNG to JPG cleanly. Flatten transparent areas to white and shrink file sizes without uploading your files.",
+  "tags": [
+    "PNG to JPG",
+    "File Compression",
+    "Image Converter",
+    "Browser Privacy"
+  ],
+  "tool": "PNG to JPG Converter",
+  "tool_url": "https://trydocsy.com/convert/png-to-jpg/",
+  "angle": "quick checklist for getting good results",
+  "focus_keyword": "convert PNG to JPG",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "convert PNG to JPG",
+    "density": 0.24,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-24T21:54:10+00:00",
+  "words": 1381,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "PNG to JPG Converter",
+        "url": "https://trydocsy.com/convert/png-to-jpg/"
+      },
+      {
+        "anchor": "JPG to PNG Converter",
+        "url": "https://trydocsy.com/convert/jpg-to-png/"
+      },
+      {
+        "anchor": "HEIC to JPG Converter",
+        "url": "https://trydocsy.com/convert/heic-to-jpg/"
+      },
+      {
+        "anchor": "JPG to WebP Converter",
+        "url": "https://trydocsy.com/convert/jpg-to-webp/"
+      },
+      {
+        "anchor": "PNG to JPG Converter",
+        "url": "https://trydocsy.com/convert/png-to-jpg/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "PNG to JPG Converter tool interface on TryDocsy with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "PNG to JPG Converter working area on TryDocsy with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "PNG to JPG Converter guide section on TryDocsy with the \"How to use PNG to JPG\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "PNG to JPG Converter on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
