@@ -1,0 +1,78 @@
+{
+  "title": "Strikethrough in Google Calendar: 5 Mistakes to Avoid",
+  "subtitle": "Learn how to cross out event titles and description notes correctly without breaking searchability or accessibility.",
+  "description": "Learn how to use strikethrough in Google Calendar without breaking searchability, screen readers, or text formatting in your events.",
+  "tags": [
+    "Google Calendar",
+    "Strikethrough Text",
+    "Unicode Formatting",
+    "Calendar Tips"
+  ],
+  "tool": "Strikethrough in Google Calendar",
+  "tool_url": "https://strikethroughtext.online/strikethrough-in-google-calendar/",
+  "angle": "common mistakes and how to avoid them",
+  "focus_keyword": "strikethrough in Google Calendar",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "strikethrough in Google Calendar",
+    "density": 0.29,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-24T21:08:52+00:00",
+  "words": 1936,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Strikethrough in Google Calendar",
+        "url": "https://strikethroughtext.online/strikethrough-in-google-calendar/"
+      },
+      {
+        "anchor": "Strikethrough in Google Docs",
+        "url": "https://strikethroughtext.online/strikethrough-in-google-docs/"
+      },
+      {
+        "anchor": "Strikethrough in Google Calendar",
+        "url": "https://strikethroughtext.online/strikethrough-in-google-calendar/"
+      },
+      {
+        "anchor": "Strikethrough in Google Sheets",
+        "url": "https://strikethroughtext.online/strikethrough-in-google-sheets/"
+      },
+      {
+        "anchor": "Strikethrough in Google Slides",
+        "url": "https://strikethroughtext.online/strikethrough-in-google-slides/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Strikethrough in Google Calendar tool interface on Strikethrough Text Generator with main tool area and the input box..."
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Strikethrough in Google Calendar working area on Strikethrough Text Generator with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Strikethrough in Google Calendar guide section on Strikethrough Text Generator with the \"Why there’s no strikethrough..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Strikethrough in Google Calendar on Strikethrough Text Generator: full page view including the tool and its guide"
+    }
+  ]
+}
