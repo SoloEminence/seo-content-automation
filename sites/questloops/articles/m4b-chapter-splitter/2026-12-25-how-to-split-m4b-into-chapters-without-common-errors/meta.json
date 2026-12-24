@@ -1,0 +1,70 @@
+{
+  "title": "How to Split M4B into Chapters Without Common Errors",
+  "subtitle": "Avoid quality loss, broken track orders, and browser saving issues when breaking up large audiobooks.",
+  "description": "Learn how to split M4B into chapters without losing quality or corrupting titles. Avoid common mistakes with format choices, DRM, and folder downloads.",
+  "tags": [
+    "Audiobooks",
+    "M4B Converter",
+    "Audio Editing",
+    "MP3 Conversion"
+  ],
+  "tool": "M4B Chapter Splitter: M4B to MP3 or M4A by Chapter",
+  "tool_url": "https://questloops.com/m4b-chapter-splitter/",
+  "angle": "common mistakes and how to avoid them",
+  "focus_keyword": "split M4B into chapters",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "split M4B into chapters",
+    "density": 0.41,
+    "uses": 7,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-24T20:42:20+00:00",
+  "words": 1841,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "M4B Chapter Splitter",
+        "url": "https://questloops.com/m4b-chapter-splitter/"
+      },
+      {
+        "anchor": "M4B Chapter Splitter",
+        "url": "https://questloops.com/m4b-chapter-splitter/"
+      },
+      {
+        "anchor": "Suno Downloader",
+        "url": "https://questloops.com/suno-ai-song-downloader/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "M4B Chapter Splitter: M4B to MP3 or M4A by Chapter tool interface on QuestLoops with main tool area and the upload area..."
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "M4B Chapter Splitter: M4B to MP3 or M4A by Chapter working area on QuestLoops with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "M4B Chapter Splitter: M4B to MP3 or M4A by Chapter guide section on QuestLoops with the \"What it does\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "M4B Chapter Splitter: M4B to MP3 or M4A by Chapter on QuestLoops: full page view including the tool and its guide"
+    }
+  ]
+}
