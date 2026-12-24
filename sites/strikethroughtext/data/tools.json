@@ -1766,9 +1766,9 @@
       "last_scanned": "2026-12-19T12:05:04+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "not_published",
-      "last_article_date": null,
-      "article_count": 0
+      "publication_status": "article_generated",
+      "last_article_date": "2026-12-24T21:08:52+00:00",
+      "article_count": 1
     },
     "https://strikethroughtext.online/strikethrough-in-google-docs/": {
       "name": "Strikethrough in Google Docs",
@@ -3741,5 +3741,5 @@
       "article_count": 0
     }
   },
-  "last_scan": "2026-12-24T16:27:26+00:00"
+  "last_scan": "2026-12-24T20:52:04+00:00"
 }
