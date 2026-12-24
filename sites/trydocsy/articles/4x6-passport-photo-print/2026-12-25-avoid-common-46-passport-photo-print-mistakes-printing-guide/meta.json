@@ -1,0 +1,83 @@
+{
+  "title": "Avoid Common 4×6 Passport Photo Print Mistakes: Printing Guide",
+  "subtitle": "Learn how to avoid scale errors, border clipping, and kiosk cropping issues when printing passport photos on a 4×6 sheet.",
+  "description": "Learn how to avoid size errors on your 4×6 passport photo print. Format 6 photos on 4×6 paper, bypass kiosk cropping, and cut accurately.",
+  "tags": [
+    "passport photo",
+    "photo printing",
+    "photo kiosk",
+    "print layout",
+    "4x6 print"
+  ],
+  "tool": "4×6 Passport Photo Print",
+  "tool_url": "https://trydocsy.com/4x6-passport-photo-print/",
+  "angle": "common mistakes and how to avoid them",
+  "focus_keyword": "4×6 passport photo print",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "4×6 passport photo print",
+    "density": 0.38,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": [
+      "title is 62 characters (Yoast prefers 60 or fewer)"
+    ]
+  },
+  "generated_at": "2026-12-24T21:24:55+00:00",
+  "words": 1460,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "4×6 Passport Photo Print",
+        "url": "https://trydocsy.com/4x6-passport-photo-print/"
+      },
+      {
+        "anchor": "Passport Size Photo Maker",
+        "url": "https://trydocsy.com/image/passport-photo-maker/"
+      },
+      {
+        "anchor": "Passport Size Photo on A4 Sheet",
+        "url": "https://trydocsy.com/passport-size-photo-on-a4/"
+      },
+      {
+        "anchor": "Photo Splitter",
+        "url": "https://trydocsy.com/image/photo-splitter/"
+      },
+      {
+        "anchor": "4×6 Passport Photo Print",
+        "url": "https://trydocsy.com/4x6-passport-photo-print/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [
+    "no conclusion section"
+  ],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "4×6 Passport Photo Print tool interface on TryDocsy with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "4×6 Passport Photo Print working area on TryDocsy with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "4×6 Passport Photo Print guide section on TryDocsy with the \"Sheet at a Glance\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "4×6 Passport Photo Print on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
