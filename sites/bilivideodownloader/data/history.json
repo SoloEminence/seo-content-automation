@@ -458,6 +458,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-23T19:59:45+00:00"
+    },
+    {
+      "date": "2026-12-25",
+      "url": "https://bilivideodownloader.com/bilibili-avatar-downloader/",
+      "name": "Bilibili avatar downloader",
+      "status": "published",
+      "id": "117843055048928306",
+      "post_url": "https://mastodon.social/@solohu/117843055048928306",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-24T19:58:40+00:00"
     }
   ]
 }
