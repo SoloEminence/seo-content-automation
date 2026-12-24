@@ -78,14 +78,16 @@
   "prepublish_check": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'strikethrough in Google Calendar': density 0.45%, 8 uses"
+      "Yoast SEO for 'strikethrough in Google Calendar': density 0.29%, 5 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -96,8 +98,8 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "strikethrough in Google Calendar",
-      "density": 0.45,
-      "uses": 8,
+      "density": 0.29,
+      "uses": 5,
       "checks": {
         "keyphrase_in_title": true,
         "keyphrase_in_meta": true,
