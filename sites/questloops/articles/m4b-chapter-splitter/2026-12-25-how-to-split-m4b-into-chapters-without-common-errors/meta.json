@@ -70,14 +70,16 @@
   "prepublish_check": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'split M4B into chapters': density 0.39%, 7 uses"
+      "Yoast SEO for 'split M4B into chapters': density 0.41%, 7 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -88,7 +90,7 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "split M4B into chapters",
-      "density": 0.39,
+      "density": 0.41,
       "uses": 7,
       "checks": {
         "keyphrase_in_title": true,
