@@ -1,0 +1,22 @@
+2026-12-24T21:52:07Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261224-215207.log
+2026-12-24T21:52:09Z INFO    [scanner] Discovered 225 relevant URLs
+2026-12-24T21:52:21Z INFO    [scanner] Scan done: 6 pages fetched, 118 tools, 48 site articles
+2026-12-24T21:52:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-24T21:52:38Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-24T21:54:09Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-24T21:54:09Z INFO    [promo] Daily tool post on Mastodon: Add a Text Watermark to an Image -> https://mastodon.social/@solohu/117843394210340330
+2026-12-24T21:54:09Z INFO    [scheduler] Articles to create this run: 1
+2026-12-24T21:54:10Z INFO    [main] === PNG to JPG Converter | angle: quick checklist for getting good results
+2026-12-24T21:54:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-24T21:55:02Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-24T21:55:13Z INFO    [screenshots] Tool area: upload target (-)
+2026-12-24T21:55:15Z INFO    [screenshots] Saved tool-interface.png (194 KB)
+2026-12-24T21:55:16Z INFO    [screenshots] Saved tool-panel.png (160 KB)
+2026-12-24T21:55:16Z INFO    [screenshots] Saved page-guide.png (102 KB)
+2026-12-24T21:55:19Z INFO    [screenshots] Saved full-page.png (1009 KB)
+2026-12-24T21:55:19Z INFO    [cover] Cover image saved (66 KB)
+2026-12-24T21:55:27Z WARNING [common] Resolved git conflict markers in /home/runner/work/seo-content-automation/seo-content-automation/sites/trydocsy/data/tools.json
+2026-12-24T21:55:28Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-24T21:55:28Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-24T21:55:28Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-24T21:55:28Z INFO    [main] Run finished: 1/1 articles created
