@@ -1,0 +1,20 @@
+2026-12-25T16:31:19Z INFO    [main] Run started (dry_run=False) log=run-questloops-20261225-163119.log
+2026-12-25T16:31:33Z INFO    [scanner] Discovered 126 relevant URLs
+2026-12-25T16:31:35Z INFO    [scanner] Scan done: 1 pages fetched, 42 tools, 75 site articles
+2026-12-25T16:31:35Z INFO    [main] Self-repair: retrying publish of 'How to Split M4B into Chapters Without Common Errors' (attempt 3)
+2026-12-25T16:31:36Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/questloops/data/tools.json
+
+Untracked files:
+  (use "gi
+2026-12-25T16:31:39Z INFO    [checker] Check note: no screenshots in the article
+2026-12-25T16:31:39Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-25T16:31:39Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-25T16:31:39Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-25T16:31:39Z INFO    [scheduler] Articles to create this run: 0
+2026-12-25T16:31:39Z INFO    [main] Nothing to do this run
