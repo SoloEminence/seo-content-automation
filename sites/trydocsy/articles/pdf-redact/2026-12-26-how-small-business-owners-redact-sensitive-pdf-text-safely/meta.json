@@ -1,0 +1,76 @@
+{
+  "title": "How Small Business Owners Redact Sensitive PDF Text Safely",
+  "subtitle": "Learn how to permanently black out private details in commercial PDFs directly inside your browser without uploading files.",
+  "description": "Learn how small business owners can redact sensitive pdf text locally in the browser without uploading client records or financial data.",
+  "tags": [
+    "PDF Security",
+    "Small Business",
+    "Data Privacy",
+    "Document Management"
+  ],
+  "tool": "Redact PDF: Permanently Remove Sensitive Text",
+  "tool_url": "https://trydocsy.com/pdf/redact/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "focus_keyword": "redact sensitive pdf text",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "redact sensitive pdf text",
+    "density": 0.46,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-25T21:14:35+00:00",
+  "words": 1194,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Redact PDF: Permanently Remove Sensitive Text",
+        "url": "https://trydocsy.com/pdf/redact/"
+      },
+      {
+        "anchor": "Redact PDF: Permanently Remove Sensitive Text",
+        "url": "https://trydocsy.com/pdf/redact/"
+      },
+      {
+        "anchor": "How to Remove Metadata from PDF",
+        "url": "https://trydocsy.com/pdf/remove-metadata/"
+      },
+      {
+        "anchor": "Remove Blank Pages from PDF Free",
+        "url": "https://trydocsy.com/pdf/remove-blank-pages/"
+      },
+      {
+        "anchor": "Remove Password from e-Aadhaar PDF",
+        "url": "https://trydocsy.com/pdf/aadhaar-unlock/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [
+    "no conclusion section"
+  ],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Redact PDF: Permanently Remove Sensitive Text on TryDocsy: the tool interface as it appears when the page opens"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Redact PDF: Permanently Remove Sensitive Text guide section on TryDocsy with the \"Your file is safe\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Redact PDF: Permanently Remove Sensitive Text on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
