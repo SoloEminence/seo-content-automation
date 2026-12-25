@@ -1,0 +1,7 @@
+2026-12-25T16:28:43Z INFO    [main] Run started (dry_run=False) log=run-bilivideodownloader-20261225-162843.log
+2026-12-25T16:29:05Z INFO    [scanner] Discovered 20 relevant URLs
+2026-12-25T16:29:05Z INFO    [scanner] Scan done: 0 pages fetched, 15 tools, 1 site articles
+2026-12-25T16:29:05Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-25T16:29:05Z ERROR   [main] Could not update https://dev.to/thesolo/bilibili-bv-to-av-conversion-guide-for-web-developers-3pe2: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-25T16:29:05Z INFO    [scheduler] Articles to create this run: 0
+2026-12-25T16:29:05Z INFO    [main] Nothing to do this run
