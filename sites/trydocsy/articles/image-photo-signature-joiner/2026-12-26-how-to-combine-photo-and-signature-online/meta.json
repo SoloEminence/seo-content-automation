@@ -1,0 +1,89 @@
+{
+  "title": "How to Combine Photo and Signature Online",
+  "subtitle": "Learn how to merge passport photos and signatures into a single image file for online applications.",
+  "description": "Learn how to combine photo and signature into one image file for job or exam forms while preserving aspect ratios and keeping under KB limits.",
+  "tags": [
+    "photo joiner",
+    "signature joiner",
+    "exam form tools",
+    "image resizer"
+  ],
+  "tool": "Photo & Signature Joiner",
+  "tool_url": "https://trydocsy.com/image/photo-signature-joiner/",
+  "angle": "explain the underlying concept, then show how the tool applies it",
+  "focus_keyword": "combine photo and signature",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "combine photo and signature",
+    "density": 0.2,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-25T21:52:11+00:00",
+  "words": 1623,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Photo & Signature Joiner",
+        "url": "https://trydocsy.com/image/photo-signature-joiner/"
+      },
+      {
+        "anchor": "Photo Resize to 50KB",
+        "url": "https://trydocsy.com/resize-image-to-50kb/"
+      },
+      {
+        "anchor": "Photo & Signature Joiner",
+        "url": "https://trydocsy.com/image/photo-signature-joiner/"
+      },
+      {
+        "anchor": "Photo Splitter",
+        "url": "https://trydocsy.com/image/photo-splitter/"
+      },
+      {
+        "anchor": "Photo Collage Maker",
+        "url": "https://trydocsy.com/image/photo-collage-maker/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "Photo Resize to 50KB",
+        "url": "https://trydocsy.com/resize-image-to-50kb/",
+        "reason": "link limit reached"
+      },
+      {
+        "anchor": "Photo & Signature Joiner",
+        "url": "https://trydocsy.com/image/photo-signature-joiner/",
+        "reason": "link limit reached"
+      }
+    ]
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Photo & Signature Joiner tool interface on TryDocsy with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Photo & Signature Joiner working area on TryDocsy with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Photo & Signature Joiner guide section on TryDocsy with the \"Output\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Photo & Signature Joiner on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
