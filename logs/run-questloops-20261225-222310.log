@@ -1,0 +1,5 @@
+2026-12-25T22:23:10Z INFO    [main] Run started (dry_run=False) log=run-questloops-20261225-222310.log
+2026-12-25T22:23:24Z INFO    [scanner] Discovered 126 relevant URLs
+2026-12-25T22:23:26Z INFO    [scanner] Scan done: 1 pages fetched, 42 tools, 75 site articles
+2026-12-25T22:23:26Z INFO    [scheduler] Articles to create this run: 0
+2026-12-25T22:23:26Z INFO    [main] Nothing to do this run
