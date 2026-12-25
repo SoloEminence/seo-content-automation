@@ -469,6 +469,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-24T19:58:40+00:00"
+    },
+    {
+      "date": "2026-12-26",
+      "url": "https://bilivideodownloader.com/bilibili-clip-downloader/",
+      "name": "Bilibili clip downloader",
+      "status": "published",
+      "id": "117848688306233673",
+      "post_url": "https://mastodon.social/@solohu/117848688306233673",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-25T19:51:16+00:00"
     }
   ]
 }
