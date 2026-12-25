@@ -479,12 +479,13 @@
           "id": null,
           "reason": "dev.to rejected DEVTO_API_KEY (HTTP 401)",
           "publish_status": null,
-          "images": true,
+          "images": false,
           "check_ok": true
         }
       },
       "urls": {},
-      "publish_reason": "devto: dev.to rejected DEVTO_API_KEY (HTTP 401)"
+      "publish_reason": "devto: dev.to rejected DEVTO_API_KEY (HTTP 401)",
+      "retries": 1
     }
   ],
   "daily_promos": [
