@@ -1,0 +1,74 @@
+{
+  "title": "How to Remove Strikethrough Quickly: A Practical Checklist",
+  "subtitle": "A step-by-step checklist to strip unwanted strike lines from copied text, documents, and spreadsheets.",
+  "description": "Follow this practical checklist to remove strikethrough from copied text, Word, Excel, and Google Docs without losing accents or emoji.",
+  "tags": [
+    "text formatting",
+    "unicode cleaner",
+    "office shortcuts",
+    "plain text"
+  ],
+  "tool": "Remove strikethrough",
+  "tool_url": "https://strikethroughtext.online/remove-strikethrough/",
+  "angle": "quick checklist for getting good results",
+  "focus_keyword": "remove strikethrough",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "remove strikethrough",
+    "density": 0.62,
+    "uses": 11,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-25T20:33:44+00:00",
+  "words": 1871,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Remove strikethrough",
+        "url": "https://strikethroughtext.online/remove-strikethrough/"
+      },
+      {
+        "anchor": "Strikethrough in Gmail",
+        "url": "https://strikethroughtext.online/strikethrough-in-gmail/"
+      },
+      {
+        "anchor": "Strikethrough in Markdown",
+        "url": "https://strikethroughtext.online/strikethrough-markdown/"
+      },
+      {
+        "anchor": "Strikethrough in LaTeX",
+        "url": "https://strikethroughtext.online/strikethrough-latex/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Remove strikethrough tool interface on Strikethrough Text Generator with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Remove strikethrough working area on Strikethrough Text Generator with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Remove strikethrough guide section on Strikethrough Text Generator with the \"Remove strikethrough in Word, Excel and..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Remove strikethrough on Strikethrough Text Generator: full page view including the tool and its guide"
+    }
+  ]
+}
