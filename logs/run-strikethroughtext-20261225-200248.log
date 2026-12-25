@@ -1,0 +1,68 @@
+2026-12-25T20:02:48Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261225-200248.log
+2026-12-25T20:02:52Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-25T20:02:52Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-25T20:02:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-25T20:07:12Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-25T20:07:13Z INFO    [promo] Daily tool post on Mastodon: Cursed text generator -> https://mastodon.social/@solohu/117848751017047629
+2026-12-25T20:07:13Z INFO    [scheduler] Articles to create this run: 1
+2026-12-25T20:07:13Z INFO    [main] === Strikethrough in OneNote | angle: step-by-step beginner tutorial
+2026-12-25T20:13:18Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-25T20:13:18Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.29%, 5 uses)
+2026-12-25T20:15:26Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-25T20:15:26Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.38%, 6 uses)
+2026-12-25T20:15:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-25T20:18:55Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-25T20:18:55Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.48%, 7 uses)
+2026-12-25T20:18:55Z ERROR   [main] Article for Strikethrough in OneNote failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.48%, 7 uses)
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.48%, 7 uses)
+2026-12-25T20:19:15Z INFO    [main] === Upside down text generator | angle: explain the underlying concept, then show how the tool applies it
+2026-12-25T20:19:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-25T20:20:57Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-25T20:20:57Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase (or all its words) in at least two '## ' headings; avoid phrases: serves as
+2026-12-25T20:22:46Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-25T20:22:46Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; no conclusion section
+2026-12-25T20:25:23Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-25T20:25:24Z WARNING [main] Draft 'How to Generate Upside Down Text with Unicode' too similar to 'the Strikethrough Text Generator page (25 words copied in a row)' (attempt 1)
+2026-12-25T20:27:31Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-25T20:27:31Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-25T20:29:01Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-25T20:29:01Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; avoid phrases: serves as
+2026-12-25T20:33:24Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-25T20:33:24Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; no conclusion section
+2026-12-25T20:33:24Z ERROR   [main] Article for Upside down text generator failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; no conclusion section
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; no conclusion section
+2026-12-25T20:33:44Z INFO    [main] === Remove strikethrough | angle: quick checklist for getting good results
+2026-12-25T20:36:09Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-25T20:36:09Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.29%, 5 uses)
+2026-12-25T20:36:20Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-25T20:39:06Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-25T20:39:06Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.31%, 5 uses)
+2026-12-25T20:40:59Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-25T20:41:08Z INFO    [screenshots] Tool area: input target (-)
+2026-12-25T20:41:09Z INFO    [screenshots] Saved tool-interface.png (101 KB)
+2026-12-25T20:41:10Z INFO    [screenshots] Saved tool-panel.png (26 KB)
+2026-12-25T20:41:10Z INFO    [screenshots] Saved page-guide.png (125 KB)
+2026-12-25T20:41:12Z INFO    [screenshots] Saved full-page.png (552 KB)
+2026-12-25T20:41:12Z INFO    [cover] Cover image saved (61 KB)
+2026-12-25T20:41:21Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-25T20:41:21Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-25T20:41:21Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-25T20:41:21Z INFO    [main] Run finished: 1/1 articles created
