@@ -1,0 +1,74 @@
+{
+  "title": "Fixing Codebase Token Counter Errors and File Skips",
+  "subtitle": "Resolve folder scan limits, gitignore exclusions, and token estimate differences when planning AI prompts.",
+  "description": "Troubleshoot file skips, limit errors, and cost discrepancies in the codebase token counter when sizing local projects for AI models.",
+  "tags": [
+    "AI Token Counter",
+    "Codebase Tokens",
+    "Prompt Optimization",
+    "Troubleshooting Guide"
+  ],
+  "tool": "Codebase Token Counter for GPT and Claude",
+  "tool_url": "https://questloops.com/codebase-token-counter/",
+  "angle": "troubleshooting guide for typical problems",
+  "focus_keyword": "codebase token counter",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "codebase token counter",
+    "density": 0.59,
+    "uses": 6,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-26T21:32:38+00:00",
+  "words": 1184,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Codebase Token Counter for GPT and Claude",
+        "url": "https://questloops.com/codebase-token-counter/"
+      },
+      {
+        "anchor": "PDF Token Counter for GPT, Claude and Gemini",
+        "url": "https://questloops.com/pdf-token-counter/"
+      },
+      {
+        "anchor": "AI Token Counter for GPT, Claude & Gemini",
+        "url": "https://questloops.com/ai-token-counter/"
+      },
+      {
+        "anchor": "Claude Pro vs Max vs Ultra: Price and Limits",
+        "url": "https://questloops.com/claude-pro-vs-max/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Codebase Token Counter for GPT and Claude tool interface on QuestLoops with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Codebase Token Counter for GPT and Claude working area on QuestLoops with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Codebase Token Counter for GPT and Claude guide section on QuestLoops with the \"What it does\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Codebase Token Counter for GPT and Claude on QuestLoops: full page view including the tool and its guide"
+    }
+  ]
+}
