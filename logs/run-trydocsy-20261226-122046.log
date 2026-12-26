@@ -1,0 +1,50 @@
+2026-12-26T12:20:46Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261226-122046.log
+2026-12-26T12:20:48Z INFO    [scanner] Discovered 225 relevant URLs
+2026-12-26T12:20:48Z INFO    [scanner] Scan done: 0 pages fetched, 118 tools, 48 site articles
+2026-12-26T12:20:48Z INFO    [main] Self-repair: retrying publish of 'How Small Business Owners Redact Sensitive PDF Text Safely' (attempt 1)
+2026-12-26T12:20:49Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/trydocsy/data/tools.json
+
+Untracked files:
+  (use "git 
+2026-12-26T12:21:00Z INFO    [checker] Check note: no conclusion section
+2026-12-26T12:21:00Z INFO    [checker] Check note: no screenshots in the article
+2026-12-26T12:21:00Z INFO    [checker] Pre-publish check PASSED (0 errors, 2 warnings)
+2026-12-26T12:21:00Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-26T12:21:00Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-26T12:21:00Z INFO    [main] Self-repair: retrying publish of 'How to Combine Photo and Signature Online' (attempt 1)
+2026-12-26T12:21:00Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/trydocsy/articles/pdf-redact/2026-12-26-how-small-busin
+2026-12-26T12:21:08Z INFO    [checker] Check note: no screenshots in the article
+2026-12-26T12:21:08Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-26T12:21:08Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-26T12:21:09Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-26T12:21:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-26T12:21:42Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-26T12:22:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-26T12:23:46Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-26T12:23:46Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-26T12:23:57Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-26T12:24:19Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-26T12:25:01Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-26T12:26:23Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-26T12:26:24Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-26T12:26:34Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-26T12:26:55Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-26T12:27:37Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-26T12:28:59Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-26T12:28:59Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-26T12:28:59Z WARNING [reddit] Reddit search skipped today: Google Search in Gemini needs billing on this API key's project (https://aistudio.google.com/billing), or set reddit.enabled to false
+2026-12-26T12:28:59Z INFO    [reddit] Reddit: 0 new threads to answer
+2026-12-26T12:28:59Z INFO    [scheduler] Articles to create this run: 0
+2026-12-26T12:28:59Z INFO    [main] Nothing to do this run

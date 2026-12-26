@@ -77,7 +77,8 @@
     "ok": true,
     "errors": [],
     "warnings": [
-      "no conclusion section"
+      "no conclusion section",
+      "no screenshots in the article"
     ],
     "checked": [
       "title/description/tags",
@@ -85,7 +86,7 @@
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'redact sensitive pdf text': density 0.44%, 5 uses"
+      "Yoast SEO for 'redact sensitive pdf text': density 0.46%, 5 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -96,7 +97,7 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "redact sensitive pdf text",
-      "density": 0.44,
+      "density": 0.46,
       "uses": 5,
       "checks": {
         "keyphrase_in_title": true,

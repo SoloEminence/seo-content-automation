@@ -90,7 +90,7 @@
     "ok": true,
     "errors": [],
     "warnings": [
-      "Yoast SEO: density 0.19% after screenshots were added"
+      "no screenshots in the article"
     ],
     "checked": [
       "title/description/tags",
@@ -98,7 +98,7 @@
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'combine photo and signature': density 0.19%, 3 uses"
+      "Yoast SEO for 'combine photo and signature': density 0.2%, 3 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -107,21 +107,19 @@
       "overlap_with_site": 0.001
     },
     "yoast": {
-      "ok": false,
+      "ok": true,
       "focus_keyphrase": "combine photo and signature",
-      "density": 0.19,
+      "density": 0.2,
       "uses": 3,
       "checks": {
         "keyphrase_in_title": true,
         "keyphrase_in_meta": true,
         "keyphrase_in_first_paragraph": true,
         "keyphrase_in_2plus_subheadings": true,
-        "density_ok": false,
+        "density_ok": true,
         "meta_length_ok": true
       },
-      "gaps": [
-        "density_ok"
-      ],
+      "gaps": [],
       "warnings": []
     }
   }
