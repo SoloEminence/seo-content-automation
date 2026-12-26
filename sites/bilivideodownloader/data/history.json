@@ -480,6 +480,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-25T19:51:16+00:00"
+    },
+    {
+      "date": "2026-12-27",
+      "url": "https://bilivideodownloader.com/bilibili-comment-viewer/",
+      "name": "Bilibili comment viewer and exporter",
+      "status": "published",
+      "id": "117854472688290641",
+      "post_url": "https://mastodon.social/@solohu/117854472688290641",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-26T20:22:19+00:00"
     }
   ]
 }
