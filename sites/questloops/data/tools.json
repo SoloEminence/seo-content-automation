@@ -2185,9 +2185,9 @@
       "last_scanned": "2026-12-21T13:53:57+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "not_published",
-      "last_article_date": null,
-      "article_count": 0
+      "publication_status": "article_generated",
+      "last_article_date": "2026-12-26T21:32:38+00:00",
+      "article_count": 1
     },
     "https://questloops.com/barcode-reader/": {
       "name": "Barcode & QR Code Reader from Images Online",
@@ -2692,7 +2692,7 @@
       "summary": "",
       "kind": "article",
       "interactive_elements": 0,
-      "last_scanned": "2026-12-26T18:53:59+00:00",
+      "last_scanned": "2026-12-26T20:35:41+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
       "publication_status": "not_published",
@@ -5916,5 +5916,5 @@
       "article_count": 0
     }
   },
-  "last_scan": "2026-12-26T18:53:59+00:00"
+  "last_scan": "2026-12-26T20:35:41+00:00"
 }
