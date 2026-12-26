@@ -1,0 +1,70 @@
+{
+  "title": "How to Build a Meta Glasses Landscape Video Workflow",
+  "subtitle": "Fit POV clips into widescreen projects by rotating tilted clips or filling 16:9 borders without leaving your browser.",
+  "description": "Learn how to prepare a Meta glasses landscape video for YouTube or desktop editors. Rotate sideways clips or fill 16:9 in your browser.",
+  "tags": [
+    "Meta glasses",
+    "video editing",
+    "landscape video",
+    "video format"
+  ],
+  "tool": "Meta Glasses Landscape Video: Rotate, Crop or Blur",
+  "tool_url": "https://freeimgenai.com/meta-glasses-landscape-video/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "focus_keyword": "Meta glasses landscape video",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "Meta glasses landscape video",
+    "density": 0.26,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-26T20:24:57+00:00",
+  "words": 1688,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Blur Faces in Meta Glasses Videos and Photos, Free",
+        "url": "https://freeimgenai.com/blur-faces-meta-glasses/"
+      },
+      {
+        "anchor": "Ray-Ban Meta Glasses Icon Not Showing on",
+        "url": "https://freeimgenai.com/ray-ban-meta-glasses-icon-not-showing/"
+      },
+      {
+        "anchor": "Meta Glasses Landscape Video: Rotate, Crop or Blur",
+        "url": "https://freeimgenai.com/meta-glasses-landscape-video/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Meta Glasses Landscape Video: Rotate, Crop or Blur tool interface on FreeImGen AI with main tool area and the upload area..."
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Meta Glasses Landscape Video: Rotate, Crop or Blur working area on FreeImGen AI with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Meta Glasses Landscape Video: Rotate, Crop or Blur guide section on FreeImGen AI with the \"What to know first\" heading..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Meta Glasses Landscape Video: Rotate, Crop or Blur on FreeImGen AI: full page view including the tool and its guide"
+    }
+  ]
+}
