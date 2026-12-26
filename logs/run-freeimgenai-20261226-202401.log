@@ -1,0 +1,24 @@
+2026-12-26T20:24:01Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20261226-202401.log
+2026-12-26T20:24:03Z INFO    [scanner] Discovered 48 relevant URLs
+2026-12-26T20:24:03Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2026-12-26T20:24:55Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-26T20:24:57Z INFO    [promo] Daily tool post on Mastodon: Instagram Carousel Splitter: Seamless Panorama Slides -> https://mastodon.social/@solohu/117854483046393439
+2026-12-26T20:24:57Z INFO    [scheduler] Articles to create this run: 1
+2026-12-26T20:24:57Z INFO    [main] === Meta Glasses Landscape Video: Rotate, Crop or Blur | angle: workflow guide: where this tool fits in a bigger task
+2026-12-26T20:25:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-26T20:27:41Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-26T20:27:41Z WARNING [gemini] Draft 1 needs work: no conclusion section
+2026-12-26T20:30:42Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-26T20:30:42Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-26T20:31:38Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 13s
+2026-12-26T20:33:46Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-26T20:33:54Z INFO    [screenshots] Tool area: upload target (-)
+2026-12-26T20:33:54Z INFO    [screenshots] Saved tool-interface.png (105 KB)
+2026-12-26T20:33:55Z INFO    [screenshots] Saved tool-panel.png (27 KB)
+2026-12-26T20:33:55Z INFO    [screenshots] Saved page-guide.png (101 KB)
+2026-12-26T20:33:56Z INFO    [screenshots] Saved full-page.png (430 KB)
+2026-12-26T20:33:56Z INFO    [cover] Cover image saved (69 KB)
+2026-12-26T20:34:04Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-26T20:34:04Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-26T20:34:04Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-26T20:34:04Z INFO    [main] Run finished: 1/1 articles created
