@@ -1,0 +1,20 @@
+2026-12-26T15:44:57Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261226-154457.log
+2026-12-26T15:45:01Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-26T15:45:01Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-26T15:45:01Z INFO    [main] Self-repair: retrying publish of 'How to Remove Strikethrough Quickly: A Practical Checklist' (attempt 3)
+2026-12-26T15:45:01Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/strikethroughtext/data/tools.json
+
+Untracked files:
+  (
+2026-12-26T15:45:09Z INFO    [checker] Check note: no screenshots in the article
+2026-12-26T15:45:09Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-26T15:45:09Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-26T15:45:09Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-26T15:45:09Z INFO    [scheduler] Articles to create this run: 0
+2026-12-26T15:45:09Z INFO    [main] Nothing to do this run
