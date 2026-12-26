@@ -1,0 +1,35 @@
+2026-12-26T15:46:36Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261226-154636.log
+2026-12-26T15:46:38Z INFO    [scanner] Discovered 225 relevant URLs
+2026-12-26T15:49:06Z INFO    [scanner] Scan done: 69 pages fetched, 118 tools, 48 site articles
+2026-12-26T15:49:06Z INFO    [main] Self-repair: retrying publish of 'How Small Business Owners Redact Sensitive PDF Text Safely' (attempt 2)
+2026-12-26T15:49:06Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/trydocsy/data/tools.json
+
+Untracked files:
+  (use "git 
+2026-12-26T15:49:13Z INFO    [checker] Check note: no conclusion section
+2026-12-26T15:49:13Z INFO    [checker] Check note: no screenshots in the article
+2026-12-26T15:49:13Z INFO    [checker] Pre-publish check PASSED (0 errors, 2 warnings)
+2026-12-26T15:49:13Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-26T15:49:13Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-26T15:49:13Z INFO    [main] Self-repair: retrying publish of 'How to Combine Photo and Signature Online' (attempt 2)
+2026-12-26T15:49:13Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/trydocsy/data/tools.json
+
+Untracked files:
+  (use "git 
+2026-12-26T15:49:21Z INFO    [checker] Check note: no screenshots in the article
+2026-12-26T15:49:21Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-26T15:49:21Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-26T15:49:21Z INFO    [scheduler] Articles to create this run: 0
+2026-12-26T15:49:21Z INFO    [main] Nothing to do this run
