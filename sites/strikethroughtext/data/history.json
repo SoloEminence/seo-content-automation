@@ -582,6 +582,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-25T20:07:13+00:00"
+    },
+    {
+      "date": "2026-12-27",
+      "url": "https://strikethroughtext.online/cursive-text-generator/",
+      "name": "Cursive text generator",
+      "status": "published",
+      "id": "117854838481009927",
+      "post_url": "https://mastodon.social/@solohu/117854838481009927",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-26T21:55:20+00:00"
     }
   ]
 }
