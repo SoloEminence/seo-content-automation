@@ -1,0 +1,23 @@
+2026-12-27T21:03:35Z INFO    [main] Run started (dry_run=False) log=run-questloops-20261227-210335.log
+2026-12-27T21:03:49Z INFO    [scanner] Discovered 133 relevant URLs
+2026-12-27T21:03:51Z INFO    [scanner] Scan done: 1 pages fetched, 47 tools, 77 site articles
+2026-12-27T21:05:30Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-27T21:05:34Z INFO    [promo] Daily tool post on Mastodon: ChatGPT to Excel Converter: AI Tables to .xlsx -> https://mastodon.social/@solohu/117860305064423876
+2026-12-27T21:05:34Z INFO    [scheduler] Articles to create this run: 1
+2026-12-27T21:05:34Z INFO    [main] === Notion to Word Converter for Private Pages | angle: practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)
+2026-12-27T21:05:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-27T21:07:40Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-27T21:07:40Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.17%, 3 uses)
+2026-12-27T21:08:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-27T21:10:55Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-27T21:11:07Z INFO    [screenshots] Tool area: upload target (-)
+2026-12-27T21:11:08Z INFO    [screenshots] Saved tool-interface.png (122 KB)
+2026-12-27T21:11:08Z INFO    [screenshots] Saved tool-panel.png (25 KB)
+2026-12-27T21:11:09Z INFO    [screenshots] Saved page-guide.png (121 KB)
+2026-12-27T21:11:10Z INFO    [screenshots] Saved full-page.png (572 KB)
+2026-12-27T21:11:10Z INFO    [cover] Cover image saved (63 KB)
+2026-12-27T21:11:30Z INFO    [checker] Check note: Yoast SEO: density 0.19% after screenshots were added
+2026-12-27T21:11:30Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-27T21:11:30Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-27T21:11:30Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-27T21:11:30Z INFO    [main] Run finished: 1/1 articles created

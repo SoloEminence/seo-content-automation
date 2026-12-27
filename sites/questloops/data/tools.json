@@ -2395,9 +2395,9 @@
       "last_scanned": "2026-12-24T12:38:03+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "not_published",
-      "last_article_date": null,
-      "article_count": 0
+      "publication_status": "article_generated",
+      "last_article_date": "2026-12-27T21:05:34+00:00",
+      "article_count": 1
     },
     "https://questloops.com/google-ai-studio-export-chat/": {
       "name": "Google AI Studio Export Chat to Word or PDF",
@@ -2809,7 +2809,7 @@
       "summary": "",
       "kind": "article",
       "interactive_elements": 0,
-      "last_scanned": "2026-12-27T18:55:16+00:00",
+      "last_scanned": "2026-12-27T21:03:51+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
       "publication_status": "not_published",
@@ -6102,5 +6102,5 @@
       "article_count": 0
     }
   },
-  "last_scan": "2026-12-27T18:55:16+00:00"
+  "last_scan": "2026-12-27T21:03:51+00:00"
 }
