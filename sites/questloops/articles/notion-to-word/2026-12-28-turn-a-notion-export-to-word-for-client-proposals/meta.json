@@ -1,0 +1,79 @@
+{
+  "title": "Turn a Notion Export to Word for Client Proposals",
+  "subtitle": "Convert private Notion project docs into clean Word files without publishing pages or exposing client data.",
+  "description": "Convert a private Notion export to Word (.docx) without publishing pages online. Keep tables, callouts, and images inside your documents.",
+  "tags": [
+    "small business",
+    "notion to word",
+    "docx export",
+    "client proposals",
+    "documentation"
+  ],
+  "tool": "Notion to Word Converter for Private Pages",
+  "tool_url": "https://questloops.com/notion-to-word/",
+  "angle": "practical use cases for a specific profession (choose one: web developer, blogger, student, small business owner, SEO specialist, designer, teacher)",
+  "focus_keyword": "Notion export to Word",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "Notion export to Word",
+    "density": 0.2,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-27T21:05:34+00:00",
+  "words": 1626,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Notion to Word Converter for Private Pages",
+        "url": "https://questloops.com/notion-to-word/"
+      },
+      {
+        "anchor": "Notion to Word Converter for Private Pages",
+        "url": "https://questloops.com/notion-to-word/"
+      },
+      {
+        "anchor": "ChatGPT to Word Converter: Equations & Tables",
+        "url": "https://questloops.com/chatgpt-to-word/"
+      },
+      {
+        "anchor": "ChatGPT to PDF Converter with Tables and Math",
+        "url": "https://questloops.com/chatgpt-to-pdf/"
+      },
+      {
+        "anchor": "HTML to Markdown Converter for LLMs",
+        "url": "https://questloops.com/html-to-markdown/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Notion to Word Converter for Private Pages tool interface on QuestLoops with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Notion to Word Converter for Private Pages working area on QuestLoops with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Notion to Word Converter for Private Pages guide section on QuestLoops with the \"How do I export a Notion page to Word?\"..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Notion to Word Converter for Private Pages on QuestLoops: full page view including the tool and its guide"
+    }
+  ]
+}
