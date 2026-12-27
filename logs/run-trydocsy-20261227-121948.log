@@ -1,0 +1,23 @@
+2026-12-27T12:19:48Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261227-121948.log
+2026-12-27T12:19:50Z INFO    [scanner] Discovered 228 relevant URLs
+2026-12-27T12:20:02Z INFO    [scanner] Scan done: 3 pages fetched, 121 tools, 48 site articles
+2026-12-27T12:20:03Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-27T12:20:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-27T12:20:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-27T12:21:18Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-27T12:22:40Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-27T12:22:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-27T12:22:52Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-27T12:23:13Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-27T12:23:55Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-27T12:25:17Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-27T12:25:17Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-27T12:25:29Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-27T12:25:50Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-27T12:26:31Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-27T12:27:54Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-27T12:27:54Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-27T12:27:54Z WARNING [reddit] Reddit search skipped today: Google Search in Gemini needs billing on this API key's project (https://aistudio.google.com/billing), or set reddit.enabled to false
+2026-12-27T12:27:54Z INFO    [reddit] Reddit: 0 new threads to answer
+2026-12-27T12:27:54Z INFO    [scheduler] Articles to create this run: 0
+2026-12-27T12:27:54Z INFO    [main] Nothing to do this run
