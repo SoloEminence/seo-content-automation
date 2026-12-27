@@ -1,0 +1,9 @@
+2026-12-27T20:56:22Z INFO    [main] Run started (dry_run=False) log=run-bilivideodownloader-20261227-205622.log
+2026-12-27T20:56:44Z INFO    [scanner] Discovered 20 relevant URLs
+2026-12-27T20:56:44Z INFO    [scanner] Scan done: 0 pages fetched, 15 tools, 1 site articles
+2026-12-27T20:56:44Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-27T20:56:44Z ERROR   [main] Could not update https://dev.to/thesolo/bilibili-bv-to-av-conversion-guide-for-web-developers-3pe2: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-27T20:58:26Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-27T20:58:29Z INFO    [promo] Daily tool post on Mastodon: Bilibili to GIF maker -> https://mastodon.social/@solohu/117860277181787992
+2026-12-27T20:58:29Z INFO    [scheduler] Articles to create this run: 0
+2026-12-27T20:58:29Z INFO    [main] Nothing to do this run
