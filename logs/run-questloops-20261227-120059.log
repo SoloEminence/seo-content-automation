@@ -1,0 +1,38 @@
+2026-12-27T12:00:59Z INFO    [main] Run started (dry_run=False) log=run-questloops-20261227-120059.log
+2026-12-27T12:01:13Z INFO    [scanner] Discovered 133 relevant URLs
+2026-12-27T12:01:23Z INFO    [scanner] Scan done: 5 pages fetched, 47 tools, 77 site articles
+2026-12-27T12:01:23Z INFO    [main] Self-repair: retrying publish of 'Fixing Codebase Token Counter Errors and File Skips' (attempt 1)
+2026-12-27T12:01:23Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/questloops/data/tools.json
+
+Untracked files:
+  (use "gi
+2026-12-27T12:01:31Z INFO    [checker] Check note: no screenshots in the article
+2026-12-27T12:01:31Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-27T12:01:31Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-27T12:01:31Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-27T12:01:31Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-27T12:01:44Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-27T12:02:07Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-27T12:02:50Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-27T12:04:11Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-27T12:04:11Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-27T12:04:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-27T12:04:42Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-27T12:05:23Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-27T12:06:45Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-27T12:06:45Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-27T12:06:57Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-27T12:07:18Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-27T12:08:00Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-27T12:09:22Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-27T12:09:22Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-27T12:09:22Z WARNING [reddit] Reddit search skipped today: Google Search in Gemini needs billing on this API key's project (https://aistudio.google.com/billing), or set reddit.enabled to false
+2026-12-27T12:09:22Z INFO    [reddit] Reddit: 0 new threads to answer
+2026-12-27T12:09:22Z INFO    [scheduler] Articles to create this run: 0
+2026-12-27T12:09:22Z INFO    [main] Nothing to do this run
