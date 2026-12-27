@@ -1,0 +1,8 @@
+2026-12-27T20:59:58Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20261227-205958.log
+2026-12-27T21:00:00Z INFO    [scanner] Discovered 48 relevant URLs
+2026-12-27T21:00:00Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2026-12-27T21:01:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-27T21:02:11Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-27T21:02:12Z INFO    [promo] Daily tool post on Mastodon: Instagram Reels Safe Zone Checker + Overlay Template (Free) -> https://mastodon.social/@solohu/117860291874184415
+2026-12-27T21:02:12Z INFO    [scheduler] Articles to create this run: 0
+2026-12-27T21:02:12Z INFO    [main] Nothing to do this run
