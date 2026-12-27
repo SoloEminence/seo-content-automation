@@ -1004,6 +1004,56 @@
       "urls": {},
       "publish_reason": "devto: dev.to rejected DEVTO_API_KEY (HTTP 401)",
       "retries": 3
+    },
+    {
+      "id": "7af323040655",
+      "tool_url": "https://trydocsy.com/exam/upsc-photo-size/",
+      "tool_name": "UPSC Photo Size: 350-1000 px, 20-300KB Guide",
+      "angle": "frequently misunderstood points, clarified",
+      "created_at": "2026-12-27T21:17:41+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.36%, 6 uses)"
+    },
+    {
+      "id": "2943fc072b7a",
+      "tool_url": "https://trydocsy.com/compare/adobe-sign-alternative/",
+      "tool_name": "Free Adobe Sign Alternative: Private In-Browser PDF Signing",
+      "angle": "frequently misunderstood points, clarified",
+      "created_at": "2026-12-27T21:25:12+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph"
+    },
+    {
+      "id": "29c5d60eff3a",
+      "tool_url": "https://trydocsy.com/convert/svg-to-pdf/",
+      "tool_name": "SVG to PDF",
+      "angle": "common mistakes and how to avoid them",
+      "created_at": "2026-12-27T21:53:03+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph"
+    },
+    {
+      "id": "4badfed5ad47",
+      "tool_url": "https://trydocsy.com/pdf/size-analyzer/",
+      "tool_name": "PDF Size Analyzer",
+      "angle": "frequently misunderstood points, clarified",
+      "created_at": "2026-12-27T22:17:04+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Article failed quality checks: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.37%, 5 uses)"
+    },
+    {
+      "id": "0b5103c3538c",
+      "tool_url": "https://trydocsy.com/convert/image-to-base64/",
+      "tool_name": "Image to Base64 Converter",
+      "angle": "workflow guide: where this tool fits in a bigger task",
+      "created_at": "2026-12-27T22:40:33+00:00",
+      "status": "failed",
+      "dry_run": false,
+      "error": "Expecting ',' delimiter: line 13 column 5544 (char 6069)"
     }
   ],
   "daily_promos": [
@@ -1129,6 +1179,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-26T21:57:41+00:00"
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://trydocsy.com/pdf/anonymize/",
+      "name": "Anonymize PDF",
+      "status": "published",
+      "id": "117860352643015640",
+      "post_url": "https://mastodon.social/@solohu/117860352643015640",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-27T21:17:41+00:00"
     }
   ]
 }
