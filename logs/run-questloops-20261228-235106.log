@@ -1,0 +1,46 @@
+2026-12-28T23:51:06Z INFO    [main] Run started (dry_run=False) log=run-questloops-20261228-235106.log
+2026-12-28T23:51:20Z INFO    [scanner] Discovered 133 relevant URLs
+2026-12-28T23:51:22Z INFO    [scanner] Scan done: 1 pages fetched, 47 tools, 77 site articles
+2026-12-28T23:51:22Z INFO    [main] Self-repair: retrying publish of 'Turn a Notion Export to Word for Client Proposals' (attempt 3)
+2026-12-28T23:51:22Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/questloops/data/tools.json
+
+Untracked files:
+  (use "gi
+2026-12-28T23:51:30Z INFO    [checker] Check note: no screenshots in the article
+2026-12-28T23:51:30Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-28T23:51:30Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-28T23:51:30Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-28T23:51:30Z INFO    [main] Self-repair: retrying publish of 'Aspect Ratio Calculator Checklist for Clean AI Images' (attempt 1)
+2026-12-28T23:51:30Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/questloops/data/tools.json
+
+Untracked files:
+  (use "gi
+2026-12-28T23:51:38Z INFO    [checker] Check note: no screenshots in the article
+2026-12-28T23:51:38Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-28T23:51:38Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-28T23:51:38Z INFO    [main] Self-repair: retrying publish of 'How to Convert ChatGPT Table to Excel Without Errors' (attempt 1)
+2026-12-28T23:51:38Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/questloops/articles/aspect-ratio-calculator/2026-12-29-
+2026-12-28T23:51:40Z INFO    [checker] Check note: no conclusion section
+2026-12-28T23:51:40Z INFO    [checker] Check note: no screenshots in the article
+2026-12-28T23:51:40Z INFO    [checker] Pre-publish check PASSED (0 errors, 2 warnings)
+2026-12-28T23:51:40Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-28T23:51:40Z INFO    [scheduler] Articles to create this run: 0
+2026-12-28T23:51:40Z INFO    [main] Nothing to do this run

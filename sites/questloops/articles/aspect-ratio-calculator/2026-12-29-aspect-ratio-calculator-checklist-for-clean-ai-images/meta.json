@@ -85,14 +85,16 @@
   "prepublish_check": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'aspect ratio calculator': density 0.86%, 13 uses"
+      "Yoast SEO for 'aspect ratio calculator': density 0.7%, 10 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -103,8 +105,8 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "aspect ratio calculator",
-      "density": 0.86,
-      "uses": 13,
+      "density": 0.7,
+      "uses": 10,
       "checks": {
         "keyphrase_in_title": true,
         "keyphrase_in_meta": true,
