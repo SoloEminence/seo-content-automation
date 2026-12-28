@@ -1,0 +1,83 @@
+{
+  "title": "How to Convert ChatGPT Table to Excel Without Errors",
+  "subtitle": "Learn why raw copy-pasting strips leading zeros and distorts numbers, and how to preserve data types with a free online converter.",
+  "description": "Avoid common errors when you convert ChatGPT table to Excel. Keep leading zeros, prevent rounded IDs, and format dates accurately.",
+  "tags": [
+    "ChatGPT",
+    "Excel",
+    "Data Conversion",
+    "Google Sheets",
+    "CSV"
+  ],
+  "tool": "ChatGPT to Excel Converter: AI Tables to .xlsx",
+  "tool_url": "https://questloops.com/chatgpt-to-excel/",
+  "angle": "common mistakes and how to avoid them",
+  "focus_keyword": "convert ChatGPT table to Excel",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "convert ChatGPT table to Excel",
+    "density": 0.24,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-28T21:45:01+00:00",
+  "words": 1807,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "ChatGPT to Excel Converter",
+        "url": "https://questloops.com/chatgpt-to-excel/"
+      },
+      {
+        "anchor": "ChatGPT to Excel Converter",
+        "url": "https://questloops.com/chatgpt-to-excel/"
+      },
+      {
+        "anchor": "ChatGPT to PDF Converter",
+        "url": "https://questloops.com/chatgpt-to-pdf/"
+      },
+      {
+        "anchor": "ChatGPT to Word Converter",
+        "url": "https://questloops.com/chatgpt-to-word/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "ChatGPT to PDF Converter",
+        "url": "https://questloops.com/chatgpt-to-pdf/",
+        "reason": "repeated link"
+      }
+    ]
+  },
+  "quality_warnings": [
+    "no conclusion section"
+  ],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "ChatGPT to Excel Converter: AI Tables to .xlsx tool interface on QuestLoops with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "ChatGPT to Excel Converter: AI Tables to .xlsx working area on QuestLoops with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "ChatGPT to Excel Converter: AI Tables to .xlsx guide section on QuestLoops with the \"How do I export a ChatGPT table to..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "ChatGPT to Excel Converter: AI Tables to .xlsx on QuestLoops: full page view including the tool and its guide"
+    }
+  ]
+}
