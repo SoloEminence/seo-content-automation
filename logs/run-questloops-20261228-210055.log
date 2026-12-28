@@ -1,0 +1,207 @@
+2026-12-28T21:00:55Z INFO    [main] Run started (dry_run=False) log=run-questloops-20261228-210055.log
+2026-12-28T21:01:10Z INFO    [scanner] Discovered 133 relevant URLs
+2026-12-28T21:01:12Z INFO    [scanner] Scan done: 1 pages fetched, 47 tools, 77 site articles
+2026-12-28T21:01:12Z INFO    [main] Self-repair: retrying publish of 'Turn a Notion Export to Word for Client Proposals' (attempt 2)
+2026-12-28T21:01:12Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/questloops/data/tools.json
+
+Untracked files:
+  (use "gi
+2026-12-28T21:01:20Z INFO    [checker] Check note: no screenshots in the article
+2026-12-28T21:01:20Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-28T21:01:20Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-28T21:01:20Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-28T21:02:16Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-28T21:02:20Z INFO    [promo] Daily tool post on Mastodon: ChatGPT to PDF Converter with Tables and Math -> https://mastodon.social/@solohu/117865954659538207
+2026-12-28T21:02:20Z INFO    [scheduler] Articles to create this run: 2
+2026-12-28T21:02:20Z INFO    [main] === Aspect Ratio Calculator + AI Image Sizes | angle: quick checklist for getting good results
+2026-12-28T21:02:20Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-28T21:04:12Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-28T21:04:12Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.31%, 5 uses)
+2026-12-28T21:04:12Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-28T21:04:23Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-28T21:04:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-28T21:05:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-28T21:06:47Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-28T21:06:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-28T21:07:00Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-28T21:07:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-28T21:08:02Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-28T21:09:23Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-28T21:10:26Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-28T21:10:51Z WARNING [scanner] GET https://questloops.com/aspect-ratio-calculator/ failed (attempt 1/3): ReadTimeout
+2026-12-28T21:11:02Z INFO    [backlinks] Removed link https://questloops.com/aspect-ratio-calculator/ (link limit reached)
+2026-12-28T21:11:08Z INFO    [screenshots] Tool area: input target (-)
+2026-12-28T21:11:08Z INFO    [screenshots] Saved tool-interface.png (116 KB)
+2026-12-28T21:11:09Z INFO    [screenshots] Saved tool-panel.png (39 KB)
+2026-12-28T21:11:09Z INFO    [screenshots] Saved page-guide.png (123 KB)
+2026-12-28T21:11:11Z INFO    [screenshots] Saved full-page.png (634 KB)
+2026-12-28T21:11:11Z INFO    [cover] Cover image saved (65 KB)
+2026-12-28T21:12:19Z WARNING [devto] dev.to GET failed: ReadTimeout (attempt 1)
+2026-12-28T21:12:29Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-28T21:12:29Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-28T21:12:49Z INFO    [main] === ChatGPT Plus vs Pro: Price, Limits & Which Fits | angle: workflow guide: where this tool fits in a bigger task
+2026-12-28T21:16:56Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-28T21:16:56Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.38%, 5 uses)
+2026-12-28T21:16:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-28T21:17:06Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-28T21:17:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-28T21:18:09Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-28T21:19:31Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-28T21:19:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-28T21:19:43Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-28T21:20:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-28T21:20:46Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-28T21:22:08Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-28T21:24:33Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-28T21:24:33Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-28T21:24:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-28T21:24:44Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-28T21:25:53Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-28T21:25:53Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.2%, 3 uses); no conclusion section
+2026-12-28T21:25:53Z ERROR   [main] Article for ChatGPT Plus vs Pro: Price, Limits & Which Fits failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.2%, 3 uses); no conclusion section
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.2%, 3 uses); no conclusion section
+2026-12-28T21:26:13Z INFO    [main] === RSVP Speed Reader for PDF and EPUB | angle: quick checklist for getting good results
+2026-12-28T21:26:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-28T21:26:24Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-28T21:26:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-28T21:27:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-28T21:28:48Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-28T21:28:48Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-28T21:28:58Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-28T21:29:19Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-28T21:30:00Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-28T21:31:22Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-28T21:32:13Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-28T21:32:13Z WARNING [gemini] Draft 1 needs work: no conclusion section
+2026-12-28T21:32:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-28T21:32:24Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-28T21:32:44Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-28T21:33:25Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-28T21:34:47Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-28T21:34:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-28T21:35:00Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-28T21:35:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-28T21:36:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-28T21:37:25Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-28T21:37:48Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-28T21:37:48Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.26%, 4 uses)
+2026-12-28T21:37:48Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-28T21:37:59Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-28T21:38:22Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-28T21:39:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-28T21:40:25Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-28T21:40:25Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-28T21:40:35Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-28T21:40:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-28T21:41:39Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-28T21:42:59Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-28T21:44:41Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-28T21:44:41Z ERROR   [main] Article for RSVP Speed Reader for PDF and EPUB failed: Invalid control character at: line 13 column 6425 (char 6942)
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 127, in parse_article_json
+    data = json.loads(text)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Invalid control character at: line 13 column 6425 (char 6942)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 334, in generate
+    article = normalize_article(parse_article_json(raw))
+                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 132, in parse_article_json
+    data = json.loads(text[start:end + 1])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Invalid control character at: line 13 column 6425 (char 6942)
+2026-12-28T21:45:01Z INFO    [main] === ChatGPT to Excel Converter: AI Tables to .xlsx | angle: common mistakes and how to avoid them
+2026-12-28T21:45:01Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-28T21:45:12Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-28T21:45:32Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-28T21:46:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-28T21:47:35Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-28T21:47:35Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-28T21:47:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-28T21:48:10Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-28T21:48:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-28T21:50:13Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-28T21:50:28Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-28T21:52:03Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-28T21:52:03Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; no conclusion section
+2026-12-28T21:52:03Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-28T21:52:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-28T21:52:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-28T21:53:18Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-28T21:54:40Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-28T21:54:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-28T21:54:51Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-28T21:55:13Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-28T21:55:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-28T21:57:19Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-28T21:57:20Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-28T21:57:33Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-28T21:59:28Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 3)
+2026-12-28T21:59:28Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-28T21:59:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-28T21:59:40Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-28T22:00:01Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-28T22:00:43Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-28T22:02:04Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-28T22:02:04Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-28T22:02:15Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-28T22:02:36Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-28T22:03:16Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-28T22:04:38Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-28T22:06:15Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-28T22:06:15Z WARNING [gemini] Draft 3 needs work: no conclusion section
+2026-12-28T22:06:40Z WARNING [scanner] GET https://questloops.com/chatgpt-to-excel/ failed (attempt 1/3): ReadTimeout
+2026-12-28T22:06:45Z INFO    [backlinks] Removed link https://questloops.com/chatgpt-to-pdf/ (repeated link)
+2026-12-28T22:06:50Z INFO    [screenshots] Tool area: input target (-)
+2026-12-28T22:06:51Z INFO    [screenshots] Saved tool-interface.png (94 KB)
+2026-12-28T22:06:51Z INFO    [screenshots] Saved tool-panel.png (76 KB)
+2026-12-28T22:06:52Z INFO    [screenshots] Saved page-guide.png (129 KB)
+2026-12-28T22:06:53Z INFO    [screenshots] Saved full-page.png (643 KB)
+2026-12-28T22:06:53Z INFO    [cover] Cover image saved (56 KB)
+2026-12-28T22:08:00Z WARNING [devto] dev.to GET failed: ReadTimeout (attempt 1)
+2026-12-28T22:08:11Z INFO    [checker] Check note: no conclusion section
+2026-12-28T22:08:11Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-28T22:08:11Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-28T22:08:11Z INFO    [main] Run finished: 2/2 articles created
