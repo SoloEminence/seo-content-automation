@@ -1,0 +1,12 @@
+2026-12-28T22:42:30Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261228-224230.log
+2026-12-28T22:42:32Z INFO    [scanner] Discovered 228 relevant URLs
+2026-12-28T22:42:32Z INFO    [scanner] Scan done: 0 pages fetched, 121 tools, 48 site articles
+2026-12-28T22:42:32Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-28T22:42:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-28T22:43:06Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-28T22:43:48Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-28T22:45:10Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-28T22:46:15Z INFO    [gemini] Gemini gemini-3.7-flash answered (attempt 1)
+2026-12-28T22:46:16Z INFO    [promo] Daily tool post on Mastodon: BMP to JPG -> https://mastodon.social/@solohu/117866363370312031
+2026-12-28T22:46:16Z INFO    [scheduler] Articles to create this run: 0
+2026-12-28T22:46:16Z INFO    [main] Nothing to do this run
