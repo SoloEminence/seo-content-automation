@@ -1,0 +1,85 @@
+{
+  "title": "Aspect Ratio Calculator Checklist for Clean AI Images",
+  "subtitle": "Use a clear checklist to calculate pixel dimensions, resize graphics without distortion, and output correct AI image ratios.",
+  "description": "Use an aspect ratio calculator to crop images, find exact AI generator dimensions, and resize pictures without stretching them.",
+  "tags": [
+    "Aspect Ratio",
+    "AI Image Generator",
+    "Image Resizing",
+    "Image Cropping",
+    "Design Tools"
+  ],
+  "tool": "Aspect Ratio Calculator + AI Image Sizes",
+  "tool_url": "https://questloops.com/aspect-ratio-calculator/",
+  "angle": "quick checklist for getting good results",
+  "focus_keyword": "aspect ratio calculator",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "aspect ratio calculator",
+    "density": 0.71,
+    "uses": 10,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-28T21:02:20+00:00",
+  "words": 1625,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "aspect ratio calculator",
+        "url": "https://questloops.com/aspect-ratio-calculator/"
+      },
+      {
+        "anchor": "Aspect Ratio Calculator + AI Image Sizes",
+        "url": "https://questloops.com/aspect-ratio-calculator/"
+      },
+      {
+        "anchor": "Runway AI Credits Calculator for Video",
+        "url": "https://questloops.com/runway-credits-calculator/"
+      },
+      {
+        "anchor": "ChatGPT Plus vs API Cost Calculator",
+        "url": "https://questloops.com/ai-subscription-vs-api-calculator/"
+      },
+      {
+        "anchor": "Suno Credits Calculator for All Plans",
+        "url": "https://questloops.com/suno-credits-calculator/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "Aspect Ratio Calculator + AI Image Sizes",
+        "url": "https://questloops.com/aspect-ratio-calculator/",
+        "reason": "link limit reached"
+      }
+    ]
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Aspect Ratio Calculator + AI Image Sizes tool interface on QuestLoops with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Aspect Ratio Calculator + AI Image Sizes working area on QuestLoops with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Aspect Ratio Calculator + AI Image Sizes guide section on QuestLoops with the \"How do I calculate aspect ratio and resize..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Aspect Ratio Calculator + AI Image Sizes on QuestLoops: full page view including the tool and its guide"
+    }
+  ]
+}
