@@ -604,6 +604,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-27T21:14:27+00:00"
+    },
+    {
+      "date": "2026-12-29",
+      "url": "https://strikethroughtext.online/double-strikethrough-text/",
+      "name": "Double strikethrough text",
+      "status": "published",
+      "id": "117866344352091275",
+      "post_url": "https://mastodon.social/@solohu/117866344352091275",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-28T22:41:26+00:00"
     }
   ]
 }

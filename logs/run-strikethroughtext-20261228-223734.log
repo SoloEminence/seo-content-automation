@@ -1,0 +1,11 @@
+2026-12-28T22:37:34Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261228-223734.log
+2026-12-28T22:37:38Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-28T22:37:38Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-28T22:37:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-28T22:37:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-28T22:38:20Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-28T22:39:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 4/5 in 83s
+2026-12-28T22:41:23Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 5)
+2026-12-28T22:41:26Z INFO    [promo] Daily tool post on Mastodon: Double strikethrough text -> https://mastodon.social/@solohu/117866344352091275
+2026-12-28T22:41:26Z INFO    [scheduler] Articles to create this run: 0
+2026-12-28T22:41:26Z INFO    [main] Nothing to do this run
