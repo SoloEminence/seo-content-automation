@@ -1,0 +1,97 @@
+{
+  "title": "How to Convert HTML to Markdown for ChatGPT and Claude",
+  "subtitle": "Clean web page code, strip unwanted scripts, and save prompt tokens using a browser-based converter.",
+  "description": "Learn how to convert HTML to Markdown to save tokens, strip unwanted layout scripts, and clean web text for ChatGPT and Claude.",
+  "tags": [
+    "HTML to Markdown",
+    "LLM Tokens",
+    "ChatGPT",
+    "Claude",
+    "RAG"
+  ],
+  "tool": "HTML to Markdown Converter for LLMs",
+  "tool_url": "https://questloops.com/html-to-markdown/",
+  "angle": "step-by-step beginner tutorial",
+  "focus_keyword": "convert HTML to Markdown",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "convert HTML to Markdown",
+    "density": 0.3,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-28T21:58:15+00:00",
+  "words": 1819,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "convert HTML to Markdown",
+        "url": "https://questloops.com/html-to-markdown/"
+      },
+      {
+        "anchor": "convert HTML to Markdown",
+        "url": "https://questloops.com/html-to-markdown/"
+      },
+      {
+        "anchor": "ChatGPT to PDF Converter with Tables and Math",
+        "url": "https://questloops.com/chatgpt-to-pdf/"
+      },
+      {
+        "anchor": "ChatGPT to Word Converter: Equations & Tables",
+        "url": "https://questloops.com/chatgpt-to-word/"
+      },
+      {
+        "anchor": "Notion to Word Converter for Private Pages",
+        "url": "https://questloops.com/notion-to-word/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "HTML to Markdown Converter for LLMs",
+        "url": "https://questloops.com/html-to-markdown/",
+        "reason": "repeated link"
+      },
+      {
+        "anchor": "Link Text",
+        "url": "https://example.com",
+        "reason": "not a QuestLoops URL"
+      },
+      {
+        "anchor": "HTML to Markdown Converter for LLMs",
+        "url": "https://questloops.com/html-to-markdown/",
+        "reason": "link limit reached"
+      }
+    ]
+  },
+  "quality_warnings": [
+    "no conclusion section"
+  ],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "HTML to Markdown Converter for LLMs tool interface on QuestLoops with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "HTML to Markdown Converter for LLMs working area on QuestLoops with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "HTML to Markdown Converter for LLMs guide section on QuestLoops with the \"How to convert HTML to Markdown for an LLM\"..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "HTML to Markdown Converter for LLMs on QuestLoops: full page view including the tool and its guide"
+    }
+  ]
+}
