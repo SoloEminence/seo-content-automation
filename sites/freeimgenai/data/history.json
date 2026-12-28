@@ -319,6 +319,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-27T21:02:12+00:00"
+    },
+    {
+      "date": "2026-12-29",
+      "url": "https://freeimgenai.com/aspect-ratio-converter/",
+      "name": "Meta AI Glass Photo Converter",
+      "status": "published",
+      "id": "117865942377432204",
+      "post_url": "https://mastodon.social/@solohu/117865942377432204",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-28T20:59:13+00:00"
     }
   ]
 }
