@@ -1,0 +1,9 @@
+2026-12-29T21:11:27Z INFO    [main] Run started (dry_run=False) log=run-bilivideodownloader-20261229-211127.log
+2026-12-29T21:11:49Z INFO    [scanner] Discovered 20 relevant URLs
+2026-12-29T21:11:49Z INFO    [scanner] Scan done: 0 pages fetched, 15 tools, 1 site articles
+2026-12-29T21:11:49Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-29T21:11:49Z ERROR   [main] Could not update https://dev.to/thesolo/bilibili-bv-to-av-conversion-guide-for-web-developers-3pe2: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-29T21:12:39Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:12:40Z INFO    [promo] Daily tool post on Mastodon: Bilibili to MP4 Converter: Download Bilibili Videos With Sound -> https://mastodon.social/@solohu/117871657608800424
+2026-12-29T21:12:40Z INFO    [scheduler] Articles to create this run: 0
+2026-12-29T21:12:40Z INFO    [main] Nothing to do this run
