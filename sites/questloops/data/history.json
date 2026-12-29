@@ -1126,7 +1126,7 @@
       },
       "urls": {},
       "publish_reason": "devto: dev.to rejected DEVTO_API_KEY (HTTP 401)",
-      "retries": 1
+      "retries": 2
     },
     {
       "id": "5d94d5e8bc22",
@@ -1246,7 +1246,7 @@
       },
       "urls": {},
       "publish_reason": "devto: dev.to rejected DEVTO_API_KEY (HTTP 401)",
-      "retries": 1
+      "retries": 2
     }
   ],
   "daily_promos": [
