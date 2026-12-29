@@ -153,9 +153,9 @@
       "last_scanned": "2026-12-26T11:45:41+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "not_published",
-      "last_article_date": null,
-      "article_count": 0
+      "publication_status": "article_generated",
+      "last_article_date": "2026-12-29T21:36:20+00:00",
+      "article_count": 1
     },
     "https://freeimgenai.com/gif-to-video/": {
       "name": "GIF to MP4 Converter: Turn a GIF Into Video, Free",
@@ -267,9 +267,9 @@
       "last_scanned": "2026-12-26T11:45:47+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "not_published",
-      "last_article_date": null,
-      "article_count": 0
+      "publication_status": "article_generated",
+      "last_article_date": "2026-12-29T21:22:41+00:00",
+      "article_count": 1
     },
     "https://freeimgenai.com/instagram-reels-safe-zone-checker/": {
       "name": "Instagram Reels Safe Zone Checker + Overlay Template (Free)",
@@ -1974,5 +1974,5 @@
       "article_count": 0
     }
   },
-  "last_scan": "2026-12-29T17:09:51+00:00"
+  "last_scan": "2026-12-29T21:14:04+00:00"
 }

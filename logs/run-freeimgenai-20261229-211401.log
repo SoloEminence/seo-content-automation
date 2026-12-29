@@ -1,0 +1,102 @@
+2026-12-29T21:14:01Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20261229-211401.log
+2026-12-29T21:14:04Z INFO    [scanner] Discovered 48 relevant URLs
+2026-12-29T21:14:04Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2026-12-29T21:15:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-29T21:15:29Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-29T21:15:52Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-29T21:18:30Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-29T21:18:31Z INFO    [promo] Daily tool post on Mastodon: Meta Glasses -> https://mastodon.social/@solohu/117871680637770834
+2026-12-29T21:18:31Z INFO    [scheduler] Articles to create this run: 2
+2026-12-29T21:18:31Z INFO    [main] === Video Contact Sheet Maker: Thumbnail Grid With Timestamps | angle: common mistakes and how to avoid them
+2026-12-29T21:20:16Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:20:16Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.4%, 7 uses)
+2026-12-29T21:20:44Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:20:44Z WARNING [main] Draft 'Mistakes to Avoid With a Video Contact Sheet' too similar to 'the FreeImGen AI page (13 words copied in a row)' (attempt 1)
+2026-12-29T21:21:16Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:21:16Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.43%, 6 uses)
+2026-12-29T21:21:45Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:21:45Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase (or all its words) in at least two '## ' headings; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.32%, 6 uses)
+2026-12-29T21:22:21Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:22:21Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-29T21:22:21Z ERROR   [main] Article for Video Contact Sheet Maker: Thumbnail Grid With Timestamps failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-29T21:22:41Z INFO    [main] === Compress Video Online Free: Shrink MP4 and iPhone Videos | angle: quick checklist for getting good results
+2026-12-29T21:23:14Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:23:14Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.28%, 5 uses)
+2026-12-29T21:23:36Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:23:41Z INFO    [screenshots] Tool area: upload target (-)
+2026-12-29T21:23:42Z INFO    [screenshots] Saved tool-interface.png (95 KB)
+2026-12-29T21:23:42Z INFO    [screenshots] Saved tool-panel.png (22 KB)
+2026-12-29T21:23:43Z INFO    [screenshots] Saved page-guide.png (90 KB)
+2026-12-29T21:23:44Z INFO    [screenshots] Saved full-page.png (297 KB)
+2026-12-29T21:23:44Z INFO    [cover] Cover image saved (63 KB)
+2026-12-29T21:23:52Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-29T21:23:52Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-29T21:23:52Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-29T21:24:12Z INFO    [main] === Free & Private In-Browser | angle: quick checklist for getting good results
+2026-12-29T21:24:48Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:24:48Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.27%, 4 uses)
+2026-12-29T21:25:44Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:25:44Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-29T21:27:23Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:27:23Z WARNING [gemini] Draft 3 needs work: no conclusion section
+2026-12-29T21:27:23Z WARNING [main] Draft 'Using Free In-Browser Tools: Checklist for Media Results' too similar to 'the FreeImGen AI page (12 words copied in a row)' (attempt 1)
+2026-12-29T21:27:30Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-29T21:29:32Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-29T21:29:32Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-29T21:31:55Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:31:55Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.17%, 3 uses); no conclusion section; avoid phrases: seamless
+2026-12-29T21:32:46Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:32:46Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-29T21:32:46Z ERROR   [main] Article for Free & Private In-Browser failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-29T21:33:06Z INFO    [main] === Free AI Image Prompt Generator for Midjourney & FLUX | angle: troubleshooting guide for typical problems
+2026-12-29T21:34:18Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:34:18Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.18%, 3 uses)
+2026-12-29T21:34:18Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-29T21:34:48Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-29T21:34:48Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; avoid phrases: intricate
+2026-12-29T21:34:48Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-29T21:35:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-29T21:36:00Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-29T21:36:00Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses)
+2026-12-29T21:36:00Z ERROR   [main] Article for Free AI Image Prompt Generator for Midjourney & FLUX failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses)
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses)
+2026-12-29T21:36:20Z INFO    [main] === Video to GIF Converter: Free, No Upload, No Watermark | angle: workflow guide: where this tool fits in a bigger task
+2026-12-29T21:37:01Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T21:37:06Z INFO    [screenshots] Tool area: upload target (-)
+2026-12-29T21:37:07Z INFO    [screenshots] Saved tool-interface.png (93 KB)
+2026-12-29T21:37:07Z INFO    [screenshots] Saved tool-panel.png (23 KB)
+2026-12-29T21:37:08Z INFO    [screenshots] Saved page-guide.png (89 KB)
+2026-12-29T21:37:09Z INFO    [screenshots] Saved full-page.png (333 KB)
+2026-12-29T21:37:09Z INFO    [cover] Cover image saved (58 KB)
+2026-12-29T21:37:16Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-29T21:37:16Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-29T21:37:16Z INFO    [main] Run finished: 2/2 articles created
