@@ -1,0 +1,78 @@
+{
+  "title": "Using an Old English Text Generator in Design Workflows",
+  "subtitle": "Integrate stylized blackletter characters into gaming profiles, Discord roles, and tabletop graphics without font installation.",
+  "description": "Learn how to integrate an Old English text generator into your social media, gaming, and design workflows with this practical guide.",
+  "tags": [
+    "text formatting",
+    "gothic font",
+    "unicode tools",
+    "content creation"
+  ],
+  "tool": "Old English text generator",
+  "tool_url": "https://strikethroughtext.online/old-english-text-generator/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "focus_keyword": "Old English text generator",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "Old English text generator",
+    "density": 0.27,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-29T22:23:45+00:00",
+  "words": 1593,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Old English text generator",
+        "url": "https://strikethroughtext.online/old-english-text-generator/"
+      },
+      {
+        "anchor": "Old English text generator",
+        "url": "https://strikethroughtext.online/old-english-text-generator/"
+      },
+      {
+        "anchor": "cursive text generator",
+        "url": "https://strikethroughtext.online/cursive-text-generator/"
+      },
+      {
+        "anchor": "bubble text generator",
+        "url": "https://strikethroughtext.online/bubble-text-generator/"
+      },
+      {
+        "anchor": "cursed text generator",
+        "url": "https://strikethroughtext.online/cursed-text-generator/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Old English text generator tool interface on Strikethrough Text Generator with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Old English text generator working area on Strikethrough Text Generator with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Old English text generator guide section on Strikethrough Text Generator with the \"At a glance\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Old English text generator on Strikethrough Text Generator: full page view including the tool and its guide"
+    }
+  ]
+}
