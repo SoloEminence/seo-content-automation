@@ -68,14 +68,16 @@
   "prepublish_check": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'turn video into GIF': density 0.25%, 4 uses"
+      "Yoast SEO for 'turn video into GIF': density 0.27%, 4 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -86,7 +88,7 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "turn video into GIF",
-      "density": 0.25,
+      "density": 0.27,
       "uses": 4,
       "checks": {
         "keyphrase_in_title": true,

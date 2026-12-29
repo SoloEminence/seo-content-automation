@@ -1,0 +1,31 @@
+2026-12-29T23:22:50Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20261229-232250.log
+2026-12-29T23:22:52Z INFO    [scanner] Discovered 48 relevant URLs
+2026-12-29T23:22:52Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2026-12-29T23:22:52Z INFO    [main] Self-repair: retrying publish of 'Compress Video Online Free: Step-by-Step Checklist' (attempt 1)
+2026-12-29T23:22:52Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/freeimgenai/data/tools.json
+
+Untracked files:
+  (use "g
+2026-12-29T23:22:56Z INFO    [checker] Check note: no screenshots in the article
+2026-12-29T23:22:56Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-29T23:22:56Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-29T23:22:56Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-29T23:22:56Z INFO    [main] Self-repair: retrying publish of 'How to Turn Video into GIF for Docs and Chat' (attempt 1)
+2026-12-29T23:22:56Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/freeimgenai/articles/compress-video/2026-12-30-compress
+2026-12-29T23:23:00Z INFO    [checker] Check note: no screenshots in the article
+2026-12-29T23:23:00Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-29T23:23:00Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-29T23:23:00Z INFO    [scheduler] Articles to create this run: 0
+2026-12-29T23:23:00Z INFO    [main] Nothing to do this run
