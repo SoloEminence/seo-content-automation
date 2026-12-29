@@ -1,0 +1,7 @@
+2026-12-29T23:18:57Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20261229-231857.log
+2026-12-29T23:18:59Z INFO    [scanner] Discovered 228 relevant URLs
+2026-12-29T23:18:59Z INFO    [scanner] Scan done: 0 pages fetched, 121 tools, 48 site articles
+2026-12-29T23:19:12Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T23:19:14Z INFO    [promo] Daily tool post on Mastodon: BPSC Photo Size: 3.5×4.5cm, 20-50KB Guide -> https://mastodon.social/@solohu/117872155279038297
+2026-12-29T23:19:14Z INFO    [scheduler] Articles to create this run: 0
+2026-12-29T23:19:14Z INFO    [main] Nothing to do this run
