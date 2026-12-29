@@ -1,0 +1,68 @@
+{
+  "title": "How to Turn Video into GIF for Docs and Chat",
+  "subtitle": "A step-by-step workflow guide to creating browser-rendered GIF loops for documentation and team chat.",
+  "description": "Learn how to turn video into GIF directly in your browser. Trim clips, pick your frame rate, and export small files without uploading your media.",
+  "tags": [
+    "video to gif",
+    "workflow guide",
+    "file conversion",
+    "technical writing"
+  ],
+  "tool": "Video to GIF Converter: Free, No Upload, No Watermark",
+  "tool_url": "https://freeimgenai.com/video-to-gif/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "focus_keyword": "turn video into GIF",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "turn video into GIF",
+    "density": 0.27,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-29T21:36:20+00:00",
+  "words": 1633,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Video to GIF Converter: Free, No Upload, No Watermark",
+        "url": "https://freeimgenai.com/video-to-gif/"
+      },
+      {
+        "anchor": "GIF to MP4 Converter: Turn a GIF Into Video, Free",
+        "url": "https://freeimgenai.com/gif-to-video/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [
+    "avoid phrases: effortless"
+  ],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Video to GIF Converter: Free, No Upload, No Watermark tool interface on FreeImGen AI with main tool area and the upload..."
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Video to GIF Converter: Free, No Upload, No Watermark working area on FreeImGen AI with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Video to GIF Converter: Free, No Upload, No Watermark guide section on FreeImGen AI with the \"How to turn a video into a..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Video to GIF Converter: Free, No Upload, No Watermark on FreeImGen AI: full page view including the tool and its guide"
+    }
+  ]
+}
