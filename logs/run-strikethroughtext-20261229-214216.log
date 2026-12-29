@@ -1,0 +1,204 @@
+2026-12-29T21:42:16Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261229-214216.log
+2026-12-29T21:42:20Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-29T21:42:20Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-29T21:42:23Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-29T21:42:34Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T21:43:30Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-29T21:43:35Z INFO    [promo] Daily tool post on Mastodon: Em dash copy and paste -> https://mastodon.social/@solohu/117871779095993990
+2026-12-29T21:43:35Z INFO    [scheduler] Articles to create this run: 1
+2026-12-29T21:43:35Z INFO    [main] === Strikethrough formula | angle: step-by-step beginner tutorial
+2026-12-29T21:43:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T21:43:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-29T21:44:07Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-29T21:45:23Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-29T21:45:23Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.26%, 5 uses)
+2026-12-29T21:45:23Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T21:45:55Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-29T21:45:55Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-29T21:45:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T21:46:06Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-29T21:46:29Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-29T21:47:09Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-29T21:48:32Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T21:48:32Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-29T21:48:45Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T21:49:07Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-29T21:49:49Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-29T21:51:10Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-29T21:51:52Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-29T21:51:52Z ERROR   [main] Article for Strikethrough formula failed: Expecting ',' delimiter: line 12 column 3791 (char 4292)
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 127, in parse_article_json
+    data = json.loads(text)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 12 column 3791 (char 4292)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 334, in generate
+    article = normalize_article(parse_article_json(raw))
+                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 132, in parse_article_json
+    data = json.loads(text[start:end + 1])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 12 column 3791 (char 4292)
+2026-12-29T21:52:12Z INFO    [main] === Invisible character | angle: frequently misunderstood points, clarified
+2026-12-29T21:52:12Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T21:52:23Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-29T21:52:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-29T21:53:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-29T21:54:49Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T21:54:49Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-29T21:54:59Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-29T21:55:20Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-29T21:56:00Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-29T21:57:21Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-29T21:58:40Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-29T21:58:40Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.43%, 7 uses); no conclusion section; avoid phrases: serves as
+2026-12-29T21:58:40Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-29T21:58:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T21:59:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-29T21:59:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-29T22:01:19Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T22:01:19Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T22:01:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-29T22:07:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-29T22:08:03Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-29T22:09:25Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-29T22:10:10Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-29T22:10:10Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.29%, 5 uses)
+2026-12-29T22:10:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-29T22:10:22Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-29T22:10:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-29T22:11:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-29T22:12:47Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T22:12:48Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-29T22:12:59Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-29T22:13:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-29T22:14:02Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-29T22:15:22Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-29T22:16:23Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-29T22:16:23Z WARNING [main] Draft 'Invisible Character Copy: 6 Common Myths Explained' too similar to 'the Strikethrough Text Generator page (12 words copied in a row)' (attempt 1)
+2026-12-29T22:16:23Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T22:16:34Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T22:16:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-29T22:17:37Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-29T22:19:00Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T22:19:00Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-29T22:19:13Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T22:19:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-29T22:20:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-29T22:21:43Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-29T22:23:25Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-29T22:23:25Z ERROR   [main] Article for Invisible character failed: Expecting ',' delimiter: line 12 column 7607 (char 8103)
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 127, in parse_article_json
+    data = json.loads(text)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 12 column 7607 (char 8103)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 334, in generate
+    article = normalize_article(parse_article_json(raw))
+                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 132, in parse_article_json
+    data = json.loads(text[start:end + 1])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 12 column 7607 (char 8103)
+2026-12-29T22:23:45Z INFO    [main] === Old English text generator | angle: workflow guide: where this tool fits in a bigger task
+2026-12-29T22:23:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T22:23:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T22:24:19Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-29T22:25:01Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-29T22:26:23Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T22:26:23Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T22:26:34Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T22:26:56Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-29T22:27:39Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-29T22:29:02Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-29T22:30:37Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-29T22:30:37Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-29T22:30:37Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T22:30:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-29T22:31:11Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-29T22:31:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-29T22:33:16Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T22:33:16Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-29T22:33:29Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-29T22:33:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-29T22:34:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-29T22:35:53Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-29T22:36:40Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-29T22:36:40Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-29T22:36:40Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T22:36:51Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-29T22:37:12Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-29T22:37:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-29T22:39:14Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T22:39:14Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-29T22:39:25Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T22:39:48Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-29T22:40:28Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-29T22:41:50Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-29T22:43:51Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-29T22:44:01Z INFO    [screenshots] Tool area: input target (-)
+2026-12-29T22:44:01Z INFO    [screenshots] Saved tool-interface.png (132 KB)
+2026-12-29T22:44:02Z INFO    [screenshots] Saved tool-panel.png (26 KB)
+2026-12-29T22:44:03Z INFO    [screenshots] Saved page-guide.png (147 KB)
+2026-12-29T22:44:04Z INFO    [screenshots] Saved full-page.png (737 KB)
+2026-12-29T22:44:04Z INFO    [cover] Cover image saved (68 KB)
+2026-12-29T22:44:12Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-29T22:44:12Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-29T22:44:12Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-29T22:44:12Z INFO    [main] Run finished: 1/1 articles created
