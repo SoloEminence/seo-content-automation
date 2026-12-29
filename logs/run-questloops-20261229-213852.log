@@ -1,0 +1,8 @@
+2026-12-29T21:38:52Z INFO    [main] Run started (dry_run=False) log=run-questloops-20261229-213852.log
+2026-12-29T21:39:06Z INFO    [scanner] Discovered 133 relevant URLs
+2026-12-29T21:39:08Z INFO    [scanner] Scan done: 1 pages fetched, 47 tools, 77 site articles
+2026-12-29T21:39:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-29T21:40:50Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-29T21:40:51Z INFO    [promo] Daily tool post on Mastodon: ChatGPT to Word Converter: Equations & Tables -> https://mastodon.social/@solohu/117871768449785278
+2026-12-29T21:40:51Z INFO    [scheduler] Articles to create this run: 0
+2026-12-29T21:40:51Z INFO    [main] Nothing to do this run

@@ -1370,6 +1370,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-28T21:02:20+00:00"
+    },
+    {
+      "date": "2026-12-30",
+      "url": "https://questloops.com/chatgpt-to-word/",
+      "name": "ChatGPT to Word Converter: Equations & Tables",
+      "status": "published",
+      "id": "117871768449785278",
+      "post_url": "https://mastodon.social/@solohu/117871768449785278",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-29T21:40:51+00:00"
     }
   ]
 }
