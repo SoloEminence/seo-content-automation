@@ -1,0 +1,23 @@
+2026-12-30T20:49:09Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20261230-204909.log
+2026-12-30T20:49:11Z INFO    [scanner] Discovered 48 relevant URLs
+2026-12-30T20:49:11Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2026-12-30T20:49:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-30T20:51:20Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-30T20:51:24Z INFO    [promo] Daily tool post on Mastodon: Meta Glasses Landscape Video: Rotate, Crop or Blur -> https://mastodon.social/@solohu/117877236325730593
+2026-12-30T20:51:24Z INFO    [scheduler] Articles to create this run: 1
+2026-12-30T20:51:24Z INFO    [main] === Ray-Ban Meta Glasses Icon Not Showing on | angle: quick checklist for getting good results
+2026-12-30T20:54:32Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-30T20:54:32Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-30T20:54:35Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-30T20:54:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-30T20:59:02Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-30T20:59:12Z INFO    [screenshots] Tool area: upload target (-)
+2026-12-30T20:59:12Z INFO    [screenshots] Saved tool-interface.png (97 KB)
+2026-12-30T20:59:13Z INFO    [screenshots] Saved tool-panel.png (29 KB)
+2026-12-30T20:59:14Z INFO    [screenshots] Saved page-guide.png (122 KB)
+2026-12-30T20:59:15Z INFO    [screenshots] Saved full-page.png (475 KB)
+2026-12-30T20:59:15Z INFO    [cover] Cover image saved (65 KB)
+2026-12-30T20:59:23Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-30T20:59:24Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-30T20:59:24Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-30T20:59:24Z INFO    [main] Run finished: 1/1 articles created
