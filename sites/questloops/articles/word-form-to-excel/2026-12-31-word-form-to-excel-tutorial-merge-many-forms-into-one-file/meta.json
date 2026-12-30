@@ -1,0 +1,76 @@
+{
+  "title": "Word Form to Excel Tutorial: Merge Many Forms Into One File",
+  "subtitle": "Convert filled-in Word forms into a clean Excel spreadsheet row by row without macros or file uploads.",
+  "description": "Learn how to use a Word form to Excel converter to turn dozens of filled documents into one spreadsheet without macros or uploading files.",
+  "tags": [
+    "Word to Excel",
+    "Word forms",
+    "Data entry",
+    "Spreadsheet tutorial"
+  ],
+  "tool": "Word Form to Excel: Many Forms, One Table",
+  "tool_url": "https://questloops.com/word-form-to-excel/",
+  "angle": "step-by-step beginner tutorial",
+  "focus_keyword": "Word form to Excel",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "Word form to Excel",
+    "density": 0.37,
+    "uses": 6,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-30T21:12:14+00:00",
+  "words": 1802,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Word Form to Excel: Many Forms, One Table",
+        "url": "https://questloops.com/word-form-to-excel/"
+      },
+      {
+        "anchor": "Find and Replace in Multiple Word Documents",
+        "url": "https://questloops.com/find-and-replace-in-multiple-word-documents/"
+      },
+      {
+        "anchor": "Word Form to Excel: Many Forms, One Table",
+        "url": "https://questloops.com/word-form-to-excel/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "Word Form to Excel: Many Forms, One Table",
+        "url": "https://questloops.com/word-form-to-excel/",
+        "reason": "repeated link"
+      }
+    ]
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Word Form to Excel: Many Forms, One Table tool interface on QuestLoops with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Word Form to Excel: Many Forms, One Table working area on QuestLoops with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Word Form to Excel: Many Forms, One Table guide section on QuestLoops with the \"How do I extract data from multiple Word..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Word Form to Excel: Many Forms, One Table on QuestLoops: full page view including the tool and its guide"
+    }
+  ]
+}
