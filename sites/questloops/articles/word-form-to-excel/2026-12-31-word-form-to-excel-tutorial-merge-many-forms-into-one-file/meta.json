@@ -72,5 +72,40 @@
       "file": "full-page.png",
       "alt": "Word Form to Excel: Many Forms, One Table on QuestLoops: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for 'Word form to Excel': density 0.53%, 9 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.0,
+      "closest": "",
+      "longest_run_copied_from_site": 0,
+      "overlap_with_site": 0.001
+    },
+    "yoast": {
+      "ok": true,
+      "focus_keyphrase": "Word form to Excel",
+      "density": 0.53,
+      "uses": 9,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": true,
+        "meta_length_ok": true
+      },
+      "gaps": [],
+      "warnings": []
+    }
+  }
 }

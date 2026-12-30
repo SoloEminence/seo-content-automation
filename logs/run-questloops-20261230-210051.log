@@ -1,0 +1,28 @@
+2026-12-30T21:00:51Z INFO    [main] Run started (dry_run=False) log=run-questloops-20261230-210051.log
+2026-12-30T21:01:05Z INFO    [scanner] Discovered 141 relevant URLs
+2026-12-30T21:01:19Z INFO    [scanner] Scan done: 7 pages fetched, 51 tools, 81 site articles
+2026-12-30T21:01:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-30T21:02:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-30T21:03:24Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-30T21:04:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 4/5 in 82s
+2026-12-30T21:12:12Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 5)
+2026-12-30T21:12:13Z INFO    [promo] Daily tool post on Mastodon: Claude Code Usage Tracker: 5-Hour and Weekly Reset -> https://mastodon.social/@solohu/117877318203663056
+2026-12-30T21:12:13Z INFO    [scheduler] Articles to create this run: 1
+2026-12-30T21:12:14Z INFO    [main] === Word Form to Excel: Many Forms, One Table | angle: step-by-step beginner tutorial
+2026-12-30T21:17:34Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-30T21:17:34Z WARNING [gemini] Draft 1 needs work: no conclusion section
+2026-12-30T21:20:14Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-30T21:20:14Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase (or all its words) in at least two '## ' headings
+2026-12-30T21:20:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-30T21:20:52Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 2)
+2026-12-30T21:20:55Z INFO    [backlinks] Removed link https://questloops.com/word-form-to-excel/ (repeated link)
+2026-12-30T21:21:00Z INFO    [screenshots] Tool area: upload target (-)
+2026-12-30T21:21:00Z INFO    [screenshots] Saved tool-interface.png (115 KB)
+2026-12-30T21:21:01Z INFO    [screenshots] Saved tool-panel.png (28 KB)
+2026-12-30T21:21:02Z INFO    [screenshots] Saved page-guide.png (114 KB)
+2026-12-30T21:21:03Z INFO    [screenshots] Saved full-page.png (493 KB)
+2026-12-30T21:21:03Z INFO    [cover] Cover image saved (66 KB)
+2026-12-30T21:21:11Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-30T21:21:11Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-30T21:21:11Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-30T21:21:11Z INFO    [main] Run finished: 1/1 articles created
