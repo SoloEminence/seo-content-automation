@@ -70,7 +70,9 @@
   "prepublish_check": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
