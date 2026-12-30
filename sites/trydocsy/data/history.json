@@ -1212,6 +1212,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-29T23:19:14+00:00"
+    },
+    {
+      "date": "2026-12-31",
+      "url": "https://trydocsy.com/pdf/bates-numbering/",
+      "name": "Bates Numbering",
+      "status": "published",
+      "id": "117877382220600117",
+      "post_url": "https://mastodon.social/@solohu/117877382220600117",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-30T21:28:30+00:00"
     }
   ]
 }
