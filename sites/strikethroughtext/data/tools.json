@@ -39,9 +39,9 @@
       "last_scanned": "2026-12-26T12:08:36+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "not_published",
-      "last_article_date": null,
-      "article_count": 0
+      "publication_status": "article_generated",
+      "last_article_date": "2026-12-30T00:04:48+00:00",
+      "article_count": 1
     },
     "https://strikethroughtext.online/bionic-reading-converter/": {
       "name": "Bionic reading converter",
@@ -1088,9 +1088,9 @@
       "last_scanned": "2026-12-26T12:09:24+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "article_generated",
-      "last_article_date": "2026-12-29T22:23:45+00:00",
-      "article_count": 1
+      "publication_status": "not_published",
+      "last_article_date": null,
+      "article_count": 0
     },
     "https://strikethroughtext.online/overline-text-generator/": {
       "name": "Overline text generator",
@@ -3741,5 +3741,5 @@
       "article_count": 0
     }
   },
-  "last_scan": "2026-12-29T21:42:20+00:00"
+  "last_scan": "2026-12-29T23:26:27+00:00"
 }

@@ -1,0 +1,119 @@
+2026-12-29T23:26:23Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261229-232623.log
+2026-12-29T23:26:27Z INFO    [scanner] Discovered 86 relevant URLs
+2026-12-29T23:26:27Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2026-12-29T23:26:28Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-29T23:26:39Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2026-12-29T23:26:59Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-29T23:27:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-29T23:29:01Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T23:29:01Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-29T23:29:14Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-29T23:29:35Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-29T23:30:17Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-29T23:31:40Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-29T23:31:41Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 13s
+2026-12-29T23:31:54Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T23:33:29Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-29T23:34:12Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 4/5 in 82s
+2026-12-29T23:35:34Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-29T23:35:34Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-29T23:35:44Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T23:35:47Z INFO    [promo] Daily tool post on Mastodon: Em dash copy and paste -> https://mastodon.social/@solohu/117872220325468655
+2026-12-29T23:35:47Z INFO    [scheduler] Articles to create this run: 1
+2026-12-29T23:35:48Z INFO    [main] === Strikethrough shortcut | angle: troubleshooting guide for typical problems
+2026-12-29T23:35:48Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-29T23:36:00Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T23:36:22Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-29T23:37:03Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-29T23:38:25Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T23:38:25Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-29T23:38:36Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T23:38:59Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-29T23:39:39Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-29T23:41:01Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-29T23:41:01Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-29T23:41:14Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-29T23:41:36Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-29T23:42:16Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-29T23:43:37Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-29T23:43:37Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-29T23:44:06Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-29T23:44:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 23s
+2026-12-29T23:45:44Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-29T23:45:44Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.17%, 3 uses)
+2026-12-29T23:45:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 13s
+2026-12-29T23:46:09Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-29T23:49:54Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-29T23:49:54Z WARNING [gemini] Draft 2 needs work: no conclusion section
+2026-12-29T23:50:14Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 13s
+2026-12-29T23:50:29Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 22s
+2026-12-29T23:50:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 42s
+2026-12-29T23:51:41Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 4/5 in 82s
+2026-12-29T23:53:03Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-29T23:54:32Z INFO    [gemini] Gemini gemini-3.7-flash answered (attempt 1)
+2026-12-29T23:54:32Z WARNING [main] Draft 'Strikethrough Shortcut Fixes for Word, Excel, and Docs' too similar to 'the Strikethrough Text Generator page (19 words copied in a row)' (attempt 1)
+2026-12-29T23:54:34Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-29T23:54:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-29T23:56:16Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2026-12-29T23:56:16Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.17%, 3 uses); avoid phrases: navigate the
+2026-12-29T23:57:36Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-29T23:57:36Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.36%, 4 uses)
+2026-12-29T23:57:36Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-29T23:57:48Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-29T23:58:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-29T23:58:53Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-30T00:00:19Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ServerError 503
+2026-12-30T00:00:23Z WARNING [gemini] Gemini gemini-3.7-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-30T00:00:35Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-30T00:00:57Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-30T00:01:39Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-30T00:03:05Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ServerError 503
+2026-12-30T00:04:28Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-30T00:04:28Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-30T00:04:28Z ERROR   [main] Article for Strikethrough shortcut failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-30T00:04:48Z INFO    [main] === Adopt Me fonts | angle: troubleshooting guide for typical problems
+2026-12-30T00:04:50Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-30T00:05:03Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-30T00:05:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-30T00:06:06Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-30T00:07:28Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-30T00:07:29Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-30T00:07:42Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-30T00:08:04Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-30T00:08:46Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-30T00:10:07Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-30T00:10:58Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-30T00:10:58Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2026-12-30T00:10:58Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-30T00:11:10Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-30T00:11:32Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-30T00:12:13Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-30T00:13:36Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-30T00:13:36Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-30T00:13:47Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-30T00:14:10Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-30T00:14:50Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-30T00:16:11Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-30T00:17:53Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-30T00:18:18Z WARNING [scanner] GET https://strikethroughtext.online/adopt-me-fonts/ failed (attempt 1/3): ReadTimeout
+2026-12-30T00:18:29Z INFO    [screenshots] Tool area: input target (-)
+2026-12-30T00:18:29Z INFO    [screenshots] Saved tool-interface.png (123 KB)
+2026-12-30T00:18:30Z INFO    [screenshots] Saved tool-panel.png (24 KB)
+2026-12-30T00:18:30Z INFO    [screenshots] Saved page-guide.png (149 KB)
+2026-12-30T00:18:31Z INFO    [screenshots] Saved full-page.png (594 KB)
+2026-12-30T00:18:31Z INFO    [cover] Cover image saved (59 KB)
+2026-12-30T00:18:39Z WARNING [common] Resolved git conflict markers in /home/runner/work/seo-content-automation/seo-content-automation/sites/strikethroughtext/data/tools.json
+2026-12-30T00:18:40Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2026-12-30T00:18:40Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-30T00:18:40Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-30T00:18:40Z INFO    [main] Run finished: 1/1 articles created
