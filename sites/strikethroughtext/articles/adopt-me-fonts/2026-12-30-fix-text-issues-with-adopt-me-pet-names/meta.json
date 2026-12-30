@@ -1,0 +1,70 @@
+{
+  "title": "Fix Text Issues with Adopt Me Pet Names",
+  "subtitle": "Resolve boxes, hashtags, and layout errors when using custom Unicode font styles in Roblox.",
+  "description": "Fix boxes and hashtags when styling your Adopt Me pet names with Unicode fonts. Learn how to troubleshoot Roblox naming errors easily.",
+  "tags": [
+    "Adopt Me",
+    "Roblox text fix",
+    "Unicode fonts",
+    "Font troubleshooting"
+  ],
+  "tool": "Adopt Me fonts",
+  "tool_url": "https://strikethroughtext.online/adopt-me-fonts/",
+  "angle": "troubleshooting guide for typical problems",
+  "focus_keyword": "Adopt Me pet names",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "Adopt Me pet names",
+    "density": 0.24,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2026-12-30T00:04:48+00:00",
+  "words": 1378,
+  "model": "gemini-3.5-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Adopt Me fonts",
+        "url": "https://strikethroughtext.online/adopt-me-fonts/"
+      },
+      {
+        "anchor": "Adopt Me fonts",
+        "url": "https://strikethroughtext.online/adopt-me-fonts/"
+      },
+      {
+        "anchor": "Preppy fonts copy and paste",
+        "url": "https://strikethroughtext.online/preppy-fonts/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Adopt Me fonts tool interface on Strikethrough Text Generator with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Adopt Me fonts working area on Strikethrough Text Generator with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Adopt Me fonts guide section on Strikethrough Text Generator with the \"How do I find the symbol that won’t save?\" heading..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Adopt Me fonts on Strikethrough Text Generator: full page view including the tool and its guide"
+    }
+  ]
+}
