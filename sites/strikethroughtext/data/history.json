@@ -594,7 +594,7 @@
       },
       "urls": {},
       "publish_reason": "devto: dev.to rejected DEVTO_API_KEY (HTTP 401)",
-      "retries": 2
+      "retries": 3
     }
   ],
   "daily_promos": [
@@ -735,6 +735,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-29T23:35:47+00:00"
+    },
+    {
+      "date": "2026-12-31",
+      "url": "https://strikethroughtext.online/em-dash-remover/",
+      "name": "Em dash remover",
+      "status": "published",
+      "id": "117877361255026476",
+      "post_url": "https://mastodon.social/@solohu/117877361255026476",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-30T21:23:11+00:00"
     }
   ]
 }
