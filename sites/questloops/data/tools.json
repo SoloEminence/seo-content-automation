@@ -3067,6 +3067,63 @@
       "publication_status": "not_published",
       "last_article_date": null,
       "article_count": 0
+    },
+    "https://questloops.com/text-to-handwriting/": {
+      "name": "Text to Handwriting for Notes and AI Answers",
+      "url": "https://questloops.com/text-to-handwriting/",
+      "canonical": "https://questloops.com/text-to-handwriting",
+      "title": "Text to Handwriting for Notes and AI Answers | QuestLoops",
+      "meta_description": "Turn typed notes or a ChatGPT answer into handwritten pages. Headings get underlined, lists keep their levels, no stray ** or ##. Save as PDF or PNG.",
+      "description": "Turn typed notes or a ChatGPT answer into handwritten pages. Headings get underlined, lists keep their levels, no stray ** or ##. Save as PDF or PNG.",
+      "features": [
+        "1 Paste the notes For an AI answer, use the copy button under it. For your own text, start a heading with # and a list item with a dash.",
+        "2 Choose the look Pick the handwriting, ink and paper. Fewer lines on a page make the writing bigger.",
+        "3 Check and download Read the preview once, because AI answers can be wrong. Then save all pages as a PDF or one page as a PNG.",
+        "Reads the headings, bold, lists, tables and links in a copied AI answer",
+        "Four built-in styles, one of them for Hindi",
+        "Your own handwriting from a TTF or OTF font",
+        "Ruled, plain and grid A4 paper, 18 to 34 lines on a page",
+        "A photographed notebook page, with page numbers",
+        "Blue, black or red ink",
+        "All pages in one PDF, or one page as PNG",
+        "Lists the characters a style can't write",
+        "LaTeX formulas stay as code, and tables have no lines or columns.",
+        "Emoji, most Greek letters and scripts other than Latin and Hindi are missing.",
+        "Pages are pictures. Very long notes make a large PDF and can be slow on an older phone.",
+        "ChatGPT Citation Remover : take the source markers out of an answer before you write it down."
+      ],
+      "headings": [
+        "Text to handwriting converter",
+        "What it does",
+        "How to turn notes into handwritten pages",
+        "Paste the notes",
+        "Choose the look",
+        "Check and download",
+        "Example: what copied notes look like on the page",
+        "Limits to know",
+        "Next step",
+        "The same AI notes in three converters",
+        "Why the Everyday style doesn't look stamped",
+        "Printing the pages",
+        "Questions about text to handwriting",
+        "How do I turn a ChatGPT answer into handwritten notes?",
+        "Can it write in my own handwriting?",
+        "Does it write math?",
+        "Which languages can it write?",
+        "Can I hand this in as homework?",
+        "Is my text uploaded?",
+        "Related tools and deals",
+        "Guides for this tool"
+      ],
+      "summary": "# headings and **bold** are underlined. Lists keep their levels.\nFor an AI answer, use the copy button under it. For your own text, start a heading with # and a list item with a dash.\nPick the handwriting, ink and paper. Fewer lines on a page make the writing bigger.\nRead the preview once, because AI answers can be wrong. Then save all pages as a PDF or one page as a PNG.\nThe first five lines are in the sample above. The others come up often in AI answers.\nWe pasted one short answer, copied as Markdown, into three pages on 31 December 2026 and left the settings alone. On 10015 we used its Free Text tab. Its Editor tab has formatting buttons, which we didn't test.\nBoth have more to choose from. 10015 lists 42 handwriting fonts and lets you draw your own letters. MiniWebtool has nine styles and five pens, with three texts a day before you pay. For a plain letter or a poster, either may suit you better.\nEveryday was traced from ballpoint letters on paper. It holds three versions of every letter and takes turns with them, so the two t's in \"letter\" differ. Each word also shifts, leans and changes size a little, in every style.\nIts weak spot is numbers. The sheets it came from had only letters, so numbers and most signs are borrowed from the Neat style. If your notes are full of figures, choose Neat for the whole page.\nNotebook photo puts the ink on a picture of a real page. The lines of writing bend with the printed lines, and the ink gets darker where the paper lies in shade. It holds 31 lines and takes a second or more to draw.\nRuled, plain and grid pages are A4 at 150 dots per inch. On US Letter paper, choose \"Fit to page\" so the bottom lines aren't cut off. Every page in the PDF is a picture, so nobody can select or search the words. Keep the typed version too.\nPress the copy button under the answer and paste it here. That button copies the headings, bold words and lists as Markdown, which this page reads. If you select the answer with the mouse instead, most of that is lost and you get plain lines.\nYes, if you have it as a TTF or OTF font. Choose the file under Handwriting and every page is written in it. The font is read on your device and forgotten when you reload. The page can't learn your handwriting from a photo.\nIt writes simple math typed as text, such as 6COâ or x â¤ 5. LaTeX code like \\frac{a}{b} is not turned into a formula, and Greek letters other than Âµ are missing. The page lists any character it can't write.\nEnglish and most Western European languages in every style, and Hindi in the Hindi style. Hindi letters hang from the ruled line above them, as in a notebook. The text has to be Unicode. Text typed in an old font such as Kruti Dev comes out as English letters.\nNot where the task asks for your own handwriting or your own words. The page is meant for revision notes, letters, cards, worksheets and props.",
+      "kind": "tool",
+      "interactive_elements": 18,
+      "last_scanned": "2026-12-30T22:27:32+00:00",
+      "in_sitemap": true,
+      "last_http_status": 200,
+      "publication_status": "not_published",
+      "last_article_date": null,
+      "article_count": 0
     }
   },
   "site_articles": {
@@ -3082,7 +3139,7 @@
       "summary": "",
       "kind": "article",
       "interactive_elements": 0,
-      "last_scanned": "2026-12-30T21:01:19+00:00",
+      "last_scanned": "2026-12-30T22:27:34+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
       "publication_status": "not_published",
@@ -6111,6 +6168,43 @@
       "publication_status": "not_published",
       "last_article_date": null,
       "article_count": 0
+    },
+    "https://questloops.com/web-tools/turn-handwriting-into-a-font/": {
+      "name": "Turn Your Handwriting Into a Font",
+      "url": "https://questloops.com/web-tools/turn-handwriting-into-a-font/",
+      "canonical": "https://questloops.com/web-tools/turn-handwriting-into-a-font",
+      "title": "Turn Your Handwriting Into a Font | QuestLoops",
+      "meta_description": "Which letters to write, how to photograph them and why a handwriting font looks typed. Notes from making our own from three sheets and one page.",
+      "description": "Which letters to write, how to photograph them and why a handwriting font looks typed. Notes from making our own from three sheets and one page.",
+      "features": [
+        "Write one ordinary page as well Copy a paragraph at your normal speed. Letters written one by one are neater than your real hand. The page shows your word gaps, your slant and which letters touch.",
+        "Photograph it flat Use plain paper, a dark pen and daylight from the side, with no shadow of the phone on the sheet. Zoom in on a and e: if you can't see the whole loop, write them again with more pressure.",
+        "Test words, not the alphabet Type letter, tomorrow, science, any and going. Look for twins side by side, words that read as other words and tails that cross. Fix the spacing before you redraw any letter.",
+        "Try it on a page Open text to handwriting, choose Use a font of your own handwriting and load the TTF or OTF file. Check the preview for characters your font doesn't have."
+      ],
+      "headings": [
+        "Problems to plan for, from making our own font",
+        "How to make the font",
+        "Write the letters in pairs",
+        "Write one ordinary page as well",
+        "Photograph it flat",
+        "Choose a font maker by its letter versions",
+        "Test words, not the alphabet",
+        "Try it on a page",
+        "Common questions",
+        "Why do repeated letters still look the same in some programs?",
+        "How many characters do I need?",
+        "Should I share the font file?"
+      ],
+      "summary": "In December 2026 we made the Everyday style of our text to handwriting tool from phone photos of ballpoint writing: a sheet of small letters, a sheet of capitals, a sheet of pairs such as Aa and Bb, and one full page. We used our own Python script, not one of the font makers named below, whose limits we took from their own pages. The result has 52 letters in three versions and is a 104 KB TTF file. Where we had fewer than three good originals of a letter, the extra version is a slightly reshaped copy.\nWrite Aa, Bb, Cc and so on, then write the whole alphabet again. Pairs show how tall your small letters are beside your capitals. Ours came to 0.59 of the height. Add the digits, a question mark and brackets, or you will miss them later.\nCopy a paragraph at your normal speed. Letters written one by one are neater than your real hand. The page shows your word gaps, your slant and which letters touch.\nUse plain paper, a dark pen and daylight from the side, with no shadow of the phone on the sheet. Zoom in on a and e: if you can't see the whole loop, write them again with more pressure.\nOn 31 December 2026, Calligraphr's no-cost plan listed 75 characters and 2 versions of each. Its Pro plan listed 600 and 15. 10015's font converter has you draw the letters on screen and saves an OTF file.\nType letter, tomorrow, science, any and going. Look for twins side by side, words that read as other words and tails that cross. Fix the spacing before you redraw any letter.\nOpen text to handwriting, choose Use a font of your own handwriting and load the TTF or OTF file. Check the preview for characters your font doesn't have.\nThe font holds the versions, but the program has to swap them in. In OpenType fonts that is usually the job of a feature called contextual alternates. A program that ignores the feature shows the first version every time.\nEnglish text needs 52 letters, 10 digits and about a dozen signs, so 75 characters are just enough. A second version of each letter needs another drawing of it.\nThink of it as your signature. Anyone with the file can write any sentence in your hand. Keep it to yourself, and never put your real signature in it.",
+      "kind": "article",
+      "interactive_elements": 0,
+      "last_scanned": "2026-12-30T22:27:30+00:00",
+      "in_sitemap": true,
+      "last_http_status": 200,
+      "publication_status": "not_published",
+      "last_article_date": null,
+      "article_count": 0
     }
   },
   "other_pages": {
@@ -6516,5 +6610,5 @@
       "article_count": 0
     }
   },
-  "last_scan": "2026-12-30T21:01:19+00:00"
+  "last_scan": "2026-12-30T22:27:34+00:00"
 }
