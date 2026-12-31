@@ -680,6 +680,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2026-12-30T20:51:24+00:00"
+    },
+    {
+      "date": "2027-01-01",
+      "url": "https://freeimgenai.com/motion-photo-to-video/",
+      "name": "Motion Photo to Video: Get the MP4 From Samsung or Pixel",
+      "status": "published",
+      "id": "117882939690073928",
+      "post_url": "https://mastodon.social/@solohu/117882939690073928",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2026-12-31T21:01:50+00:00"
     }
   ]
 }

@@ -1,0 +1,10 @@
+2026-12-31T20:57:45Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20261231-205745.log
+2026-12-31T20:57:47Z INFO    [scanner] Discovered 48 relevant URLs
+2026-12-31T20:57:47Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2026-12-31T20:57:48Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-31T20:58:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-31T20:58:26Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 3/5 in 41s
+2026-12-31T21:01:45Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 4)
+2026-12-31T21:01:50Z INFO    [promo] Daily tool post on Mastodon: Motion Photo to Video: Get the MP4 From Samsung or Pixel -> https://mastodon.social/@solohu/117882939690073928
+2026-12-31T21:01:50Z INFO    [scheduler] Articles to create this run: 0
+2026-12-31T21:01:50Z INFO    [main] Nothing to do this run
