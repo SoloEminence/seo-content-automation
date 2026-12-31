@@ -1,0 +1,38 @@
+2026-12-31T13:08:23Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20261231-130823.log
+2026-12-31T13:08:25Z INFO    [scanner] Discovered 48 relevant URLs
+2026-12-31T13:08:25Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2026-12-31T13:08:25Z INFO    [main] Self-repair: retrying publish of 'Ray-Ban Meta Glasses Icon Not Showing Checklist' (attempt 2)
+2026-12-31T13:08:25Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/freeimgenai/data/tools.json
+
+Untracked files:
+  (use "g
+2026-12-31T13:08:33Z INFO    [checker] Check note: no screenshots in the article
+2026-12-31T13:08:33Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2026-12-31T13:08:34Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-31T13:08:34Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-31T13:08:34Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-31T13:08:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-31T13:09:09Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-31T13:09:49Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-31T13:11:12Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-31T13:11:12Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-31T13:11:23Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-31T13:11:44Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-31T13:12:26Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-31T13:13:49Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-31T13:13:49Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-31T13:14:00Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-31T13:14:22Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 41s
+2026-12-31T13:15:03Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 83s
+2026-12-31T13:16:26Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2026-12-31T13:16:26Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2026-12-31T13:16:26Z WARNING [reddit] Reddit search skipped today: Google Search in Gemini needs billing on this API key's project (https://aistudio.google.com/billing), or set reddit.enabled to false
+2026-12-31T13:16:26Z INFO    [reddit] Reddit: 0 new threads to answer
+2026-12-31T13:16:26Z INFO    [scheduler] Articles to create this run: 0
+2026-12-31T13:16:26Z INFO    [main] Nothing to do this run
