@@ -1,0 +1,65 @@
+2026-12-31T21:41:32Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20261231-214132.log
+2026-12-31T21:41:32Z INFO    [scheduler] Articles to create this run: 1
+2026-12-31T21:41:33Z INFO    [main] === Unicode bullet point generator | angle: troubleshooting guide for typical problems
+2026-12-31T21:41:33Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 13s
+2026-12-31T21:41:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-31T21:42:08Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-31T21:42:50Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-31T21:44:10Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-31T21:44:10Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2026-12-31T21:44:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-31T21:44:43Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-31T21:45:24Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-31T21:46:46Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-31T21:47:49Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 1)
+2026-12-31T21:47:49Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.33%, 5 uses)
+2026-12-31T21:48:40Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-31T21:48:40Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.4%, 6 uses); no conclusion section
+2026-12-31T21:50:40Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-31T21:50:40Z WARNING [main] Draft 'Fix List Formatting: How to Copy Bullet Points Anywhere' too similar to 'the Strikethrough Text Generator page (14 words copied in a row)' (attempt 1)
+2026-12-31T21:50:43Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2026-12-31T21:50:55Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 21s
+2026-12-31T21:51:15Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-31T21:51:58Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-31T21:53:18Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-31T21:53:18Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-31T21:53:30Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-31T21:53:52Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-31T21:54:34Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2026-12-31T21:55:55Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-31T21:56:27Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-31T21:56:40Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 2/5 in 21s
+2026-12-31T22:05:25Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 3)
+2026-12-31T22:05:25Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing); make the meta description 120-156 characters (density now 0.31%, 4 uses)
+2026-12-31T22:05:27Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 12s
+2026-12-31T22:05:39Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-31T22:06:02Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-31T22:06:45Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-31T22:08:07Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-31T22:08:07Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-31T22:08:17Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-31T22:08:40Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 43s
+2026-12-31T22:09:22Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-31T22:10:43Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2026-12-31T22:10:46Z WARNING [gemini] Gemini gemini-3.5-flash transient error 503 (ServerError); retry 1/5 in 10s
+2026-12-31T22:12:26Z INFO    [gemini] Gemini gemini-3.5-flash answered (attempt 2)
+2026-12-31T22:12:26Z WARNING [main] Draft 'Fixing Broken List Formatting with Bullet Point Copy Paste' too similar to 'the Strikethrough Text Generator page (12 words copied in a row)' (attempt 2)
+2026-12-31T22:12:26Z ERROR   [main] Article for Unicode bullet point generator failed: could not produce a non-duplicate article
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 369, in unique_draft
+    raise RuntimeError("could not produce a non-duplicate article")
+RuntimeError: could not produce a non-duplicate article
+2026-12-31T22:12:46Z INFO    [main] === Strikethrough symbol | angle: quick checklist for getting good results
+2026-12-31T22:12:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2026-12-31T22:12:59Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 23s
+2026-12-31T22:13:22Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 40s
+2026-12-31T22:14:02Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2026-12-31T22:15:24Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2026-12-31T22:15:24Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 10s
+2026-12-31T22:15:35Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2026-12-31T22:15:57Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2026-12-31T22:16:39Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2026-12-31T22:17:59Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
