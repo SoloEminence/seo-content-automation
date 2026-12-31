@@ -1,0 +1,9 @@
+2026-12-31T20:55:17Z INFO    [main] Run started (dry_run=False) log=run-bilivideodownloader-20261231-205517.log
+2026-12-31T20:55:39Z INFO    [scanner] Discovered 20 relevant URLs
+2026-12-31T20:55:39Z INFO    [scanner] Scan done: 0 pages fetched, 15 tools, 1 site articles
+2026-12-31T20:55:39Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-31T20:55:39Z ERROR   [main] Could not update https://dev.to/thesolo/bilibili-bv-to-av-conversion-guide-for-web-developers-3pe2: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2026-12-31T20:56:19Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2026-12-31T20:56:24Z INFO    [promo] Daily tool post on Mastodon: Danmaku XML to ASS converter -> https://mastodon.social/@solohu/117882918222299621
+2026-12-31T20:56:24Z INFO    [scheduler] Articles to create this run: 0
+2026-12-31T20:56:24Z INFO    [main] Nothing to do this run
