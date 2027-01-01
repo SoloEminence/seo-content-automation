@@ -1,0 +1,78 @@
+{
+  "title": "RRB NTPC Photo Size Guide: Fix Files for rrbapply.gov.in",
+  "subtitle": "Prepare your photo and signature to meet the updated 30-70KB requirements before opening the application portal.",
+  "description": "Fix your RRB NTPC photo size and signature to meet the updated 30-70KB rules before you upload on rrbapply.gov.in. Simple browser tool.",
+  "tags": [
+    "RRB NTPC",
+    "Railway Exam",
+    "Photo Resizer",
+    "Govt Jobs"
+  ],
+  "tool": "RRB NTPC Photo Size: 3.5×4.5cm, 30-70KB Guide",
+  "tool_url": "https://trydocsy.com/exam/rrb-ntpc-photo-size/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "focus_keyword": "RRB NTPC photo size",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "RRB NTPC photo size",
+    "density": 0.33,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2027-01-01T00:33:58+00:00",
+  "words": 1691,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "RRB NTPC Photo Size tool",
+        "url": "https://trydocsy.com/exam/rrb-ntpc-photo-size/"
+      },
+      {
+        "anchor": "RRB NTPC Photo Size resizer",
+        "url": "https://trydocsy.com/exam/rrb-ntpc-photo-size/"
+      },
+      {
+        "anchor": "CTET Photo Size guide",
+        "url": "https://trydocsy.com/exam/ctet-photo-size/"
+      },
+      {
+        "anchor": "BPSC Photo Size guide",
+        "url": "https://trydocsy.com/exam/bpsc-photo-size/"
+      },
+      {
+        "anchor": "RRB Group D Photo Size guide",
+        "url": "https://trydocsy.com/exam/rrb-group-d-photo-size/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "RRB NTPC Photo Size: 3.5×4.5cm, 30-70KB Guide tool interface on TryDocsy with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "RRB NTPC Photo Size: 3.5×4.5cm, 30-70KB Guide working area on TryDocsy with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "RRB NTPC Photo Size: 3.5×4.5cm, 30-70KB Guide guide section on TryDocsy with the \"How to Prepare Your Signature for RRB..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "RRB NTPC Photo Size: 3.5×4.5cm, 30-70KB Guide on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
