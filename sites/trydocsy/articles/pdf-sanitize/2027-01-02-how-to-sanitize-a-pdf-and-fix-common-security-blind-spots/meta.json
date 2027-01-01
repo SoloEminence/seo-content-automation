@@ -1,0 +1,74 @@
+{
+  "title": "How to Sanitize a PDF and Fix Common Security Blind Spots",
+  "subtitle": "Understand what PDF sanitization removes, how browser-based tools protect data, and where security misconceptions hide.",
+  "description": "Learn how to sanitize a PDF directly in your browser. Strip JavaScript, auto-run actions, and hidden metadata without uploading private files.",
+  "tags": [
+    "PDF Security",
+    "Sanitize PDF",
+    "Metadata Removal",
+    "Privacy"
+  ],
+  "tool": "Sanitize PDF",
+  "tool_url": "https://trydocsy.com/pdf/sanitize/",
+  "angle": "frequently misunderstood points, clarified",
+  "focus_keyword": "sanitize a PDF",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "sanitize a PDF",
+    "density": 0.66,
+    "uses": 10,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2027-01-01T21:46:43+00:00",
+  "words": 1641,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "How to Flatten a PDF",
+        "url": "https://trydocsy.com/pdf/flatten/"
+      },
+      {
+        "anchor": "Anonymize PDF",
+        "url": "https://trydocsy.com/pdf/anonymize/"
+      },
+      {
+        "anchor": "Sanitize PDF",
+        "url": "https://trydocsy.com/pdf/sanitize/"
+      },
+      {
+        "anchor": "Sanitize PDF",
+        "url": "https://trydocsy.com/pdf/sanitize/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Sanitize PDF tool interface on TryDocsy with main tool area and the upload area highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Sanitize PDF working area on TryDocsy with the upload area highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Sanitize PDF guide section on TryDocsy with the \"Sanitize a PDF Free Online\" heading highlighted"
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Sanitize PDF on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
