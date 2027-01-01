@@ -78,14 +78,16 @@
   "prepublish_check": {
     "ok": true,
     "errors": [],
-    "warnings": [],
+    "warnings": [
+      "no screenshots in the article"
+    ],
     "checked": [
       "title/description/tags",
       "length/structure",
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'fancy text to plain text': density 0.25%, 4 uses"
+      "Yoast SEO for 'fancy text to plain text': density 0.26%, 4 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.001,
@@ -96,7 +98,7 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "fancy text to plain text",
-      "density": 0.25,
+      "density": 0.26,
       "uses": 4,
       "checks": {
         "keyphrase_in_title": true,
