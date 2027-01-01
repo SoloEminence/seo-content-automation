@@ -1,0 +1,78 @@
+{
+  "title": "Convert Fancy Text to Plain Text for Cleaner Workflows",
+  "subtitle": "Turn decorative Unicode characters, bold math symbols, and strikethroughs into readable text.",
+  "description": "Learn how to convert fancy text to plain text. Clean copied social bios, fix document fonts, and ensure your data remains fully searchable.",
+  "tags": [
+    "plain text",
+    "unicode converter",
+    "text formatting",
+    "data cleanup"
+  ],
+  "tool": "Fancy text to normal text",
+  "tool_url": "https://strikethroughtext.online/fancy-text-to-normal-text/",
+  "angle": "workflow guide: where this tool fits in a bigger task",
+  "focus_keyword": "fancy text to plain text",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "fancy text to plain text",
+    "density": 0.26,
+    "uses": 4,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2027-01-01T00:18:34+00:00",
+  "words": 1708,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Fancy text to normal text",
+        "url": "https://strikethroughtext.online/fancy-text-to-normal-text/"
+      },
+      {
+        "anchor": "bubble text generator",
+        "url": "https://strikethroughtext.online/bubble-text-generator/"
+      },
+      {
+        "anchor": "cursed text generator",
+        "url": "https://strikethroughtext.online/cursed-text-generator/"
+      },
+      {
+        "anchor": "cursive text generator",
+        "url": "https://strikethroughtext.online/cursive-text-generator/"
+      },
+      {
+        "anchor": "Fancy text to normal text",
+        "url": "https://strikethroughtext.online/fancy-text-to-normal-text/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Fancy text to normal text tool interface on Strikethrough Text Generator with main tool area and the input box highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Fancy text to normal text working area on Strikethrough Text Generator with the input box highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Fancy text to normal text guide section on Strikethrough Text Generator with the \"Can the converter recover the original..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Fancy text to normal text on Strikethrough Text Generator: full page view including the tool and its guide"
+    }
+  ]
+}
