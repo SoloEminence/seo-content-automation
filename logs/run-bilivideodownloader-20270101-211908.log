@@ -1,0 +1,11 @@
+2027-01-01T21:19:08Z INFO    [main] Run started (dry_run=False) log=run-bilivideodownloader-20270101-211908.log
+2027-01-01T21:19:30Z INFO    [scanner] Discovered 20 relevant URLs
+2027-01-01T21:19:30Z INFO    [scanner] Scan done: 0 pages fetched, 15 tools, 1 site articles
+2027-01-01T21:19:30Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-01T21:19:30Z ERROR   [main] Could not update https://dev.to/thesolo/bilibili-bv-to-av-conversion-guide-for-web-developers-3pe2: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-01T21:19:35Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 10s
+2027-01-01T21:19:47Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 20s
+2027-01-01T21:21:14Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2027-01-01T21:21:24Z INFO    [promo] Daily tool post on Mastodon: b23.tv link expander and Bilibili link cleaner -> https://mastodon.social/@solohu/117888678775070972
+2027-01-01T21:21:24Z INFO    [scheduler] Articles to create this run: 0
+2027-01-01T21:21:24Z INFO    [main] Nothing to do this run
