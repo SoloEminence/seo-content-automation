@@ -1,0 +1,89 @@
+{
+  "title": "How to Convert HTML to Markdown: Beginner Tutorial",
+  "subtitle": "Turn messy web pages, Google Docs markup, and tables into clean GitHub Flavored Markdown right inside your browser.",
+  "description": "Learn how to convert HTML to Markdown in your browser. Strip Docs junk, preserve tables and code blocks, and format clean text without uploads.",
+  "tags": [
+    "Markdown",
+    "HTML",
+    "GitHub Flavored Markdown",
+    "Documentation"
+  ],
+  "tool": "HTML to Markdown Converter",
+  "tool_url": "https://trydocsy.com/convert/html-to-markdown/",
+  "angle": "step-by-step beginner tutorial",
+  "focus_keyword": "convert HTML to Markdown",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "convert HTML to Markdown",
+    "density": 0.39,
+    "uses": 7,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2027-01-01T22:36:44+00:00",
+  "words": 1902,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "HTML to Markdown Converter",
+        "url": "https://trydocsy.com/convert/html-to-markdown/"
+      },
+      {
+        "anchor": "HTML to Markdown Converter",
+        "url": "https://trydocsy.com/convert/html-to-markdown/"
+      },
+      {
+        "anchor": "Markdown to HTML Converter",
+        "url": "https://trydocsy.com/convert/markdown-to-html/"
+      },
+      {
+        "anchor": "Markdown to PDF Converter",
+        "url": "https://trydocsy.com/convert/markdown-to-pdf/"
+      },
+      {
+        "anchor": "PDF to Markdown Converter",
+        "url": "https://trydocsy.com/convert/pdf-to-markdown/"
+      }
+    ],
+    "removed": [
+      {
+        "anchor": "anchor",
+        "url": "url",
+        "reason": "not a TryDocsy URL"
+      },
+      {
+        "anchor": "",
+        "url": "https://example.com/article`",
+        "reason": "bare non-TryDocsy URL"
+      }
+    ]
+  },
+  "quality_warnings": [],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "HTML to Markdown Converter tool interface on TryDocsy with main tool area and the Upload button highlighted"
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "HTML to Markdown Converter working area on TryDocsy with the Upload button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "HTML to Markdown Converter guide section on TryDocsy with the \"Real Conversion Sample: GFM Tables and Code Fences\"..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "HTML to Markdown Converter on TryDocsy: full page view including the tool and its guide"
+    }
+  ]
+}
