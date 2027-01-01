@@ -3529,9 +3529,9 @@
       "last_scanned": "2027-01-01T21:38:40+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
-      "publication_status": "not_published",
-      "last_article_date": null,
-      "article_count": 0
+      "publication_status": "article_generated",
+      "last_article_date": "2027-01-01T22:36:44+00:00",
+      "article_count": 1
     },
     "https://trydocsy.com/convert/svg-to-pdf/": {
       "name": "SVG to PDF",
@@ -11346,5 +11346,5 @@
       "article_count": 0
     }
   },
-  "last_scan": "2027-01-01T21:40:10+00:00"
+  "last_scan": "2027-01-01T22:32:40+00:00"
 }

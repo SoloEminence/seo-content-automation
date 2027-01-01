@@ -85,5 +85,43 @@
       "file": "full-page.png",
       "alt": "HTML to Markdown Converter on TryDocsy: full page view including the tool and its guide"
     }
-  ]
+  ],
+  "prepublish_check": {
+    "ok": false,
+    "errors": [
+      "image file missing: url",
+      "image file missing: url"
+    ],
+    "warnings": [],
+    "checked": [
+      "title/description/tags",
+      "length/structure",
+      "originality",
+      "images",
+      "links",
+      "Yoast SEO for 'convert HTML to Markdown': density 0.38%, 7 uses"
+    ],
+    "originality": {
+      "max_overlap_with_own_articles": 0.0,
+      "closest": "",
+      "longest_run_copied_from_site": 0,
+      "overlap_with_site": 0.002
+    },
+    "yoast": {
+      "ok": true,
+      "focus_keyphrase": "convert HTML to Markdown",
+      "density": 0.38,
+      "uses": 7,
+      "checks": {
+        "keyphrase_in_title": true,
+        "keyphrase_in_meta": true,
+        "keyphrase_in_first_paragraph": true,
+        "keyphrase_in_2plus_subheadings": true,
+        "density_ok": true,
+        "meta_length_ok": true
+      },
+      "gaps": [],
+      "warnings": []
+    }
+  }
 }
