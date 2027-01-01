@@ -1,0 +1,70 @@
+{
+  "title": "How the Instagram Reels Safe Zone Works (and How to Check It)",
+  "subtitle": "Understand screen overlays, feed cropping, and how to verify your vertical video layouts before posting.",
+  "description": "Learn how the Instagram Reels safe zone protects your text from app buttons and feed crops. Test your videos or grab free transparent overlays.",
+  "tags": [
+    "Instagram Reels",
+    "Safe Zone",
+    "Video Editing",
+    "Social Media Video"
+  ],
+  "tool": "Instagram Reels Safe Zone Checker + Overlay Template (Free)",
+  "tool_url": "https://freeimgenai.com/instagram-reels-safe-zone-checker/",
+  "angle": "explain the underlying concept, then show how the tool applies it",
+  "focus_keyword": "Instagram Reels safe zone",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "Instagram Reels safe zone",
+    "density": 0.31,
+    "uses": 5,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": [
+      "title is 61 characters (Yoast prefers 60 or fewer)"
+    ]
+  },
+  "generated_at": "2027-01-01T21:27:04+00:00",
+  "words": 1743,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Instagram Reels Safe Zone Checker + Overlay Template (Free)",
+        "url": "https://freeimgenai.com/instagram-reels-safe-zone-checker/"
+      },
+      {
+        "anchor": "Instagram Carousel Splitter: Seamless Panorama Slides",
+        "url": "https://freeimgenai.com/instagram-carousel-splitter/"
+      },
+      {
+        "anchor": "Spotify Lyrics Card & Lyric Video Maker for Instagram Story",
+        "url": "https://freeimgenai.com/lyric-video-maker/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [
+    "avoid phrases: seamless"
+  ],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Instagram Reels Safe Zone Checker + Overlay Template (Free) on FreeImGen AI: the tool interface as it appears when the..."
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Instagram Reels Safe Zone Checker + Overlay Template (Free) guide section on FreeImGen AI with the \"Export..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Instagram Reels Safe Zone Checker + Overlay Template (Free) on FreeImGen AI: full page view including the tool and its guide"
+    }
+  ]
+}
