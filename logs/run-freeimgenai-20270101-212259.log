@@ -1,0 +1,57 @@
+2027-01-01T21:22:59Z INFO    [main] Run started (dry_run=False) log=run-freeimgenai-20270101-212259.log
+2027-01-01T21:23:01Z INFO    [scanner] Discovered 48 relevant URLs
+2027-01-01T21:23:01Z INFO    [scanner] Scan done: 0 pages fetched, 27 tools, 14 site articles
+2027-01-01T21:23:13Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:23:15Z INFO    [promo] Daily tool post on Mastodon: Oakley Meta Converter -> https://mastodon.social/@solohu/117888686127630206
+2027-01-01T21:23:15Z INFO    [scheduler] Articles to create this run: 1
+2027-01-01T21:23:16Z INFO    [main] === Instagram Carousel Splitter: Seamless Panorama Slides | angle: quick checklist for getting good results
+2027-01-01T21:23:47Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:23:47Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses); avoid phrases: seamless
+2027-01-01T21:24:17Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:24:17Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.21%, 4 uses)
+2027-01-01T21:25:03Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:25:03Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.41%, 6 uses)
+2027-01-01T21:25:03Z ERROR   [main] Article for Instagram Carousel Splitter: Seamless Panorama Slides failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.41%, 6 uses)
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.41%, 6 uses)
+2027-01-01T21:25:23Z INFO    [main] === Motion Photo to Video: Get the MP4 From Samsung or Pixel | angle: common mistakes and how to avoid them
+2027-01-01T21:25:58Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:25:58Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2027-01-01T21:26:20Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:26:20Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase (or all its words) in at least two '## ' headings
+2027-01-01T21:26:44Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:26:44Z WARNING [gemini] Draft 3 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses)
+2027-01-01T21:26:44Z ERROR   [main] Article for Motion Photo to Video: Get the MP4 From Samsung or Pixel failed: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses)
+Traceback (most recent call last):
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 178, in process_one
+    article = unique_draft(settings, writer, detector, tool, angle, links.related_tools(tool))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/main.py", line 363, in unique_draft
+    draft = writer.generate(tool, angle, related, detector.previous_titles())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/seo-content-automation/seo-content-automation/src/gemini_writer.py", line 345, in generate
+    raise GeminiError(f"Article failed quality checks: {feedback}")
+src.gemini_writer.GeminiError: Article failed quality checks: Yoast SEO: use the focus keyphrase in the first paragraph; use the focus keyphrase naturally 3+ times so density is 0.5-3% (never stuffing) (density now 0.19%, 3 uses)
+2027-01-01T21:27:04Z INFO    [main] === Instagram Reels Safe Zone Checker + Overlay Template (Free) | angle: explain the underlying concept, then show how the tool applies it
+2027-01-01T21:27:40Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:27:40Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph; avoid phrases: seamless
+2027-01-01T21:28:13Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:28:13Z WARNING [gemini] Draft 2 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2027-01-01T21:28:52Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:29:00Z INFO    [screenshots] Saved tool-interface.png (88 KB)
+2027-01-01T21:29:01Z INFO    [screenshots] Saved page-guide.png (111 KB)
+2027-01-01T21:29:02Z INFO    [screenshots] Saved full-page.png (512 KB)
+2027-01-01T21:29:02Z INFO    [cover] Cover image saved (60 KB)
+2027-01-01T21:29:09Z INFO    [checker] Check note: title is 61 characters (Yoast prefers 60 or fewer)
+2027-01-01T21:29:09Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2027-01-01T21:29:10Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-01T21:29:10Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-01T21:29:10Z INFO    [main] Run finished: 1/1 articles created
