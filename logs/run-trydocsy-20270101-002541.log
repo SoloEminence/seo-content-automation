@@ -1,0 +1,43 @@
+2027-01-01T00:25:41Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20270101-002541.log
+2027-01-01T00:25:43Z INFO    [scanner] Discovered 236 relevant URLs
+2027-01-01T00:25:56Z INFO    [scanner] Scan done: 6 pages fetched, 128 tools, 49 site articles
+2027-01-01T00:26:04Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T00:26:05Z INFO    [promo] Daily tool post on Mastodon: Blur Image -> https://mastodon.social/@solohu/117883742819470567
+2027-01-01T00:26:05Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2027-01-01T00:26:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2027-01-01T00:26:39Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2027-01-01T00:27:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2027-01-01T00:28:43Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2027-01-01T00:28:43Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2027-01-01T00:28:55Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2027-01-01T00:29:18Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 41s
+2027-01-01T00:29:59Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 82s
+2027-01-01T00:31:21Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2027-01-01T00:31:21Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 11s
+2027-01-01T00:31:33Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 23s
+2027-01-01T00:31:56Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 41s
+2027-01-01T00:32:37Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 80s
+2027-01-01T00:33:57Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2027-01-01T00:33:57Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2027-01-01T00:33:58Z WARNING [reddit] Reddit search skipped today: Google Search in Gemini needs billing on this API key's project (https://aistudio.google.com/billing), or set reddit.enabled to false
+2027-01-01T00:33:58Z INFO    [reddit] Reddit: 0 new threads to answer
+2027-01-01T00:33:58Z INFO    [scheduler] Articles to create this run: 1
+2027-01-01T00:33:58Z INFO    [main] === RRB NTPC Photo Size: 3.5×4.5cm, 30-70KB Guide | angle: workflow guide: where this tool fits in a bigger task
+2027-01-01T00:35:04Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T00:35:04Z WARNING [gemini] Draft 1 needs work: Yoast SEO: use the focus keyphrase in the first paragraph
+2027-01-01T00:35:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 12s
+2027-01-01T00:35:17Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2027-01-01T00:35:39Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2027-01-01T00:36:21Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 83s
+2027-01-01T00:38:40Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 5)
+2027-01-01T00:38:57Z INFO    [screenshots] Tool area: upload target (-)
+2027-01-01T00:39:00Z INFO    [screenshots] Saved tool-interface.png (506 KB)
+2027-01-01T00:39:01Z INFO    [screenshots] Saved tool-panel.png (185 KB)
+2027-01-01T00:39:02Z INFO    [screenshots] Saved page-guide.png (111 KB)
+2027-01-01T00:39:05Z INFO    [screenshots] Saved full-page.png (907 KB)
+2027-01-01T00:39:05Z INFO    [cover] Cover image saved (91 KB)
+2027-01-01T00:39:14Z WARNING [common] Resolved git conflict markers in /home/runner/work/seo-content-automation/seo-content-automation/sites/trydocsy/data/tools.json
+2027-01-01T00:39:14Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2027-01-01T00:39:14Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-01T00:39:14Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-01T00:39:15Z INFO    [main] Run finished: 1/1 articles created
