@@ -71,6 +71,7 @@
     "ok": true,
     "errors": [],
     "warnings": [
+      "no screenshots in the article",
       "title is 61 characters (Yoast prefers 60 or fewer)"
     ],
     "checked": [
@@ -79,7 +80,7 @@
       "originality",
       "images",
       "links",
-      "Yoast SEO for 'Instagram Reels safe zone': density 0.42%, 7 uses"
+      "Yoast SEO for 'Instagram Reels safe zone': density 0.31%, 5 uses"
     ],
     "originality": {
       "max_overlap_with_own_articles": 0.0,
@@ -90,8 +91,8 @@
     "yoast": {
       "ok": true,
       "focus_keyphrase": "Instagram Reels safe zone",
-      "density": 0.42,
-      "uses": 7,
+      "density": 0.31,
+      "uses": 5,
       "checks": {
         "keyphrase_in_title": true,
         "keyphrase_in_meta": true,
