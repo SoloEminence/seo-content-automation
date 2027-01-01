@@ -1,0 +1,39 @@
+2027-01-01T00:10:30Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20270101-001030.log
+2027-01-01T00:10:34Z INFO    [scanner] Discovered 86 relevant URLs
+2027-01-01T00:10:34Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2027-01-01T00:10:44Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T00:10:46Z INFO    [promo] Daily tool post on Mastodon: Fancy text to normal text -> https://mastodon.social/@solohu/117883682534971039
+2027-01-01T00:10:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 10s
+2027-01-01T00:10:56Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2027-01-01T00:11:16Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2027-01-01T00:11:59Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2027-01-01T00:13:21Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2027-01-01T00:13:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 11s
+2027-01-01T00:13:31Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 22s
+2027-01-01T00:13:53Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2027-01-01T00:14:36Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 81s
+2027-01-01T00:15:57Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2027-01-01T00:15:57Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 12s
+2027-01-01T00:16:09Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 22s
+2027-01-01T00:16:31Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 40s
+2027-01-01T00:17:11Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 82s
+2027-01-01T00:18:34Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2027-01-01T00:18:34Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2027-01-01T00:18:34Z WARNING [reddit] Reddit search skipped today: Google Search in Gemini needs billing on this API key's project (https://aistudio.google.com/billing), or set reddit.enabled to false
+2027-01-01T00:18:34Z INFO    [reddit] Reddit: 0 new threads to answer
+2027-01-01T00:18:34Z INFO    [scheduler] Articles to create this run: 1
+2027-01-01T00:18:34Z INFO    [main] === Fancy text to normal text | angle: workflow guide: where this tool fits in a bigger task
+2027-01-01T00:19:24Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 13s
+2027-01-01T00:19:37Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 20s
+2027-01-01T00:23:58Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2027-01-01T00:24:08Z INFO    [screenshots] Tool area: input target (-)
+2027-01-01T00:24:09Z INFO    [screenshots] Saved tool-interface.png (110 KB)
+2027-01-01T00:24:09Z INFO    [screenshots] Saved tool-panel.png (31 KB)
+2027-01-01T00:24:10Z INFO    [screenshots] Saved page-guide.png (139 KB)
+2027-01-01T00:24:11Z INFO    [screenshots] Saved full-page.png (609 KB)
+2027-01-01T00:24:11Z INFO    [cover] Cover image saved (63 KB)
+2027-01-01T00:24:19Z WARNING [common] Resolved git conflict markers in /home/runner/work/seo-content-automation/seo-content-automation/sites/strikethroughtext/data/tools.json
+2027-01-01T00:24:20Z INFO    [checker] Pre-publish check PASSED (0 errors, 0 warnings)
+2027-01-01T00:24:20Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-01T00:24:20Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-01T00:24:20Z INFO    [main] Run finished: 1/1 articles created
