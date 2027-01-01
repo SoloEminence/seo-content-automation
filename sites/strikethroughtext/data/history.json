@@ -693,7 +693,7 @@
       },
       "urls": {},
       "publish_reason": "devto: dev.to rejected DEVTO_API_KEY (HTTP 401)",
-      "retries": 2
+      "retries": 3
     }
   ],
   "daily_promos": [
@@ -856,6 +856,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2027-01-01T00:10:46+00:00"
+    },
+    {
+      "date": "2027-01-02",
+      "url": "https://strikethroughtext.online/heart-symbols/",
+      "name": "Heart symbol copy and paste",
+      "status": "published",
+      "id": "117888728581833544",
+      "post_url": "https://mastodon.social/@solohu/117888728581833544",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2027-01-01T21:34:02+00:00"
     }
   ]
 }

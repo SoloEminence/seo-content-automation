@@ -1,0 +1,22 @@
+2027-01-01T21:33:26Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20270101-213326.log
+2027-01-01T21:33:30Z INFO    [scanner] Discovered 86 relevant URLs
+2027-01-01T21:33:30Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2027-01-01T21:33:30Z INFO    [main] Self-repair: retrying publish of 'Convert Fancy Text to Plain Text for Cleaner Workflows' (attempt 3)
+2027-01-01T21:33:30Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/strikethroughtext/data/tools.json
+
+Untracked files:
+  (
+2027-01-01T21:33:38Z INFO    [checker] Check note: no screenshots in the article
+2027-01-01T21:33:38Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2027-01-01T21:33:38Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-01T21:33:38Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-01T21:34:00Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-01T21:34:02Z INFO    [promo] Daily tool post on Mastodon: Heart symbol copy and paste -> https://mastodon.social/@solohu/117888728581833544
+2027-01-01T21:34:02Z INFO    [scheduler] Articles to create this run: 0
+2027-01-01T21:34:02Z INFO    [main] Nothing to do this run
