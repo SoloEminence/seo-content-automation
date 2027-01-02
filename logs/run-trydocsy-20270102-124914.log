@@ -1,0 +1,53 @@
+2027-01-02T12:49:14Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20270102-124914.log
+2027-01-02T12:49:16Z INFO    [scanner] Discovered 236 relevant URLs
+2027-01-02T12:49:16Z INFO    [scanner] Scan done: 0 pages fetched, 127 tools, 49 site articles
+2027-01-02T12:49:16Z INFO    [main] Self-repair: retrying publish of 'How to Sanitize a PDF and Fix Common Security Blind Spots' (attempt 2)
+2027-01-02T12:49:16Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/trydocsy/data/tools.json
+
+Untracked files:
+  (use "git 
+2027-01-02T12:49:22Z INFO    [checker] Check note: no screenshots in the article
+2027-01-02T12:49:22Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2027-01-02T12:49:22Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-02T12:49:22Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-02T12:49:22Z INFO    [main] Self-repair: retrying publish of 'How to Convert HTML to Markdown: Beginner Tutorial' (attempt 1)
+2027-01-02T12:49:22Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/trydocsy/data/tools.json
+
+Untracked files:
+  (use "git 
+2027-01-02T12:49:30Z ERROR   [checker] Check failed: image file missing: url
+2027-01-02T12:49:30Z ERROR   [checker] Check failed: image file missing: url
+2027-01-02T12:49:30Z INFO    [checker] Pre-publish check FAILED (2 errors, 0 warnings)
+2027-01-02T12:49:30Z WARNING [main] Not published to devto: pre-publish check failed: image file missing: url; image file missing: url
+2027-01-02T12:49:31Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 1/5 in 11s
+2027-01-02T12:49:42Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 2/5 in 22s
+2027-01-02T12:50:04Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 3/5 in 42s
+2027-01-02T12:50:46Z WARNING [gemini] Gemini gemini-3.8-flash transient error 429 (ClientError); retry 4/5 in 82s
+2027-01-02T12:52:08Z ERROR   [gemini] Gemini gemini-3.8-flash failed: ClientError 429
+2027-01-02T12:52:09Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 1/5 in 12s
+2027-01-02T12:52:21Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 2/5 in 20s
+2027-01-02T12:52:41Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 3/5 in 42s
+2027-01-02T12:53:23Z WARNING [gemini] Gemini gemini-3.7-flash transient error 429 (ClientError); retry 4/5 in 80s
+2027-01-02T12:54:43Z ERROR   [gemini] Gemini gemini-3.7-flash failed: ClientError 429
+2027-01-02T12:54:43Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 1/5 in 10s
+2027-01-02T12:54:53Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 2/5 in 22s
+2027-01-02T12:55:15Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 3/5 in 43s
+2027-01-02T12:55:58Z WARNING [gemini] Gemini gemini-3.5-flash transient error 429 (ClientError); retry 4/5 in 81s
+2027-01-02T12:57:18Z ERROR   [gemini] Gemini gemini-3.5-flash failed: ClientError 429
+2027-01-02T12:57:18Z WARNING [gemini] Gemini key failed; switching to the backup key GEMINI_API_KEY_2
+2027-01-02T12:57:18Z WARNING [reddit] Reddit search skipped today: Google Search in Gemini needs billing on this API key's project (https://aistudio.google.com/billing), or set reddit.enabled to false
+2027-01-02T12:57:18Z INFO    [reddit] Reddit: 0 new threads to answer
+2027-01-02T12:57:18Z INFO    [scheduler] Articles to create this run: 0
+2027-01-02T12:57:18Z INFO    [main] Nothing to do this run
