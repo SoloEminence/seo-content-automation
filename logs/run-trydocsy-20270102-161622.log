@@ -1,0 +1,35 @@
+2027-01-02T16:16:22Z INFO    [main] Run started (dry_run=False) log=run-trydocsy-20270102-161622.log
+2027-01-02T16:16:24Z INFO    [scanner] Discovered 236 relevant URLs
+2027-01-02T16:18:46Z INFO    [scanner] Scan done: 69 pages fetched, 127 tools, 49 site articles
+2027-01-02T16:18:46Z INFO    [main] Self-repair: retrying publish of 'How to Sanitize a PDF and Fix Common Security Blind Spots' (attempt 3)
+2027-01-02T16:18:46Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/trydocsy/data/tools.json
+
+Untracked files:
+  (use "git 
+2027-01-02T16:18:52Z INFO    [checker] Check note: no screenshots in the article
+2027-01-02T16:18:52Z INFO    [checker] Pre-publish check PASSED (0 errors, 1 warnings)
+2027-01-02T16:18:52Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-02T16:18:52Z WARNING [main] Not published to devto: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-02T16:18:52Z INFO    [main] Self-repair: retrying publish of 'How to Convert HTML to Markdown: Beginner Tutorial' (attempt 2)
+2027-01-02T16:18:52Z WARNING [main] git commit failed: On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sites/trydocsy/data/tools.json
+
+Untracked files:
+  (use "git 
+2027-01-02T16:19:00Z ERROR   [checker] Check failed: image file missing: url
+2027-01-02T16:19:00Z ERROR   [checker] Check failed: image file missing: url
+2027-01-02T16:19:00Z INFO    [checker] Pre-publish check FAILED (2 errors, 0 warnings)
+2027-01-02T16:19:00Z WARNING [main] Not published to devto: pre-publish check failed: image file missing: url; image file missing: url
+2027-01-02T16:19:00Z INFO    [scheduler] Articles to create this run: 0
+2027-01-02T16:19:00Z INFO    [main] Nothing to do this run

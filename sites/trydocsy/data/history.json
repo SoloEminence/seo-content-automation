@@ -1261,7 +1261,7 @@
       },
       "urls": {},
       "publish_reason": "devto: dev.to rejected DEVTO_API_KEY (HTTP 401)",
-      "retries": 2
+      "retries": 3
     },
     {
       "id": "357889184c15",
@@ -1410,7 +1410,7 @@
       },
       "urls": {},
       "publish_reason": "devto: pre-publish check failed: image file missing: url; image file missing: url",
-      "retries": 1
+      "retries": 2
     }
   ],
   "daily_promos": [
