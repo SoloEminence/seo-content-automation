@@ -1,0 +1,11 @@
+2027-01-02T19:23:26Z INFO    [main] Run started (dry_run=False) log=run-bilivideodownloader-20270102-192326.log
+2027-01-02T19:23:49Z INFO    [scanner] Discovered 20 relevant URLs
+2027-01-02T19:23:49Z INFO    [scanner] Scan done: 0 pages fetched, 15 tools, 1 site articles
+2027-01-02T19:23:49Z WARNING [devto] dev.to publishing unavailable: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-02T19:23:49Z ERROR   [main] Could not update https://dev.to/thesolo/bilibili-bv-to-av-conversion-guide-for-web-developers-3pe2: dev.to rejected DEVTO_API_KEY (HTTP 401)
+2027-01-02T19:23:54Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 1/5 in 11s
+2027-01-02T19:24:11Z WARNING [gemini] Gemini gemini-3.8-flash transient error 503 (ServerError); retry 2/5 in 22s
+2027-01-02T19:26:01Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 3)
+2027-01-02T19:26:02Z INFO    [promo] Daily tool post on Mastodon: Bilibili BV â AV converter -> https://mastodon.social/@solohu/117893887567387780
+2027-01-02T19:26:02Z INFO    [scheduler] Articles to create this run: 0
+2027-01-02T19:26:02Z INFO    [main] Nothing to do this run
