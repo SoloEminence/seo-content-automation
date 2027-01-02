@@ -2618,7 +2618,7 @@
       "summary": "Read in your browser. Nothing is uploaded.\nNo value for this window yet. That is different from 0% used.\nNo value for this window yet. That is different from 0% used.\nOptional, and separate from the limits above. It is an estimate at API rates, not a bill and not part of your plan's percentage.\nTurn on the Windows helper below, or paste the JSON your own status line script receives. Either works after Claude Code has replied once in the session.\nChoose ql-claude-usage.json or paste its contents. Only the version, capture time, percentages and reset times are kept.\nCheck which limit is closer to 100% and when it resets. Import again after more work, because the page can't see new usage by itself.\nRead at 9:00 AM UTC on December 26, 2026 by someone in India. Reset times are in seconds since 1970, the way Claude Code writes them.\nClaude Code sends JSON to a status line command after each reply. This PowerShell script saves five kinds of value from it: the Claude Code version, the time, and a percentage and reset time for each limit. It doesn't read your login, transcripts or project files, it leaves session ids and paths out, and it makes no network requests.\nIf you already have a status line, the script passes the same input to it and prints its output unchanged. Without one, it prints a line such as 5h 62% (resets 14:05) | 7d 41% (resets Tue 09:00) .\n1. Download the script into your Claude Code folder.\n2. Read it before you run it. It is one short file.\n3. Turn it on. Your settings.json is backed up and your current status line keeps running.\n4. After Claude Code's next reply, copy the snapshot and paste it in the box above.\nTo remove it and put your old status line back:\nAbout the Bypass flag: Windows blocks script files by default. The flag allows this one file for that one run and doesn't change your system's policy. On our test PC the script added about half a second to each status line update.\nOn macOS or Linux there is no helper yet. If you have a status line script, save the JSON it receives on standard input and paste that here. A project or managed setting can also override your own status line, in which case the helper never runs.\nSources: Anthropic's usage limits article and the status line documentation . Chats on claude.ai, the desktop app and Claude Code all draw from the same limits, so the percentage can move while Claude Code is closed.\nSome plans also have a separate weekly limit for Fable. The status line fields don't include it, so this page can't show it. Check Settings, then Usage, in Claude.\nClaude Code only reports these fields on Pro, Max and Ultra, and only after the first reply in a session. With an API key there is no plan limit to report. Either window can also be missing on its own.\nThe reset time in your snapshot has passed. The old percentage says nothing about the new window, so the page hides it instead of guessing 0%. Send a message in Claude Code and import a new snapshot.",
       "kind": "tool",
       "interactive_elements": 11,
-      "last_scanned": "2026-12-26T18:53:53+00:00",
+      "last_scanned": "2027-01-02T19:41:32+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
       "publication_status": "not_published",
@@ -2647,7 +2647,7 @@
         "Only Codex, or swap in claude or opencode npx ccusage@latest codex daily --json > codex.json Copy",
         "Why do I see API costs when I already pay for an AI plan?",
         "Why can two Cursor CSV rows with similar total tokens have very different costs?",
-        "AI Token Counter Count tokens and cost for GPT, Claude and Gemini models, plus image, video and audio input tokens."
+        "Where does Codex save chats and generated images?"
       ],
       "headings": [
         "Claude Code, Codex or OpenCode",
@@ -2674,7 +2674,7 @@
       "summary": "Both files are read in your browser. Nothing is uploaded or saved.\nThe usage CSV from your Cursor dashboard\nRun ccusage daily --json and save the output to a file. One report covers every coding CLI it finds on your computer.\nDownload the usage CSV from your Cursor dashboard for the same dates. Skip this step if you don't use Cursor.\nCompare models and days, then check the charged total against your provider's billing page. Plan fees and tax aren't in either file.\nccusage is an open-source command that reads the logs these tools keep on your computer. Its JSON format is documented , and the daily report has totals only, with no prompts, session ids or folder names. In PowerShell:\nOnly Codex, or swap in claude or opencode\nWe don't read raw Claude Code or Codex logs or an opencode export file here. Those hold your conversations, and a cost table doesn't need them.\nIn the sample files, $1.65 was charged, $0.30 was included and ccusage estimates $4.00. Adding those to $5.95 would be wrong: only the $1.65 is a charge.\nccusage prices every token at API rates, cache reads included. A subscription costs the same however many of those tokens you use, so the estimate can be far above what you pay. It tells you what the same work would cost with an API key.\nNo. Neither file says how large your plan's allowance is, so any forecast would be made up. For Claude Code, the usage tracker shows the percentage and reset time that Claude Code itself reports.\nccusage marks models it can't price. Focused Codex reports also give one cost per day, not per model, so a day with two models has no split. The table says so instead of showing $0.\nThe agent sent context again that the provider had already stored, which is billed at a lower rate than new input on most models. Long sessions usually have far more cache reads than new input.\nNo. Both files are parsed in this browser tab and nothing is saved. Reloading the page clears them.\nOnly use Cursor? The Cursor usage analyzer shows every billing bucket. For limits, try the Claude Code usage tracker . For plan prices, see Claude Pro vs Max and Kilo vs Cursor .",
       "kind": "tool",
       "interactive_elements": 7,
-      "last_scanned": "2026-12-26T18:53:55+00:00",
+      "last_scanned": "2027-01-02T19:41:34+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
       "publication_status": "not_published",
@@ -2699,11 +2699,11 @@
         "Codebase Token Counter : rank folders by size first if you don't know what to leave out.",
         "Claude Code Usage Tracker : check how much of your 5-hour limit is left before a long session.",
         "Which project files should I leave out of an AI coding prompt?",
+        "Why does Claude reject my skill upload?",
         "AI Token Counter Count tokens and cost for GPT, Claude and Gemini models, plus image, video and audio input tokens.",
         "AI Subscription vs API Calculator Is ChatGPT Plus, Claude Pro or Google AI Pro cheaper than the API for how you chat? See the break-even point.",
-        "Cursor AI Usage & Cost Analyzer Analyze a local Cursor dashboard CSV by day and model. Separate charged, included, no-charge and unknown rows with token and cache totals.",
-        "Claude Code Usage Tracker See when your Claude Code 5-hour and weekly limits reset, in your own time zone, with a countdown and the percentage used. Works from a small file you import.",
-        "AI Coding Cost Dashboard Compare Claude Code, Codex, OpenCode and Cursor usage by model and day. Real charges, plan-included usage and API estimates stay in separate columns."
+        "ChatGPT to PDF Save a ChatGPT conversation as a PDF with formatted tables, code and math. Paste an answer or open an exported chat locally and preview it before printing.",
+        "Ollama LLM VRAM Calculator Estimate GPU memory for local Ollama models from weight size, GQA KV cache, context length, parallel slots and overhead, with single-GPU fit guidance."
       ],
       "headings": [
         "What it does",
@@ -2728,7 +2728,7 @@
       "summary": "Read in your browser, never uploaded. Up to 2,000 files, 500 KB each, 8 MB in total. Every .gitignore in the folder is applied, and .env files, dependency folders and files named like credentials are never opened.\nOnly each tool's name, description and input schema are kept. Server configs are refused, because they can hold keys.\nPick the folder that holds your .gitignore. The status line shows how many files were left out by it and how many were too large.\nUntick files or type path fragments such as tests/ to leave out. Watch the total against the token budget for the model you use.\nBuild the pack, read the start of it, then copy it or download it. The final count includes file names and separators.\nA project whose root .gitignore has *.log, with a second .gitignore in api/ that brings audit.log back.\nSources: Claude Code's docs on instruction files and MCP tool search . The labels in the tool assume you start Claude Code in the folder you picked, with default settings. Other agents have their own rules.\nA large MCP server looks expensive if you count its whole schema, but with tool search most of it never loads. That is why the tool counts names and full definitions separately and lets you say which one applies.\nIt looks for private key blocks, common formats from AWS, GitHub, Google, Slack, Stripe and AI providers, JSON Web Tokens, passwords inside URLs, and quoted values assigned to names such as password or api_key. Each match becomes [REDACTED] with its type, and you get the file and line.\nIt can't recognise an unusual key format, a customer name or an internal address. Files named .env are never opened. Treat a clean result as a first pass and read the pack before you paste it anywhere.\nBoth keep files apart. XML marks where each file starts and ends even when the file itself contains Markdown, which helps with documentation-heavy repos. Markdown is easier to read and edit by hand.\nYes, including .gitignore files in subfolders and lines that start with ! to bring a file back. It can't see your global Git excludes or .git/info/exclude, so check the list for files those would hide.\nThe counter ranks every file by tokens so you can see what is large. This tool builds the prompt: it applies .gitignore, replaces secrets, adds instruction files and MCP tools to the budget, and exports the result.\nUse the tools/list result from the server, for example from the MCP Inspector. Don't paste your .mcp.json file. It is a config that can hold keys and has no schemas, so the tool refuses it.\nUp to 2,000 files, 500 KB per file and 8 MB in total. Dependency and build folders don't count towards that. For a bigger repo, choose the package you are working on.\nNo. The folder is read in your browser and nothing is stored. The pack leaves your computer only when you paste it somewhere.",
       "kind": "tool",
       "interactive_elements": 3,
-      "last_scanned": "2026-12-26T18:53:57+00:00",
+      "last_scanned": "2027-01-02T19:41:36+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
       "publication_status": "not_published",
@@ -3154,7 +3154,7 @@
       "summary": "",
       "kind": "article",
       "interactive_elements": 0,
-      "last_scanned": "2027-01-02T16:13:17+00:00",
+      "last_scanned": "2027-01-02T19:41:38+00:00",
       "in_sitemap": true,
       "last_http_status": 200,
       "publication_status": "not_published",
@@ -6624,5 +6624,5 @@
       "article_count": 0
     }
   },
-  "last_scan": "2027-01-02T16:13:17+00:00"
+  "last_scan": "2027-01-02T19:41:38+00:00"
 }
