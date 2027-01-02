@@ -867,6 +867,17 @@
       "copy": "gemini",
       "reason": null,
       "at": "2027-01-01T21:34:02+00:00"
+    },
+    {
+      "date": "2027-01-03",
+      "url": "https://strikethroughtext.online/homoglyph-detector/",
+      "name": "Homoglyph detector",
+      "status": "published",
+      "id": "117893961678025130",
+      "post_url": "https://mastodon.social/@solohu/117893961678025130",
+      "copy": "gemini",
+      "reason": null,
+      "at": "2027-01-02T19:44:53+00:00"
     }
   ]
 }

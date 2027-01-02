@@ -1,0 +1,7 @@
+2027-01-02T19:44:30Z INFO    [main] Run started (dry_run=False) log=run-strikethroughtext-20270102-194430.log
+2027-01-02T19:44:34Z INFO    [scanner] Discovered 86 relevant URLs
+2027-01-02T19:44:34Z INFO    [scanner] Scan done: 0 pages fetched, 85 tools, 0 site articles
+2027-01-02T19:44:50Z INFO    [gemini] Gemini gemini-3.8-flash answered (attempt 1)
+2027-01-02T19:44:53Z INFO    [promo] Daily tool post on Mastodon: Homoglyph detector -> https://mastodon.social/@solohu/117893961678025130
+2027-01-02T19:44:53Z INFO    [scheduler] Articles to create this run: 0
+2027-01-02T19:44:53Z INFO    [main] Nothing to do this run
