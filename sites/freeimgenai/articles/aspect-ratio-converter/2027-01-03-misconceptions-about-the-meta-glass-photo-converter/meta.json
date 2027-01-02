@@ -1,0 +1,81 @@
+{
+  "title": "Misconceptions About the Meta Glass Photo Converter",
+  "subtitle": "Clear up common misunderstandings about EXIF tags, local image privacy, and story aspect ratios.",
+  "description": "Understand how the meta glass photo converter handles EXIF tags, local image privacy, and Instagram Story badges without common mistakes.",
+  "tags": [
+    "Meta AI",
+    "Photo Converter",
+    "Ray-Ban Meta",
+    "Instagram Stories",
+    "EXIF Metadata"
+  ],
+  "tool": "Meta AI Glass Photo Converter",
+  "tool_url": "https://freeimgenai.com/aspect-ratio-converter/",
+  "angle": "frequently misunderstood points, clarified",
+  "focus_keyword": "meta glass photo converter",
+  "yoast": {
+    "ok": true,
+    "focus_keyphrase": "meta glass photo converter",
+    "density": 0.22,
+    "uses": 3,
+    "checks": {
+      "keyphrase_in_title": true,
+      "keyphrase_in_meta": true,
+      "keyphrase_in_first_paragraph": true,
+      "keyphrase_in_2plus_subheadings": true,
+      "density_ok": true,
+      "meta_length_ok": true
+    },
+    "gaps": [],
+    "warnings": []
+  },
+  "generated_at": "2027-01-02T19:29:51+00:00",
+  "words": 1514,
+  "model": "gemini-3.8-flash",
+  "links": {
+    "kept": [
+      {
+        "anchor": "Meta AI Glass Photo Converter",
+        "url": "https://freeimgenai.com/aspect-ratio-converter/"
+      },
+      {
+        "anchor": "Meta Glasses",
+        "url": "https://freeimgenai.com/meta-glasses-photo-generator/"
+      },
+      {
+        "anchor": "Oakley Meta Converter",
+        "url": "https://freeimgenai.com/oakley-meta-converter/"
+      },
+      {
+        "anchor": "Video to Live Photo Converter: iPhone & Android, No App",
+        "url": "https://freeimgenai.com/video-to-live-photo-converter/"
+      },
+      {
+        "anchor": "Meta AI Glass Photo Converter",
+        "url": "https://freeimgenai.com/aspect-ratio-converter/"
+      }
+    ],
+    "removed": []
+  },
+  "quality_warnings": [
+    "no conclusion section"
+  ],
+  "screenshots": [
+    {
+      "file": "tool-interface.png",
+      "alt": "Meta AI Glass Photo Converter tool interface on FreeImGen AI with main tool area and the Photo Converter 3:4 EXIF button..."
+    },
+    {
+      "file": "tool-panel.png",
+      "alt": "Meta AI Glass Photo Converter working area on FreeImGen AI with the Photo Converter 3:4 EXIF button highlighted"
+    },
+    {
+      "file": "page-guide.png",
+      "alt": "Meta AI Glass Photo Converter guide section on FreeImGen AI with the \"Comparing Aspect Ratios: Phone vs. Wearable\"..."
+    },
+    {
+      "file": "full-page.png",
+      "alt": "Meta AI Glass Photo Converter on FreeImGen AI: full page view including the tool and its guide"
+    }
+  ]
+}
